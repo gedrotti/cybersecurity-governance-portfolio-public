@@ -22,3 +22,7 @@ A fundação inicial pode ser registrada diretamente na branch padrão; as demai
 ## Definição de concluído
 
 Escopo, reprodução, dados sintéticos quando pertinentes, resultados validados, limitações e revisão de segurança. Não declare conclusão sem evidências. Mantenha versões EN/PT-BR sincronizadas em alterações futuras, com os registros técnicos compartilhados.
+
+## Licenciamento
+
+Ao enviar uma contribuição aceita, você concorda em licenciar sua contribuição original sob a [licença MIT](LICENSE). Envie apenas materiais que tenha direito de contribuir e preserve os avisos de terceiros aplicáveis. Consulte o [escopo e os avisos de terceiros](THIRD_PARTY_NOTICES.md).

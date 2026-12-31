@@ -24,3 +24,7 @@ The initial repository bootstrap may be committed directly to the default branch
 ## Definition of done
 
 A project must have clear scope, instructions to reproduce its results, a synthetic dataset where relevant, validated outputs, documented limitations and a security review. Do not mark a project complete without evidence.
+
+## Licensing
+
+By submitting an accepted contribution, you agree to license your original contribution under the [MIT License](LICENSE). Submit only material you have rights to contribute; preserve applicable third-party notices. See [scope and third-party notices](THIRD_PARTY_NOTICES.md).

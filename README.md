@@ -64,3 +64,7 @@ Each project README contains execution and test instructions. The [deliverables 
 The two language versions share the same canonical technical data and artifacts. Educational assessments do not demonstrate operating effectiveness, certification or legal compliance.
 
 [Public-edition verification](docs/public-release/README.md)
+
+## License
+
+Original code, documentation and synthetic examples are available under the [MIT License](LICENSE). See [scope and third-party notices](THIRD_PARTY_NOTICES.md).

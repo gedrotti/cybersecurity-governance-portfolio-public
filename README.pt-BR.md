@@ -64,3 +64,7 @@ Consulte as instruções de execução e os testes nos READMEs de cada projeto. 
 Os dados e resultados técnicos canônicos são compartilhados entre os idiomas. Avaliações são educacionais e não comprovam eficácia operacional, certificação ou conformidade legal.
 
 [Verificação da edição pública](docs/public-release/README.pt-BR.md)
+
+## Licença
+
+O código, a documentação e os exemplos sintéticos originais são disponibilizados sob a [licença MIT](LICENSE). Consulte o [escopo e os avisos de terceiros](THIRD_PARTY_NOTICES.md).
