@@ -1,6 +1,6 @@
 # 11.4.3 — Empty group audit
 
-Version 0.14.0. Synthetic and mocked tests passed; owner acceptance pending.
+Version 0.14.0. Synthetic and mocked tests passed.
 
 ## Objective
 Identify empty groups requiring governance review without declaring any group unused or safe to delete. Includes security and distribution groups. AD primary group membership is not necessarily reflected in the group's member attribute; primaryGroupID must be evaluated separately. A nested child group is a direct member even if the child itself is empty. A parent group is a dependency, not a member of the audited group.

@@ -1,4 +1,4 @@
-# Nested group audit v0.3.0 — Phase 11.2.2
+# Nested group audit v0.3.0
 [Português](nested.pt-BR.md)
 
 ## Scope
@@ -30,4 +30,4 @@ Known violations take precedence over unknown evidence. Limits default to 16 gro
 ## Lab adapter, not validated in Windows
 Separate authorization is mandatory before executing the optional read-only adapter. Use approved private policy (AuthorizedLab), explicit in-domain DC FQDN and OU, Windows RSAT, least-privilege read identity and AuthorizeLabRead. The adapter verifies returned domain; inventories groups and users in the OU subtree and reads only explicit mapped group SIDs additionally. It translates direct memberships and primaryGroupID within captured group inventory, not recursive cross-domain queries. Out-of-scope or unreadable relationships cannot count as complete; every lab account and group remains marked incomplete. Read failure terminates; no successful report is implied. Group/user scopes capped at 5,000/20,000 respectively. The switch acknowledges authorization but does not verify organizational permission. No production use, credentials, writes to AD or scheduled jobs.
 
-Mocked lab collection tested; real RSAT/Windows and directory behavior not tested. HTML structure tested, browser visual review not performed. Foundation and privileged module regression tests run. Owner accepted on 2026-12-29.
+Mocked lab collection tested; real RSAT/Windows and directory behavior not tested. HTML structure tested, browser visual review not performed. Foundation and privileged module regression tests run.

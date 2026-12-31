@@ -1,4 +1,4 @@
-# AdminSDHolder audit v0.4.0 — Phase 11.2.3
+# AdminSDHolder audit v0.4.0
 [Português](adminsdholder.pt-BR.md)
 
 ## Purpose
@@ -32,4 +32,4 @@ DACL fingerprint is SHA-256 of the exact SDDL access section, not a semantic ACL
 ## Optional authorized lab adapter
 Implemented; actual Windows/RSAT validation pending. Requires distinct authorization, Windows RSAT, private AuthorizedLab policy, explicit DC FQDN and OU, AuthorizeLabRead, minimally privileged read account. Verifies returned domain, reads the exact AdminSDHolder template, inventories user/group/computer objects in OU subtree and reads only explicitly configured protected group SIDs additionally. Primary group membership and both security/distribution group ancestry within captured scope are considered. Uncaptured membership, attribute visibility, exclusions and replication cannot be proven complete; lab data are conservatively incomplete. A populated adminCount can be observed, an absent one in lab is unknown. No lab pass asserted. Bound: 5,000 groups, 20,000 objects, 20,000 graph steps per object by default. No cross-domain traversal. Descriptor extraction may be unavailable; it fails to unknown. No credentials or write commands. Keep real reports local/protected.
 
-Tested with synthetic data and mocked collectors on Debian; no real connection, no Windows descriptor behavior, no browser visual review. Owner accepted on 2026-12-29.
+Tested with synthetic data and mocked collectors on Debian; no real connection, no Windows descriptor behavior, no browser visual review.

@@ -1,4 +1,4 @@
-# Phase 11.6.2 | Evidence and compliance mapping
+# Evidence and compliance mapping
 
 [Português brasileiro](compliance-mapping.pt-BR.md)
 
@@ -18,7 +18,7 @@ Explicit subset (other 20 audit sources remain missing):
 ./Get-ADComplianceMapping.ps1 -EvidencePath ./evidence/dc-health/demo/evidence.json -OutputDirectory ./mapping-dc-only
 ```
 
-Use only genuine synthetic evidence; Fixture labels are not proof of anonymization. No real or AuthorizedLab mode is supported. Missing default files abort; a deliberately supplied subset is flagged PartialSources. No RSAT is required. Inputs require the same valid adjacent audit.jsonl completion marker as Phase 11.6.1.
+Use only genuine synthetic evidence; Fixture labels are not proof of anonymization. No real or AuthorizedLab mode is supported. Missing default files abort; a deliberately supplied subset is flagged PartialSources. No RSAT is required. Inputs require the same valid adjacent audit.jsonl completion marker as risk scoring module.
 
 ## Scope and design
 
@@ -49,4 +49,4 @@ Six outputs: mapping.json, finding-mapping.csv, control-summary.csv, mapping.en.
 
 ## Validation
 
-[Evidence](../evidence/compliance-mapping/validation.txt), [summary](../evidence/compliance-mapping/summary.json), [Pester](../evidence/compliance-mapping/pester.log), [parser](../evidence/compliance-mapping/parser.log). Owner accepted Phase 11.6.1; Phase 11.6.2 waits for individual acceptance. No production access, merge, publication or recurring task.
+[Evidence](../evidence/compliance-mapping/validation.txt), [summary](../evidence/compliance-mapping/summary.json), [Pester](../evidence/compliance-mapping/pester.log), [parser](../evidence/compliance-mapping/parser.log). No production access or recurring task.

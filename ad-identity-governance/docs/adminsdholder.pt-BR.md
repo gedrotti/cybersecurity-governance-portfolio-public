@@ -1,4 +1,4 @@
-# Auditoria AdminSDHolder v0.4.0 — Fase 11.2.3
+# Auditoria AdminSDHolder v0.4.0
 [English](adminsdholder.md)
 
 ## Objetivo
@@ -32,4 +32,4 @@ Impressão DACL: SHA-256 da seção de acesso SDDL exata, não comparação sem�
 ## Adaptador opcional de laboratório autorizado
 Implementado; Windows/RSAT real pendente. Exige autorização específica, Windows RSAT, política privada AuthorizedLab, FQDN explícito do DC, OU, AuthorizeLabRead e identidade de menor privilégio de leitura. Verifica domínio retornado, lê modelo AdminSDHolder exato, inventaria usuários/grupos/computadores da subárvore OU e consulta adicionalmente apenas SIDs de grupos protegidos configurados. Considera grupo primário e associações segurança/distribuição no escopo capturado. Associação fora do escopo, visibilidade, exclusões e replicação não são comprovadas; todos os dados do laboratório permanecem incompletos. adminCount preenchido pode ser observado; atributo ausente no laboratório é desconhecido. Nenhum aprovado em laboratório real. Limites: 5.000 grupos, 20.000 objetos e 20.000 passos no grafo por objeto por padrão. Sem percurso entre domínios. Extração de descritor indisponível resulta em desconhecido. Sem credenciais ou escrita. Relatórios reais privados e locais.
 
-Testes sintéticos e coleta mockada em Debian; sem conexão real, sem validação Windows do descritor ou revisão visual do HTML. Homologado pelo proprietário em 29/12/2026.
+Testes sintéticos e coleta mockada em Debian; sem conexão real, sem validação Windows do descritor ou revisão visual do HTML.

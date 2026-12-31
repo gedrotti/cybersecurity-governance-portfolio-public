@@ -1,4 +1,4 @@
-# Auditoria de contas inativas v0.6.0 — Fase 11.3.1
+# Auditoria de contas inativas v0.6.0
 [English](inactive.md)
 
 ## Escopo e método
@@ -21,4 +21,3 @@ Data fixa da amostra: 30/12/2026 UTC; 22 contas fictícias. HTML EN/PT, CSV, JSO
 ## Coletor autorizado de laboratório (não testado em Windows)
 Exige autorização separada, Windows RSAT, identidade somente leitura, política privada AuthorizedLab com fixtureAsOfDate nula, FQDN do DC e DN simples de OU. Confirma domínio; Get-ADUser lê usuários na OU/subárvore, até 20.000 (rejeita excesso). Um único DC; sem agregação de lastLogon por DC, validação de saúde da replicação ou do intervalo de sincronização. Timestamp positivo é indicador; ausência/zero é leitura desconhecida; data de criação sem fuso explícito é desconhecida. Inventário sempre incompleto, com linha de escopo; sem Pass/Fail real ou exceção de conta habilitada não verificada. Erros de consulta interrompem execução em vez de gerar resultado parcial. Desabilitadas observadas ficam fora do escopo. Não mede uso de contas de serviço, logons em cache, nuvem, aplicações ou contexto de negócio. Sem garantia de prontidão operacional. Não gravar dados reais no portfólio.
 
-11.2.4 e 11.3.1 homologadas (30/12/2026).

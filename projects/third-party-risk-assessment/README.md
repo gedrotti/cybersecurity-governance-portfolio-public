@@ -2,11 +2,11 @@
 
 # Third Party Risk Assessment
 
-A reproducible, fictional procurement assurance workflow for Aster Vale Industries. It turns the Phase 05 supplier-assurance risk hypothesis R-G15 into a scoped assessment of six fictional vendors, not an approved supplier register or closed enterprise risk.
+A reproducible, fictional procurement assurance workflow for Aster Vale Industries. It turns the Cybersecurity Risk Dashboard supplier-assurance risk hypothesis R-G15 into a scoped assessment of six fictional vendors, not an approved supplier register or closed enterprise risk.
 
 ## How to reproduce
 
-With Python 3.10+ and Phase 05 present, from this project directory:
+With Python 3.10+ and Cybersecurity Risk Dashboard present, from this project directory:
 
 ```sh
 python3 src/assess.py --out work-results

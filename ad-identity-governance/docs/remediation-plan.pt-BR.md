@@ -1,12 +1,12 @@
-# Fase 11.6.3 | Proposta de tratamento de riscos
+# Proposta de tratamento de riscos
 
 [English](remediation-plan.md)
 
-**Status:** homologado pelo proprietário em 31/12/2026 após execução isolada e correção visual, com 28/28 testes específicos e 1.888/1.888 em regressão. Apenas evidências fictícias.
+**Validação:** execução isolada e correção visual, com 28/28 testes específicos e 1.888/1.888 em regressão. Apenas evidências fictícias.
 
 ## Objetivo
 
-Reutilizar o mapeamento homologado da fase 11.6.2 a partir das evidências fictícias originais e dos marcadores de conclusão, sem confiar em um resumo editável. Gerar uma proposta por achado Fail, uma investigação por Unknown e uma coleta por módulo esperado ausente. Achados Pass e NotApplicable não geram tarefas. Três associações temáticas não viram três tarefas. Não inferir conformidade nem cobertura real.
+Reutilizar o mapeamento validado da módulo de mapeamento de controles a partir das evidências fictícias originais e dos marcadores de conclusão, sem confiar em um resumo editável. Gerar uma proposta por achado Fail, uma investigação por Unknown e uma coleta por módulo esperado ausente. Achados Pass e NotApplicable não geram tarefas. Três associações temáticas não viram três tarefas. Não inferir conformidade nem cobertura real.
 
 | Estado da fonte | Fila | Crítica | Alta | Média | Baixa |
 |---|---|---:|---:|---:|---:|
@@ -40,6 +40,6 @@ remediation.json (rastreabilidade, hashes, versão do catálogo); remediation.cs
 
 ## Evidências e pendências
 
-10 testes de referência Python passaram; 43 comparações SHA-256 (42 fontes/marcadores e catálogo) conferem com a evidência homologada. Saída esperada: 597 propostas (302 de tratamento, 295 investigações), a partir de 1.158 observações. Subconjunto DC: 32 tratamentos, 47 investigações e 20 coletas; 99 propostas. São números do modelo independente, não execução PowerShell.
+10 testes de referência Python passaram; 43 comparações SHA-256 (42 fontes/marcadores e catálogo) conferem com a evidência validada. Saída esperada: 597 propostas (302 de tratamento, 295 investigações), a partir de 1.158 observações. Subconjunto DC: 32 tratamentos, 47 investigações e 20 coletas; 99 propostas. São números do modelo independente, não execução PowerShell.
 
-Antes de homologar, executar parser PowerShell, suíte específica e regressão, rodar CLI completa e parcial em ambiente isolado, comparar arquivos JSON/CSV e conferir visualmente HTML. Comandos estão na [versão inglesa](remediation-plan.md#validation-and-gate). Ver [testes de referência](../evidence/remediation-plan/reference-tests.log), [resumo](../evidence/remediation-plan/reference-summary.json) e [status](../evidence/remediation-plan/validation.txt). Fases 11.6.2 e 11.6.3 homologadas; a validação de 11.6.3 foi concluída posteriormente (28/28 e 1.888/1.888). O registro de validação parcial abaixo é histórico.
+Para reproduzir a validação, executar parser PowerShell, suíte específica e regressão, rodar CLI completa e parcial em ambiente isolado, comparar arquivos JSON/CSV e conferir visualmente HTML. Comandos estão na [versão inglesa](remediation-plan.md#validation-and-gate). Ver [testes de referência](../evidence/remediation-plan/reference-tests.log), [resumo](../evidence/remediation-plan/reference-summary.json) e [status](../evidence/remediation-plan/validation.txt). A validação do módulo foi concluída posteriormente (28/28 e 1.888/1.888). O registro de validação parcial abaixo é histórico.

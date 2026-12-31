@@ -1,6 +1,6 @@
 # 11.4.2 — Auditoria de segregação de funções (SoD)
 
-Status: testes fictícios e simulados aprovados; aceite pendente. Versão 0.13.0.
+Status: testes fictícios e simulados aprovados. Versão 0.13.0.
 
 ## Objetivo e escopo
 Identificar associações incompatíveis distribuídas entre contas da mesma pessoa. Cadastro independente vincula GUID a identificador pessoal estável. Matriz organizacional define pares não ordenados de SIDs de grupos de segurança, criticidade e responsável designado. Exemplos fictícios: solicitar e aprovar pagamentos, administrar acessos e auditar, cadastrar fornecedores e pagar, implantar e aprovar releases. Ilustra NIST SP 800-53 Rev. 5 AC-5, não certificação.
@@ -18,7 +18,7 @@ pwsh -NoProfile -File ./Get-ADSoDViolations.ps1 -OutputDirectory ./sod-output
 Pasta de saída nova. Gera findings.csv, evidence.json, report.en.html, report.pt-BR.html e audit.jsonl. CSV contém pessoa/regra, SIDs, grupos, evidências das contas, origem da associação, responsável, exceção, referências de aprovação/controle e recomendação EN/PT. Nenhuma alteração de permissões.
 
 ## Limite do laboratório autorizado (não executado)
-Política privada separada, modo AuthorizedLab, domínio do laboratório e data fictícia nula; -AuthorizeLabRead, -Server (FQDN do DC) e -SearchBase (OU simples) explícitos. Exige Windows RSAT e identidade somente leitura aprovada separadamente. Reutiliza o coletor da fase 11.4.1, com validação de domínio, grupos de segurança por SID e usuários no escopo; retorna associação direta catalogada e primaryGroupID catalogado. Adaptador descarta departamento/OU e marca evidência incompleta; todos os resultados de laboratório ficam Unknown até comprovação independente da completude. Guardas de escopo inválido executadas sem conexão real; resultados do coletor simulados. Não commitar dados reais.
+Política privada separada, modo AuthorizedLab, domínio do laboratório e data fictícia nula; -AuthorizeLabRead, -Server (FQDN do DC) e -SearchBase (OU simples) explícitos. Exige Windows RSAT e identidade somente leitura aprovada separadamente. Reutiliza o coletor da módulo de acesso entre departamentos, com validação de domínio, grupos de segurança por SID e usuários no escopo; retorna associação direta catalogada e primaryGroupID catalogado. Adaptador descarta departamento/OU e marca evidência incompleta; todos os resultados de laboratório ficam Unknown até comprovação independente da completude. Guardas de escopo inválido executadas sem conexão real; resultados do coletor simulados. Não commitar dados reais.
 
 ## Tratamento e limitações
 Confirmar funções reais, associação, acesso e responsável do processo. Segregar funções por pessoa, não apenas por conta; propor remoção ou exceção formal temporária com aprovação e controles compensatórios validados. Recertificar e preservar evidência. Sem mudança automática. Não avalia aninhamento, permissões efetivas, papéis de aplicações, execução de transações, outras florestas, distinção entre identidades humanas e não humanas, autenticidade de ticket ou funcionamento do controle compensatório. Cadastro e catálogo são declarações confiadas; vínculos incorretos podem afetar resultados. Exceção é por pessoa/regra, não por GUID individual. Cobertura significa linhas decididas/aplicáveis, não conformidade organizacional.

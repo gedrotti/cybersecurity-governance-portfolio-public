@@ -24,7 +24,7 @@ A fictional EU automotive manufacturing subsidiary of Aster Vale Industries (ass
 | Incident scenarios | 3 |
 | Actual notifications | 0 |
 
-Prior phases 04–06 are reused as fictional evidence references, not proof of operating effectiveness. Supported indicates limited fixture support only. The numeric score is educational, not a legal compliance percentage.
+The ISO 27001, risk and supplier assessments are reused as fictional evidence references, not proof of operating effectiveness. Supported indicates limited fixture support only. The numeric score is educational, not a legal compliance percentage.
 
 ## Reproduce
 

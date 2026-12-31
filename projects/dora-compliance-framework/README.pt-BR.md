@@ -27,7 +27,7 @@ Registro reduzido não equivale a Register of Information oficial completo. Um f
 
 ## Reprodução
 
-Python 3.10+; Fases 06–07 presentes; saída nova:
+Python 3.10+; Avaliações de terceiros e NIS2 presentes; saída nova:
 
 ```sh
 python3 src/assess.py --out work-results

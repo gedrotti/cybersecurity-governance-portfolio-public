@@ -22,7 +22,7 @@ Busco oportunidades em governança de segurança, segurança de identidades e ge
 | Terceiros | Classificação e critérios obrigatórios | Nota geral alta não compensa critério obrigatório falho ou desconhecido. |
 | Prontidão europeia | Casos NIS2/DORA | Documento premissas de aplicabilidade e escalonamento, sem afirmar conformidade formal. |
 | Toolkit AD | Relatório executivo e painel; 21 fontes sintéticas | Explico cobertura de evidências, riscos e prioridades de tratamento sem alegações sobre AD real. |
-| Qualidade e próximos passos | 118 testes Python, site bilíngue e limitações | Testes offline verificam comportamento das amostras, não eficácia operacional. Revisão visual em navegador pendente. |
+| Qualidade e próximos passos | 118 testes Python, site bilíngue e limitações | Testes offline verificam comportamento das amostras, não eficácia operacional. Os testes do portfólio em navegador passaram; isso não certifica acessibilidade ou eficácia operacional. |
 | Aderência profissional | Governança, IAM/IGA, GRC, riscos e garantia | Busco aplicar a abordagem em ambientes reais autorizados. |
 
 ## Evidências
@@ -36,7 +36,7 @@ Busco oportunidades em governança de segurança, segurança de identidades e ge
 | [Terceiros](../projects/third-party-risk-assessment/README.pt-BR.md) | 6 fornecedores; 3 bloquear/escalar, 2 condicionais e 1 elegível à revisão; nenhum aprovado | 19 testes |
 | [NIS2](../projects/nis2-compliance-assessment/README.pt-BR.md) | 15 verificações; cobertura 86,67%; prontidão 46,15%; zero notificações reais | 21 testes |
 | [DORA](../projects/dora-compliance-framework/README.pt-BR.md) | 16 verificações; cobertura 81,25%; prontidão 42,31%; 4 testes planejados/0 executados | 24 testes |
-| [Toolkit AD](../ad-identity-governance/evidence/orchestrator/summary.json) | 21 fontes sintéticas; 1.158 observações; 597 propostas | 1.988 testes Pester registrados historicamente; não reexecutados |
+| [Toolkit AD](../ad-identity-governance/evidence/orchestrator/summary.json) | 21 fontes sintéticas; 1.158 observações; 597 propostas | 1.988 testes Pester nativos aprovados; [evidências](../docs/public-release/README.pt-BR.md) |
 | Total Python | 7 estudos de caso | 118 testes |
 
 Os índices ISO, NIS2 e DORA são medidas educacionais distintas, não níveis de conformidade jurídica comparáveis. Não somar achados entre projetos como risco empresarial. Nenhum acesso real revogado, fornecedor aprovado, notificação enviada ou exercício operacional executado.

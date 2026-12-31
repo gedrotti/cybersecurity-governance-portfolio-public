@@ -1,6 +1,6 @@
-# Active Directory password policy audit (Phase 11.5.1)
+# Active Directory password policy audit
 
-**Status:** fixture tested, owner acceptance pending. No live Windows/AD validation, no merge.
+**Status:** fixture tested. No live Windows/AD validation.
 
 ## Run
 PowerShell 7.5+ from this directory, using a new output directory:

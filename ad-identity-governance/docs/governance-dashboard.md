@@ -1,4 +1,4 @@
-# Phase 11.6.5 — AD governance dashboard
+# AD governance dashboard
 The dashboard reuses the accepted executive report model, validates aggregate cardinality, and renders standalone EN/PT-BR HTML with no JavaScript, remote assets, or AD access. It is a single-snapshot visualization, not a compliance certification, trend analysis, or remediation execution.
 
 ## Reading the dashboard
@@ -15,4 +15,3 @@ Invoke-Pester ./tests
 ```
 Requires PowerShell 7.5+ and Pester 5.7.1 for tests. Outputs: dashboard.json, modules.csv, dashboard.en.html, dashboard.pt-BR.html, audit.jsonl. An existing output directory is never overwritten. Require a successful audit marker before consuming outputs. Evidence includes synthetic full and DC-only scenarios, aggregate reconciliation, browser offline layout and filter checks, and regression logs in `evidence/governance-dashboard/`.
 
-Owner accepted on 2026-12-31 and authorized Phase 11.6.6. No merge/publication without separate explicit approval.

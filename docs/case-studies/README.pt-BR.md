@@ -114,7 +114,7 @@ Oito demonstrações independentes de governança de segurança, baseadas exclus
 
 ![21 fontes, 1.158 observações (493 aprovadas, 302 falhas, 295 desconhecidas e 68 não aplicáveis) e 597 propostas de tratamento.](visuals/ad-toolkit.svg)
 
-**Limitação:** Observações não são pessoas ou incidentes únicos. Sem acesso a AD real; os testes Pester anteriores são históricos, não reexecutados nesta fase.
+**Limitação:** Observações não são pessoas ou incidentes únicos. Sem acesso a AD real; os testes Pester nativos foram verificados no workflow da edição pública.
 
 [Documentação técnica](../../ad-identity-governance/README.pt-BR.md) · [Fonte dos dados](../../ad-identity-governance/evidence/orchestrator/summary.json) · [Entregável](../../ad-identity-governance/evidence/executive-report/demo/executive.pt-BR.html)
 

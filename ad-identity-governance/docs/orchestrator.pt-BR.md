@@ -1,4 +1,4 @@
-# Fase 11.6.8 — Orquestrador de auditoria fictícia
+# Orquestrador de auditoria fictícia
 
 Uma entrada executa 21 scripts de origem de um catálogo estático, exclusivamente com políticas e snapshots fictícios do repositório, seguidos de risco, mapeamento, proposta de tratamento, relatório executivo, dashboard, comparação histórica opcional e arquivo de evidências. Sem parâmetros de servidor, autorização de laboratório, credenciais, scripts alternativos ou coleta de produção. Execução sequencial. O módulo de compartilhamentos utiliza sua fixture NTFS aprovada mesmo se o NTFS não for selecionado como fonte separada. Falhas interrompem a execução e bloqueiam as etapas posteriores. Não reutiliza saídas anteriores implicitamente; comparação exige baseline explícita e data anterior. Toda análise usa as novas evidências geradas e seus marcadores de conclusão.
 
@@ -16,4 +16,4 @@ O último exemplo CLI compara evidências regeneradas com as demonstrações fic
 
 Somente diretório de saída novo. sources/<módulo>/ contém saídas individuais; derived/<etapa>/ contém os relatórios anteriores, incluindo ZIP/recibo; run.json registra estados, horários, escopo, hashes de entradas, totais e inventário (tamanho e SHA-256 de todos os arquivos dos módulos). audit.jsonl é o marcador final de sucesso e contém o hash de run.json. Exija ambos, reconcilie hashes e verifique o ZIP antes de consumir. Falhas registram run.json quando possível, sem marcador de sucesso. Interrupções ou falhas de sistema de arquivos podem deixar saída incompleta. Hashes não são assinaturas ou âncoras de confiança independentes. Use repositório e sistema de arquivos local confiáveis. Relatórios preservam identidades fictícias originais; sem anonimização, índice de conformidade, remediação, AD real, rede ou interface gráfica.
 
-Evidências em evidence/orchestrator/. Homologação pendente; Fase 11.7 de homologação integrada depende de autorização explícita separada. Não mesclar ou publicar.
+Evidências em evidence/orchestrator/. Consulte a [validação da edição pública](../../docs/public-release/README.pt-BR.md) para a regressão nativa sintética.

@@ -21,9 +21,9 @@ for suffix in ('','.pt-BR'):
  roadmap=read('ROADMAP'+suffix+'.md')
  toolkit=read('ad-identity-governance/README'+suffix+'.md')
  index=read('career/README'+suffix+'.md')
- check('Current AD toolkit in interview, roadmap, entry point and evidence index '+(suffix or 'EN'),all('orchestrator/summary.json' in x for x in (presentation,toolkit,index)) and '11.13' in roadmap and ('synthetic mode' in roadmap if not suffix else 'modo sintético' in roadmap))
+ check('Current AD toolkit in interview, roadmap, entry point and evidence index '+(suffix or 'EN'),all('orchestrator/summary.json' in x for x in (presentation,toolkit,index)) and 'docs/public-release/README' in roadmap and ('synthetic mode' in roadmap if not suffix else 'modo sintético' in roadmap))
  check('No obsolete toolkit future claim '+(suffix or 'EN'),not re.search(r'(?i)toolkit.{0,100}(not yet implemented|ainda não desenvolvido)',presentation))
- check('Interview preserves source limitation '+(suffix or 'EN'), ('not rerun' in presentation and 'not unique' in toolkit) if not suffix else ('não reexecutados' in presentation and 'não são usuários' in toolkit))
+ check('Interview preserves source limitation '+(suffix or 'EN'), ('1,988 native Pester tests passed' in presentation and 'not unique' in toolkit) if not suffix else ('1.988 testes Pester nativos aprovados' in presentation and 'não são usuários' in toolkit))
 summary=load('ad-identity-governance/evidence/orchestrator/summary.json')['full']['summary']
 check('AD synthetic metrics match evidence',summary['presentModules']==21 and summary['total']==1158 and summary['proposals']==597 and load('ad-identity-governance/evidence/orchestrator/summary.json')['realADAccess'] is False)
 index=load('career/evidence-index.json')

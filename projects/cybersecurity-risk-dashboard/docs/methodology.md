@@ -4,9 +4,9 @@
 
 ## Scope and provenance
 
-Inputs: Phase 04 `risk_seeds.csv` and `remediation.csv`, joined one-to-one by check ID; duplicate/missing IDs, divergent owners, scores, task status and treatments fail validation. This fictional snapshot contains open actions only. Changes to source status require an intentional model revision; the dashboard must not silently imply closure.
+Inputs: ISO 27001 Gap Assessment `risk_seeds.csv` and `remediation.csv`, joined one-to-one by check ID; duplicate/missing IDs, divergent owners, scores, task status and treatments fail validation. This fictional snapshot contains open actions only. Changes to source status require an intentional model revision; the dashboard must not silently imply closure.
 
-Risk hypotheses express potential weaknesses, not confirmed incidents. Owners and proposed due dates are inherited, not independently approved. The 1–5 likelihood and impact ratings are ordinal assumptions inherited from Phase 04. Multiplication is a transparent prioritization convention, not a probability or financial estimate.
+Risk hypotheses express potential weaknesses, not confirmed incidents. Owners and proposed due dates are inherited, not independently approved. The 1–5 likelihood and impact ratings are ordinal assumptions inherited from ISO 27001 Gap Assessment. Multiplication is a transparent prioritization convention, not a probability or financial estimate.
 
 | Score | Priority | Proposed decision |
 | --- | --- | --- |

@@ -40,4 +40,4 @@ O verificador detecta desvios inseridos nos dados estáticos em 29/12/2026. Não
 
 ## Critérios
 
-Dono e população elegível por papel; prazos e evidências JML; tratamento de conflitos; responsáveis, periodicidade, encerramento e achados reproduzíveis. Revisão e merge pendentes.
+Dono e população elegível por papel; prazos e evidências JML; tratamento de conflitos; responsáveis, periodicidade, encerramento e achados reproduzíveis.

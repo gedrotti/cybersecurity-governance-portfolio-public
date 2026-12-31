@@ -1,4 +1,4 @@
-# Auditoria de delegações AD v0.5.0 — Fase 11.2.4
+# Auditoria de delegações AD v0.5.0
 [English](delegation.md)
 
 ## Objetivo e método
@@ -32,4 +32,3 @@ Nove objetos fictícios configurados, oito observados, 16 ACEs. HTML EN/PT, CSV,
 ## Coletor opcional de laboratório
 Exige autorização separada, Windows/RSAT, identidade de leitura, política privada AuthorizedLab, FQDN do DC, OU explícita e AuthorizeLabRead. Lê domínio e DNs exatos configurados dentro da OU; não faz varredura recursiva ou da raiz. DNs simples não escapados; até 1.000 objetos e 1.000 ACEs gerenciadas por objeto. Falhas de leitura são desconhecidas. Toda evidência de laboratório permanece incompleta: visibilidade e representação dos descritores não foram comprovadas. Desvios observados podem ser reportados, nenhum Pass de laboratório. Representações não suportadas podem ficar desconhecidas; DACL nula só é indicada quando flag de presença explícita e DACL bruta nula. Extração Windows RawSecurityDescriptor/GetAccessRules ainda não validada em Windows. Dados reais privados, nunca no portfólio. Sem garantia de prontidão operacional.
 
-11.2.3 e 11.2.4 homologadas (30/12/2026).

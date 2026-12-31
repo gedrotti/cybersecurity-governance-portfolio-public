@@ -1,6 +1,6 @@
 # 11.4.3 — Auditoria de grupos vazios
 
-Versão 0.14.0. Testes fictícios e simulados aprovados; aceite pendente.
+Versão 0.14.0. Testes fictícios e simulados aprovados.
 
 ## Objetivo
 Identificar grupos vazios para revisão de governança, sem presumir que sejam obsoletos ou seguros para exclusão. Inclui grupos de segurança e distribuição. A associação primária não aparece necessariamente no atributo member do grupo; avaliar primaryGroupID separadamente. Um grupo aninhado é membro direto mesmo que esteja vazio. Grupo pai é dependência, não membro do grupo auditado.

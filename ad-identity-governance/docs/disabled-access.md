@@ -1,4 +1,4 @@
-# Phase 11.3.3 | Disabled account residual access audit
+# Disabled account residual access audit
 
 Purpose: detect retained security assignments on disabled AD user objects, not prove authentication or effective access. Version 0.8.0. Disabling an identity is not equivalent to cleaning up entitlements or verifying existing sessions.
 
@@ -27,4 +27,3 @@ Separate authorization, Windows RSAT, least-privileged read-only identity, priva
 
 Microsoft references: [memberOf](https://learn.microsoft.com/en-us/windows/win32/adschema/a-memberof), [primaryGroupID](https://learn.microsoft.com/en-us/windows/win32/adschema/a-primarygroupid), [Get-ADPrincipalGroupMembership](https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adprincipalgroupmembership).
 
-11.3.2 and 11.3.3 owner accepted (2026-12-30).

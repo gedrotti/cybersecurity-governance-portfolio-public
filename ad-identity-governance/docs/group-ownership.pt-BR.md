@@ -1,6 +1,6 @@
 # 11.4.4 — Auditoria de responsáveis por grupos
 
-Versão 0.15.0. Validação fictícia e simulada; aceite pendente.
+Versão 0.15.0. Validação fictícia e simulada.
 
 ## Objetivo
 Identificar responsáveis ausentes, desativados, não localizados ou inconsistentes em grupos de segurança e distribuição. A Microsoft documenta managedBy como DN do objeto responsável; admite usuário ou grupo. A política ilustrativa deste portfólio exige pessoa responsável ativa e registrada de forma independente. Grupos e identidades não humanas como responsáveis são achados para revisão, não configurações Microsoft inerentemente inválidas. managedBy não comprova delegação para alterar membros nem responsabilidade de negócio.

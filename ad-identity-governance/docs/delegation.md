@@ -1,4 +1,4 @@
-# AD delegation audit v0.5.0 — Phase 11.2.4
+# AD delegation audit v0.5.0
 [Português](delegation.pt-BR.md)
 
 ## Purpose and method
@@ -32,4 +32,3 @@ Nine configured fictitious targets, eight observed, 16 ACEs; output HTML EN/PT, 
 ## Optional lab collector
 Separate explicit authorization required. Windows with RSAT, read-only identity, private AuthorizedLab policy, DC FQDN, explicit OU and AuthorizeLabRead. Reads domain plus exact configured target DNs within authorized OU only; no recursive scan or root enumeration. Simple unescaped DN subset only; no arbitrary LDAP. Up to 1,000 targets and 1,000 managed ACEs per target. Missing/denied target reads become Unknown; all lab evidence is conservative incomplete because descriptor/ACE visibility and representation are not established. Observed deviations remain reportable, no lab Pass. Unsupported descriptor representations may be unknown; null indicator requires explicit DACL presence flag and null raw DACL. The Windows RawSecurityDescriptor/GetAccessRules path has not been exercised on Windows. Keep actual data private and never commit to portfolio. No production readiness assertion.
 
-Owner accepted 11.2.3 and 11.2.4 (2026-12-30).

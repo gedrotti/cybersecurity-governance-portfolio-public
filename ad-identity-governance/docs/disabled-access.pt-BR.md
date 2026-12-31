@@ -1,4 +1,4 @@
-# Fase 11.3.3 | Auditoria de acesso residual de contas desabilitadas
+# Auditoria de acesso residual de contas desabilitadas
 
 Objetivo: identificar associações e concessões residuais em usuários AD desabilitados, sem comprovar autenticação ou acesso efetivo. Versão 0.8.0.
 
@@ -27,4 +27,3 @@ Exige autorização separada, Windows RSAT, identidade de leitura com privilégi
 
 Microsoft: [memberOf](https://learn.microsoft.com/en-us/windows/win32/adschema/a-memberof), [primaryGroupID](https://learn.microsoft.com/en-us/windows/win32/adschema/a-primarygroupid), [Get-ADPrincipalGroupMembership](https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adprincipalgroupmembership).
 
-11.3.2 e 11.3.3 homologadas (30/12/2026).

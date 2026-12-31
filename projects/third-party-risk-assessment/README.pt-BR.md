@@ -2,11 +2,11 @@
 
 # Avaliação de Riscos de Terceiros
 
-Fluxo reproduzível de garantia de fornecedores fictícios da AVI, desdobrando hipótese R-G15 da Fase 05 em avaliação de seis fornecedores. Não é registro aprovado nem conclusão de risco corporativo.
+Fluxo reproduzível de garantia de fornecedores fictícios da AVI, desdobrando hipótese R-G15 da Painel de Riscos em avaliação de seis fornecedores. Não é registro aprovado nem conclusão de risco corporativo.
 
 ## Reprodução
 
-Python 3.10+, Fase 05 presente, da pasta do projeto:
+Python 3.10+, Painel de Riscos presente, da pasta do projeto:
 
 ```sh
 python3 src/assess.py --out work-results

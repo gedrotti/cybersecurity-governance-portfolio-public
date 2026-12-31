@@ -1,6 +1,6 @@
 # 11.4.1 — Cross-department membership audit
 
-Status: tested with synthetic data and mocked read-only collector; owner acceptance pending. Version 0.12.0.
+Status: tested with synthetic data and mocked read-only collector. Version 0.12.0.
 
 ## Objective
 Identify membership in department-restricted security groups that conflicts with an independently maintained identity register. A Finance user in HR Confidential or IT Admin is a potential policy deviation, not proof of access to a folder. Shared groups can explicitly permit multiple departments. The catalog maps group SID to the resource label, owner department, allowed departments, risk and designated approver GUID. OU placement alone is not authorization; require the independent GUID-to-department registry, AD department attribute and exact mapped parent OU to agree.

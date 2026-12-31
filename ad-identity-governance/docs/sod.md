@@ -1,6 +1,6 @@
 # 11.4.2 — Segregation of duties (SoD) audit
 
-Status: synthetic and mocked tests passed; owner acceptance pending. Version 0.13.0.
+Status: synthetic and mocked tests passed. Version 0.13.0.
 
 ## Objective and scope
 Identify incompatible group assignments across accounts belonging to the same person. A trusted independent registry maps each account GUID to a stable person ID. An organization-defined matrix identifies unordered pairs of cataloged security group SIDs, risk and designated rule owner. The fictional examples separate payment requests from approvals, access administration from audit, supplier creation from payment, and deployment from release approval. This illustrates NIST SP 800-53 Rev. 5 AC-5, not a certification.

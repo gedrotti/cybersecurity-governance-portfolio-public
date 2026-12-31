@@ -78,6 +78,8 @@ Os 21 pares de evidência/marcador, fingerprints e agregados foram reconciliados
 | Links Markdown relativos | 431 verificados, zero ausentes |
 | Links GitHub do site e índice | 37 verificados, zero ausentes; 35 hashes dos arquivos fixados coincidem com a fonte atual |
 | JavaScript offline | Site 13/13; filtros do painel EN e PT-BR aprovados |
-| Validação visual em navegador | Não reexecutada; binário Chromium indisponível |
+| Validação visual em navegador (snapshot histórico) | Não reexecutada naquele momento; binário Chromium indisponível |
+
+Consulte a [validação da edição pública](public-release/README.pt-BR.md) para a execução posterior bem-sucedida de Chromium e Pester nativos.
 
 As verificações históricas preservaram os artefatos. Esta edição pública remove prefixos internos dos logs e atualiza a navegação; os originais são preservados separadamente. Saídas geradas apenas em tempo de execução não são apresentadas como entregáveis versionados.

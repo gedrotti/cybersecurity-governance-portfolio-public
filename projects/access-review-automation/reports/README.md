@@ -2,7 +2,7 @@
 
 # Review evidence
 
-The checked-in sample artifacts are generated offline from the Phase 02 test data and simulated decisions. They are a demonstration of process traceability, not live access data or remediation evidence.
+The checked-in sample artifacts are generated offline from the IAM Governance Framework test data and simulated decisions. They are a demonstration of process traceability, not live access data or remediation evidence.
 
 * review_queue.csv: one row per active assignment, expected reviewer, priority, due date and risk flags.
 * action_register.csv: consolidated decisions and synthetic verification status for every in-scope grant.

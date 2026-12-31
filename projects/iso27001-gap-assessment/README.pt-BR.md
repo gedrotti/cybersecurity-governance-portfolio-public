@@ -17,7 +17,7 @@ Fontes: [ISO/IEC 27001:2022](https://www.iso.org/standard/27001), [Emenda 1:2024
 * [Matriz](data/assessment.csv): 20 critérios, aplicabilidade, evidência, dono, severidade, tratamento e encerramento.
 * [Evidências](data/evidence.csv): cenários sintéticos ou artefatos offline.
 * [Metodologia](docs/methodology.pt-BR.md) e [dicionário](data/README.pt-BR.md).
-* [Resultados](reports/README.pt-BR.md): resumo, ações, registro parcial de aplicabilidade e hipóteses da Fase 05.
+* [Resultados](reports/README.pt-BR.md): resumo, ações, registro parcial de aplicabilidade e hipóteses da Painel de Riscos.
 * [Motor](src/assess.py) e [testes](tests/test_assess.py).
 
 ## Reprodução
@@ -33,4 +33,4 @@ Nova pasta por execução. Maturidade e cobertura são distintas. Desconhecido n
 
 ## Limites
 
-Nota 3 significa evidência repetida apenas no cenário fictício; projetos anteriores demonstram desenho e testes offline, não operação real. Auditoria formal, SoA integral, relevância climática, aprovações e tratamento operacional fora de escopo ou pendentes, assim como merge.
+Nota 3 significa evidência repetida apenas no cenário fictício; projetos anteriores demonstram desenho e testes offline, não operação real. Auditoria formal, SoA integral, relevância climática, aprovações e tratamento operacional fora de escopo ou pendentes.

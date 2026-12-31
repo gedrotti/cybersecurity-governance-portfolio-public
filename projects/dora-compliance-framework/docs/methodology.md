@@ -2,7 +2,7 @@
 
 # Scope, evidence and assurance
 
-DORA Regulation (EU) 2022/2554 covers financial entity types including credit institutions (Art. 2(1)(a)). The scenario assumes an EU credit institution, no microenterprise exemption and no simplified framework under Art. 16. Validate actual license, scope, proportionality (Art. 4), competent authority and applicable delegated/implementing acts before any real assessment. Article 1(2) treats DORA as sector-specific for relevant NIS2 purposes; do not automatically apply both incident clocks. The separate Phase 07 automotive case is not the financial entity.
+DORA Regulation (EU) 2022/2554 covers financial entity types including credit institutions (Art. 2(1)(a)). The scenario assumes an EU credit institution, no microenterprise exemption and no simplified framework under Art. 16. Validate actual license, scope, proportionality (Art. 4), competent authority and applicable delegated/implementing acts before any real assessment. Article 1(2) treats DORA as sector-specific for relevant NIS2 purposes; do not automatically apply both incident clocks. The separate NIS2 Readiness Assessment automotive case is not the financial entity.
 
 ## Selected checks
 

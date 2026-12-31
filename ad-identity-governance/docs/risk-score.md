@@ -1,4 +1,4 @@
-# Phase 11.6.1 | AD risk scoring
+# AD risk scoring
 
 [Português brasileiro](risk-score.pt-BR.md)
 
@@ -18,7 +18,7 @@ The default reads the 21 checked-in synthetic evidence.json files under evidence
 ./Get-ADRiskScore.ps1 -EvidencePath ./evidence/dc-health/demo/evidence.json -OutputDirectory ./risk-dc-only
 ```
 
-This reports 20 missing sources; it does not present them as zero-risk modules. A missing default file fails closed. The alternative -EvidenceRoot preserves the preceding draft folder layout; incomplete evidence/marker pairs abort. No AD, AuthorizedLab or production evidence is supported in this phase. A later owner-approved integration is required to enable other scopes. Fixture labels are not proof of anonymization: do not input real identity data.
+This reports 20 missing sources; it does not present them as zero-risk modules. A missing default file fails closed. The alternative -EvidenceRoot preserves the preceding draft folder layout; incomplete evidence/marker pairs abort. No AD, AuthorizedLab or production evidence is supported in this module. A later owner-approved integration is required to enable other scopes. Fixture labels are not proof of anonymization: do not input real identity data.
 
 ## Model and interpretation
 
@@ -30,7 +30,7 @@ The configuration config/risk-score.json uses foundation weights Critical=4, Hig
 - The previous draft weighted reference index is retained: confirmed points / sum of applicable severity weights × 100; its hypothetical ceiling adds the sum of declared Unknown weights. Sample: 40.67% to 72.23%. The conservative observed range of 20.18% to 47.25% uses a fixed maximum weight per check and a different unknown assumption; do not interpret the differences as a time-series change.
 - Source coverage = provided distinct audit modules / 21. Missing modules have null statistics, not zero. Even all sources present does not guarantee complete environment coverage; no global coverage is inferred.
 - The highest confirmed priority and counts by severity remain visible independently of the range, so a critical item cannot disappear into an average. Equal-priority entries are ordered by module and ID.
-- The check-level index is sensitive to the number and granularity of checks, overlapping findings across modules, policy choices and different capture times. It is not a risk probability, CVSS, compliance percentage, unique incident count, synchronized snapshot, residual risk, or substitute for a human impact/likelihood assessment. Do not compare values across materially different scopes or configurations. Correlation and remediation planning are not part of this phase.
+- The check-level index is sensitive to the number and granularity of checks, overlapping findings across modules, policy choices and different capture times. It is not a risk probability, CVSS, compliance percentage, unique incident count, synchronized snapshot, residual risk, or substitute for a human impact/likelihood assessment. Do not compare values across materially different scopes or configurations. Correlation and remediation planning are not part of this module.
 
 ## Integrity and outputs
 
@@ -40,4 +40,4 @@ Outputs: risk.json (all normalized findings, queues, source and module summaries
 
 ## Validation and approval
 
-See [validation evidence](../evidence/risk-score/validation.txt), [summary](../evidence/risk-score/summary.json), [PowerShell parser](../evidence/risk-score/parser.log), [Pester results](../evidence/risk-score/pester.log). Sample outputs are reproducible using the command above; the complete bilingual output archive is delivered separately. No live AD, Windows, publication, merge or recurring job. The earlier draft (commit 95cc234c3e421348f5f005de8b062219bc98eb4c) remains in Git history; its reference-only results are not native execution evidence. This commit supersedes its provisional implementation while retaining its weighted metric. Owner accepted Phase 11.5.4; Phase 11.6.1 awaits individual acceptance.
+See [validation evidence](../evidence/risk-score/validation.txt), [summary](../evidence/risk-score/summary.json), [PowerShell parser](../evidence/risk-score/parser.log), [Pester results](../evidence/risk-score/pester.log). Sample outputs are reproducible using the command above; the complete bilingual output archive is delivered separately. No live AD, Windows or recurring job. Earlier reference-only results are not native execution evidence.

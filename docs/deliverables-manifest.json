@@ -80,14 +80,14 @@
     },
     {
       "path": "ROADMAP.md",
-      "sha": "75bf8419296b27c2765641f811a753b79bc77c0c",
-      "size": 3920,
+      "sha": "62fb4ca407cff90fe5b3c2396f6e79262a8de60a",
+      "size": 2168,
       "mode": "100644"
     },
     {
       "path": "ROADMAP.pt-BR.md",
-      "sha": "7f6e0bdd4c74336255d45f2bc6054e6d6f4398b4",
-      "size": 3601,
+      "sha": "a09c90314c964a216edb8b6eea566f7290578444",
+      "size": 2005,
       "mode": "100644"
     },
     {
@@ -278,20 +278,20 @@
     },
     {
       "path": "ad-identity-governance/README.md",
-      "sha": "88664d94533151f3f1853d2f6d52a08c4826f5f9",
-      "size": 6602,
+      "sha": "862e778fc442ba38e29de3c64190ead51f987661",
+      "size": 4977,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/README.pt-BR.md",
-      "sha": "e0de035601c9a6760c8b6490af98295b5b5434e5",
-      "size": 7610,
+      "sha": "0cfa2ff1ed2dfe339a50dbae41aaf6227c82fea7",
+      "size": 5574,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/ROADMAP.md",
-      "sha": "c8a227091a651092913fb3185d3e105b01f77c0e",
-      "size": 8477,
+      "sha": "433cfb9bb589e82da978f79f11575cdc5a30003f",
+      "size": 2518,
       "mode": "100644"
     },
     {
@@ -434,350 +434,350 @@
     },
     {
       "path": "ad-identity-governance/docs/access-review.md",
-      "sha": "672bf5357412ee44c7319a33941da7f5c0be868c",
-      "size": 4521,
+      "sha": "aeb61b3b0428827576633e577380689132904cb9",
+      "size": 4456,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/access-review.pt-BR.md",
-      "sha": "7c329f038bd32c281960b7f0e3b7b6aa0f57e8b8",
-      "size": 4492,
+      "sha": "05627bd7abd861ed04a2992af39bb6b846ffb5b8",
+      "size": 4436,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/adminsdholder.md",
-      "sha": "12b0d9c73e6e7042e2772f3eae4b8ea6bfa09519",
-      "size": 4571,
+      "sha": "d9ffe12d3c2db50ef56d5eaed4bf00e77b62d502",
+      "size": 4524,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/adminsdholder.pt-BR.md",
-      "sha": "9ed9972c5d1e0aa23529f6a0dca04e1f8ebfa6e7",
-      "size": 4779,
+      "sha": "5bc7df595fe5229c9305529dc8d57522f0416707",
+      "size": 4718,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/compliance-mapping.md",
-      "sha": "732bb77b0bf4af5f09f06ed2eb091e98f390101a",
-      "size": 5952,
+      "sha": "a85b969a493b0d790b0070ea1ccc9b7a40bf3797",
+      "size": 5849,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/compliance-mapping.pt-BR.md",
-      "sha": "b31fa2106b72aca8e058bb3e5c62acc17e5956ba",
-      "size": 6172,
+      "sha": "b740080854a5539e51b9e6fe461aa50dda26dda3",
+      "size": 6059,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/computer-compliance.md",
-      "sha": "795827a6ef629ebe0eeed7822922fa4c29d34ea5",
-      "size": 3410,
+      "sha": "d6203ccdf61f1f056e1f9429a7f67a81b9f79b81",
+      "size": 3395,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/computer-compliance.pt-BR.md",
-      "sha": "9d6ef243b2dac4a3c7103ef125e5a12116cd4571",
-      "size": 3234,
+      "sha": "5e7a3db54767fe31418c73844184934f304a71a8",
+      "size": 3220,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/cross-department.md",
-      "sha": "28c035a21ebb7016a96fc003307cf6f9e954b0ee",
-      "size": 4244,
+      "sha": "4d0f0187e8ec57ac28b345f7cca6105ae92aefc1",
+      "size": 4218,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/cross-department.pt-BR.md",
-      "sha": "23a6cf93a57071257f6bb02bc417247d1d9f8a39",
-      "size": 4180,
+      "sha": "0c70b9e6d8561fc88fa3f2ee53cf911f248cb312",
+      "size": 4163,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/dc-health.md",
-      "sha": "e460050e093d3e1a5682ef15284275537e8d28ac",
-      "size": 4874,
+      "sha": "5a629d1e413df38909f530f358599a5807977ea7",
+      "size": 4860,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/dc-health.pt-BR.md",
-      "sha": "fab9654d34efeb526e65f4b39c6a369efa60ec76",
-      "size": 4908,
+      "sha": "4527b6c88fa8b101a18e051c2771a849f968a962",
+      "size": 4897,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/delegation.md",
-      "sha": "6beecb72217c62a4cac0f574cc1a852eaf4d9f4e",
-      "size": 4730,
+      "sha": "993ed6100898ef13e8115d1c5437a9f1e2204efd",
+      "size": 4666,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/delegation.pt-BR.md",
-      "sha": "63835c886e744d2490eadde06aa6b8f9e9eaaa9f",
-      "size": 4633,
+      "sha": "4a1f70f19ca085665065f5fc3d3014f1e5d56ad1",
+      "size": 4575,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/disabled-access.md",
-      "sha": "ef0530f11b61d3fc8d019265f687efb03543eda1",
-      "size": 3670,
+      "sha": "a71ccfdded3633c02010eae5981a56bf771ae699",
+      "size": 3608,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/disabled-access.pt-BR.md",
-      "sha": "25b58c8417f05ae2ec6929a37a4a3b5bd589b7e7",
-      "size": 3457,
+      "sha": "8526d53169dac8c33864d7ca86b57d60afe4f73f",
+      "size": 3401,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/empty-groups.md",
-      "sha": "4951ac2fa65a102070a1e2a566e1e2ab9a052048",
-      "size": 4491,
+      "sha": "ba9cb1d15e0a7afc3bfa390e4a82f7f19baf1cab",
+      "size": 4465,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/empty-groups.pt-BR.md",
-      "sha": "a4666524813974e2f2b70754b356e5ed4ca9c28e",
-      "size": 4602,
+      "sha": "bf1811db1117fbe436a4de8288588b737a0ed160",
+      "size": 4585,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/evidence-export.md",
-      "sha": "942d4ff907f875efa56221c308576b8af8e249e3",
-      "size": 2699,
+      "sha": "437a858a8fa082f0ca4ae02d3de2a5ee8c64d516",
+      "size": 2569,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/evidence-export.pt-BR.md",
-      "sha": "64763430b5d7beb8ded6cb8400a442e12a428fa6",
-      "size": 2831,
+      "sha": "62289f965a3ef4be3ea406f031eea9b0d85e45cc",
+      "size": 2684,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/executive-report.md",
-      "sha": "885f29de85d87fa51306b8bbc2d466c0c2dad172",
-      "size": 3052,
+      "sha": "8d3fcb8b3a5b3481d8531352341f97fab0ae241c",
+      "size": 2980,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/executive-report.pt-BR.md",
-      "sha": "bad2e2fb916eb6abf4778f02f6ea9705a00679ad",
-      "size": 3176,
+      "sha": "d855df15d2e41b930dafd08200598316bc6e2031",
+      "size": 3053,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/governance-dashboard.md",
-      "sha": "817156e644dc45a3f3896fffc1c2a61824fa2825",
-      "size": 2092,
+      "sha": "a51bd0ecdc362c7f39223b4d610471b07ce5847b",
+      "size": 1960,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/governance-dashboard.pt-BR.md",
-      "sha": "6a6688e854c7ead87d83987d00e23ec4732e8d3c",
-      "size": 2214,
+      "sha": "a43ee39c611f784e90d642b3f02b2ac63c712ca8",
+      "size": 2055,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/gpo-audit.md",
-      "sha": "6567109730451d3f658af36d1abb7d973d93cd6f",
-      "size": 3211,
+      "sha": "bc835b634c7feccc35683957d7577a4086c6d99c",
+      "size": 3196,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/gpo-audit.pt-BR.md",
-      "sha": "18010a3c7242dea55b35c6cc8e93604f38a38934",
-      "size": 3157,
+      "sha": "003784140509a1305e556adddc5582a417b8a593",
+      "size": 3143,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/group-ownership.md",
-      "sha": "d71d9ab34f286b752217340d8b1da21435cb638e",
-      "size": 3943,
+      "sha": "1fa55ed91f836620da440ae3cdf17d65a6545750",
+      "size": 3917,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/group-ownership.pt-BR.md",
-      "sha": "5f22ffad40aefe38476a25eb5d908a9fb2952d6e",
-      "size": 4008,
+      "sha": "bdd3cdec3e8aef8f0b06476e1e25aeaf7ca7f8e7",
+      "size": 3991,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/inactive.md",
-      "sha": "78e666768b9b4be5f27ba56e23ea9e02032bd3ba",
-      "size": 3984,
+      "sha": "c20f9839d1404522448d5ac2873e4e5501fbc409",
+      "size": 3920,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/inactive.pt-BR.md",
-      "sha": "fe5034654e91e905916cfde724e2bd46e4dd1f0f",
-      "size": 3978,
+      "sha": "014d51e754bbf20aff971299599face65e2a3290",
+      "size": 3920,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/lifecycle.md",
-      "sha": "e19b766ce0058d76c92c7a3b7fae91964527c474",
-      "size": 4716,
+      "sha": "e30e82e17b2fa354bc6c8a33111c8d7c68540ebd",
+      "size": 4654,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/lifecycle.pt-BR.md",
-      "sha": "44e82311b4952509946f48c3b683a9f908a4f6c1",
-      "size": 4620,
+      "sha": "6d9dcd905de86513e69d52fce4dd153d60854639",
+      "size": 4564,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/nested.md",
-      "sha": "5ab7f1967bb2cb412f91a6358560e8ccc444651c",
-      "size": 4353,
+      "sha": "31bf09d9606040e4a6cb3f6386442b7decc955c8",
+      "size": 4306,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/nested.pt-BR.md",
-      "sha": "c76706b3ab3630c68437eb47d011a9e5aa5bb03c",
-      "size": 4434,
+      "sha": "85424357fe7e96965bb0aa0236e2f2e10f24842a",
+      "size": 4373,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/ntfs.md",
-      "sha": "7066402ce611558911a6fe3649a2e7a76b3540fc",
-      "size": 4527,
+      "sha": "9dffe7141cb0c92504a8ce55e8b2f9216eaad434",
+      "size": 4501,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/ntfs.pt-BR.md",
-      "sha": "070f3764601a481868f265699ec1c7c7909578d0",
-      "size": 4588,
+      "sha": "b32da2055cd1ba248a5b23943b629c0597958d9a",
+      "size": 4571,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/orchestrator.md",
-      "sha": "830ae87bfbd198df80002560858ffe0f3973e99c",
-      "size": 2927,
+      "sha": "c00b29021c7b69dc06e7fdc031019c8df7a67f04",
+      "size": 2904,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/orchestrator.pt-BR.md",
-      "sha": "72dcf232c0971524ab5213801e868efb72fcba33",
-      "size": 2942,
+      "sha": "90713a10dfc3ce5f3f0ac62d08427c5b436ec7e0",
+      "size": 2919,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/orphan.md",
-      "sha": "83d234aba6ab6cf74bc92a091d975598e01c2709",
-      "size": 4185,
+      "sha": "607a4c93eedcce166d5c3a9ac3cb1950e601c69e",
+      "size": 4121,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/orphan.pt-BR.md",
-      "sha": "a25d0a29e1bd37f1c3edcd53b2d28af317afd8e1",
-      "size": 4231,
+      "sha": "408f53ad8937aaa677c8eb0acd7f8704039ebca4",
+      "size": 4173,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/ou-compliance.md",
-      "sha": "b3e80f4312dbb8d706b2566d5b2bd1911e3b8b99",
-      "size": 4596,
+      "sha": "a66fd99a1a24574cb61e791dfca356583cbafc46",
+      "size": 4570,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/ou-compliance.pt-BR.md",
-      "sha": "32ecf6ffcc0000077f963e25928f09e7610f7537",
-      "size": 4617,
+      "sha": "0c367c7519c6d3c988046ca20f6c7b1dcb340617",
+      "size": 4600,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/password-compliance.md",
-      "sha": "3ef09f1715ba215b9a0af11d003fb7089f8d4f82",
-      "size": 5150,
+      "sha": "62511df6b55860566672fada9514c03bbf0f36a4",
+      "size": 5099,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/password-compliance.pt-BR.md",
-      "sha": "0072bfd88261846ba6e337d5c46e21068e072602",
-      "size": 5085,
+      "sha": "7182ecefd18de272a25a30e5c0583ab0d1b72765",
+      "size": 5036,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/privilege.md",
-      "sha": "a871442b77e1addb330d814b60d8e7ad1a67d084",
-      "size": 4026,
+      "sha": "2a542c6abf4b2673f00edcf834485082e47cf229",
+      "size": 4009,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/privilege.pt-BR.md",
-      "sha": "7ccee4168027f22cbd2b3f7f5503777c5ab2ab2c",
-      "size": 4275,
+      "sha": "c3db1fa28c634b7db22580ce6f3af925434c2db8",
+      "size": 4259,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/remediation-plan.md",
-      "sha": "3b2031f3a0c79b13a2759f24f97908be44f00cc2",
-      "size": 5148,
+      "sha": "6b3d85cc9be9f56b35f86d880c713de1fcb7decf",
+      "size": 5054,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/remediation-plan.pt-BR.md",
-      "sha": "016205755fb8189fa4800e60f639c302923098d1",
-      "size": 4424,
+      "sha": "a19c4344c81da12eb452cf310ca6cbc9abc77f28",
+      "size": 4361,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/risk-score.md",
-      "sha": "78ba098343a1455aad0744108224e82d0f76d957",
-      "size": 5969,
+      "sha": "baa04a774bfb999375aed26dcbe6213135df8267",
+      "size": 5685,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/risk-score.pt-BR.md",
-      "sha": "c778e42377e8df1a8f7afd818554af86f4b5da87",
-      "size": 6079,
+      "sha": "32f4639d9310174b0ffd2b9ace5b64c2be658e25",
+      "size": 5757,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/service-accounts.md",
-      "sha": "6867a27f1a2a17c8e3461bfac4bb0a8e6fbd5ff7",
-      "size": 4285,
+      "sha": "4b29534fda4a49ea65e534deb88e14bbd3e9376a",
+      "size": 4223,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/service-accounts.pt-BR.md",
-      "sha": "8bd125c7406ce5f0fc180a4ba1f9e8b6ea24810c",
-      "size": 4022,
+      "sha": "cb378f0a328a4c1af137578c91e06388dc2d5abf",
+      "size": 3966,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/share-permissions.md",
-      "sha": "f2d8e066fb8878b3249f9b09f94d3b638bb73222",
-      "size": 3873,
+      "sha": "445006c8f8c785c138fe097684ceed8c028278f2",
+      "size": 3827,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/share-permissions.pt-BR.md",
-      "sha": "c4bbb467c5228f435bb89dbf7e9d198a39bcbbdb",
-      "size": 3599,
+      "sha": "ab266be04c8eef16c05fac90451f2cd60ad6672c",
+      "size": 3563,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/snapshot-comparison.md",
-      "sha": "28cbed16bb0ae68239f73a85149e29761b91fe62",
-      "size": 2550,
+      "sha": "9fb5a50460bfd204f6581511a1828981905b70b0",
+      "size": 2427,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/snapshot-comparison.pt-BR.md",
-      "sha": "4e568531bfa05baa34eec681dcc5c95ffb1654fd",
-      "size": 2723,
+      "sha": "7bd20db1b7708a98c46b69255510e5039f930b82",
+      "size": 2575,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/sod.md",
-      "sha": "4484b949bd6f39841449c0e40b8571b1df617f49",
-      "size": 4739,
+      "sha": "7f465b23fac727ab284463f2cac866a5007ce4eb",
+      "size": 4713,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/docs/sod.pt-BR.md",
-      "sha": "e47ca8945ccebe0553629d91e114b5c6f6723502",
-      "size": 4644,
+      "sha": "9e0260a66761436cf08898b01a602f907e5473dc",
+      "size": 4653,
       "mode": "100644"
     },
     {
@@ -2726,14 +2726,14 @@
     },
     {
       "path": "docs/case-studies/README.md",
-      "sha": "80e34a0f0831e8405916d71e8c863ab0f42b5b3d",
-      "size": 8345,
+      "sha": "bbd837cb29f48d66c3e61bcb94809ed0a2a16a01",
+      "size": 8350,
       "mode": "100644"
     },
     {
       "path": "docs/case-studies/README.pt-BR.md",
-      "sha": "c6add3057ac951ed3545d0907f5d9fb734b55ff2",
-      "size": 9274,
+      "sha": "143e7a508660177aafc04e98076eb283fc27cc44",
+      "size": 9275,
       "mode": "100644"
     },
     {
@@ -2810,20 +2810,20 @@
     },
     {
       "path": "docs/deliverables-inventory.md",
-      "sha": "8e7d9e75c9d0d22dbcfc9b715b02673680d2b926",
-      "size": 14094,
+      "sha": "36813bc1aef725a7d365d80b10902a36f0dae320",
+      "size": 14254,
       "mode": "100644"
     },
     {
       "path": "docs/deliverables-inventory.pt-BR.md",
-      "sha": "0623076dd41e40b7c42b6f48b83a164b9694b2d4",
-      "size": 14281,
+      "sha": "69d222effb40c135ebd91f75737adf56042bba4e",
+      "size": 14469,
       "mode": "100644"
     },
     {
       "path": "docs/international-review/check_review.py",
-      "sha": "be85e882afca7519500e7d0dc7dee38ecd448a2e",
-      "size": 4438,
+      "sha": "74c42e984322102ef54637a8ed95b53f3a5b7c1a",
+      "size": 4502,
       "mode": "100644"
     },
     {
@@ -2864,14 +2864,14 @@
     },
     {
       "path": "presentation/README.md",
-      "sha": "369e6ce4102e305ca376fb620f601892f040dfae",
-      "size": 7967,
+      "sha": "b66da640006485c6fc06eccdba828253adfca3a3",
+      "size": 8062,
       "mode": "100644"
     },
     {
       "path": "presentation/README.pt-BR.md",
-      "sha": "21c66fa9b6323a905fc233ae068924ab279ea818",
-      "size": 7325,
+      "sha": "6eb0ae1e7014f9c316570c0689e2d6f0a8891fea",
+      "size": 7421,
       "mode": "100644"
     },
     {
@@ -2882,26 +2882,26 @@
     },
     {
       "path": "projects/access-review-automation/README.md",
-      "sha": "62bba8e065d92b890a8ca40b2482839b9e0e809b",
-      "size": 3405,
+      "sha": "2c081fe99f1bc2b6ab03b640c9debe8239302015",
+      "size": 3424,
       "mode": "100644"
     },
     {
       "path": "projects/access-review-automation/README.pt-BR.md",
-      "sha": "a868763a1114ccf823aa5f5a70a4b5a4de721f50",
-      "size": 2649,
+      "sha": "eae8fecfa93b1ef8e0f0434719f403abd6bce64b",
+      "size": 2635,
       "mode": "100644"
     },
     {
       "path": "projects/access-review-automation/data/README.md",
-      "sha": "529b97f60b54b7ca225de0fe8820f852c8111e37",
-      "size": 1418,
+      "sha": "0831d180bf047c5631fa84d8a8513a8cc84b385f",
+      "size": 1450,
       "mode": "100644"
     },
     {
       "path": "projects/access-review-automation/data/README.pt-BR.md",
-      "sha": "fe97653a6172ab395dd3514bce3cda2a827b7de2",
-      "size": 1001,
+      "sha": "9858b4c797654a07c8ec45722135af95f1a5a200",
+      "size": 1009,
       "mode": "100644"
     },
     {
@@ -2918,14 +2918,14 @@
     },
     {
       "path": "projects/access-review-automation/reports/README.md",
-      "sha": "0f64d4f75e7d74dc556dc65d967895b3c536f60a",
-      "size": 1678,
+      "sha": "152cbe21f91997a47637769f7d65c2c8d821baa9",
+      "size": 1694,
       "mode": "100644"
     },
     {
       "path": "projects/access-review-automation/reports/README.pt-BR.md",
-      "sha": "eeaaeefa2f94bfde2e2e54b26aadb12663b77289",
-      "size": 1163,
+      "sha": "55265fa12db98e16f2aa4767562d359130ac5c90",
+      "size": 1171,
       "mode": "100644"
     },
     {
@@ -2966,26 +2966,26 @@
     },
     {
       "path": "projects/cybersecurity-risk-dashboard/README.md",
-      "sha": "6d57a9cd936f942f48172f4b8bea98fa52619977",
-      "size": 2536,
+      "sha": "3f29de42306154683714542a6453cca49ebb4e95",
+      "size": 2595,
       "mode": "100644"
     },
     {
       "path": "projects/cybersecurity-risk-dashboard/README.pt-BR.md",
-      "sha": "fd8f560e35048ea8f64aba40dec0b7515a05e332",
-      "size": 2692,
+      "sha": "65f361fb624b7b52046fb8bdae549b1a6d446e01",
+      "size": 2760,
       "mode": "100644"
     },
     {
       "path": "projects/cybersecurity-risk-dashboard/docs/methodology.md",
-      "sha": "84b20ff10afb0a459ce003bbb245cba70424abf4",
-      "size": 3056,
+      "sha": "6d137c822006f2561d18c59002ea533324067cb3",
+      "size": 3088,
       "mode": "100644"
     },
     {
       "path": "projects/cybersecurity-risk-dashboard/docs/methodology.pt-BR.md",
-      "sha": "e795099ca755e151aae2a7a66f3c07c45e9f29a1",
-      "size": 2197,
+      "sha": "0457369a831388660fa09000901d65713b078469",
+      "size": 2211,
       "mode": "100644"
     },
     {
@@ -3050,14 +3050,14 @@
     },
     {
       "path": "projects/dora-compliance-framework/README.md",
-      "sha": "75d9f4777862d0019d6e39bce82552cba12c622e",
-      "size": 2227,
+      "sha": "be56c35e54194dff6cc132395b4b78c056c7a2ab",
+      "size": 2263,
       "mode": "100644"
     },
     {
       "path": "projects/dora-compliance-framework/README.pt-BR.md",
-      "sha": "986f086c0dd07990926cb76d2f2e856bc4272c4b",
-      "size": 2051,
+      "sha": "f1f7ee94df448201ff7940d75c8ff098d71a7415",
+      "size": 2070,
       "mode": "100644"
     },
     {
@@ -3104,14 +3104,14 @@
     },
     {
       "path": "projects/dora-compliance-framework/docs/methodology.md",
-      "sha": "51846132773f70efe50a67989ca8f9ff36c764ce",
-      "size": 3012,
+      "sha": "0599357c84a31f7bbc0be867d616341105a9c955",
+      "size": 3029,
       "mode": "100644"
     },
     {
       "path": "projects/dora-compliance-framework/docs/methodology.pt-BR.md",
-      "sha": "f5e4ac5497ca02540572339677b37b0cc3ed7870",
-      "size": 2306,
+      "sha": "8cfc058a7cd7cf4f1776108e15eeb963357bcb28",
+      "size": 2315,
       "mode": "100644"
     },
     {
@@ -3152,14 +3152,14 @@
     },
     {
       "path": "projects/iam-governance-framework/README.md",
-      "sha": "a8cce371cf59e8bf6d2b6cd18c00e0fedc0e0a48",
-      "size": 3481,
+      "sha": "05934b3b4caf25b4aaba66c0f1b443296953f1b3",
+      "size": 3438,
       "mode": "100644"
     },
     {
       "path": "projects/iam-governance-framework/README.pt-BR.md",
-      "sha": "72f3676e12d12c9ddc6c041da089655f3f63d011",
-      "size": 2854,
+      "sha": "6baa4ff5c10cfcfef8a67e102800fb6ba8e7a98f",
+      "size": 2826,
       "mode": "100644"
     },
     {
@@ -3254,26 +3254,26 @@
     },
     {
       "path": "projects/iso27001-gap-assessment/README.md",
-      "sha": "ecc9d22da403de6536eddd4fea9956bf06485655",
-      "size": 3376,
+      "sha": "cc4280813e657d326ec641dad2e6295337739e6b",
+      "size": 3434,
       "mode": "100644"
     },
     {
       "path": "projects/iso27001-gap-assessment/README.pt-BR.md",
-      "sha": "051f63a735b2a5fabad429917d22e5a37a3bcbf3",
-      "size": 2479,
+      "sha": "ca37587a77ca2a05883b5c1890d3eabeffddd42d",
+      "size": 2470,
       "mode": "100644"
     },
     {
       "path": "projects/iso27001-gap-assessment/data/README.md",
-      "sha": "fd89121cab787bcc9da40234f918a4be744e7ae9",
-      "size": 1076,
+      "sha": "1cbf74f6cdbfaa9a4a9d3262c457f22c1e74cb56",
+      "size": 1099,
       "mode": "100644"
     },
     {
       "path": "projects/iso27001-gap-assessment/data/README.pt-BR.md",
-      "sha": "8649503d0a432ecc28a1b5b748a6a080b53e5feb",
-      "size": 929,
+      "sha": "dcb8040ff2c03da8d6e291f197fbd46e6a8a6d83",
+      "size": 975,
       "mode": "100644"
     },
     {
@@ -3302,14 +3302,14 @@
     },
     {
       "path": "projects/iso27001-gap-assessment/reports/README.md",
-      "sha": "d591e55be320816b239b7692a59fa7b4836bc140",
-      "size": 1069,
+      "sha": "4a6fc79716c0c39472bad28b56ae2d3383aaa2a3",
+      "size": 1089,
       "mode": "100644"
     },
     {
       "path": "projects/iso27001-gap-assessment/reports/README.pt-BR.md",
-      "sha": "d1a64df7e3bc136dc1014cda866e313e60b02bae",
-      "size": 864,
+      "sha": "eab146d07c642af848455c762ba567505b54fdcf",
+      "size": 873,
       "mode": "100644"
     },
     {
@@ -3350,14 +3350,14 @@
     },
     {
       "path": "projects/nis2-compliance-assessment/README.md",
-      "sha": "96f3200f80a6246590eac135780ff310558c426d",
-      "size": 2078,
+      "sha": "2761b46f4faa9e517bec116fa0635feb8ae1ef49",
+      "size": 2102,
       "mode": "100644"
     },
     {
       "path": "projects/nis2-compliance-assessment/README.pt-BR.md",
-      "sha": "0a04db6a74b228afa02be0576d46e8e599bd8e04",
-      "size": 1753,
+      "sha": "e4ad4af6d32810ec7ce6a966cb8279d20ffbb661",
+      "size": 1782,
       "mode": "100644"
     },
     {
@@ -3392,14 +3392,14 @@
     },
     {
       "path": "projects/nis2-compliance-assessment/docs/methodology.md",
-      "sha": "6b936b85a0850ce991d4783412f40286d8d050f3",
-      "size": 3096,
+      "sha": "32e59dd0cbc6666a3537a140ba16b010d2bceef5",
+      "size": 3178,
       "mode": "100644"
     },
     {
       "path": "projects/nis2-compliance-assessment/docs/methodology.pt-BR.md",
-      "sha": "cd86ecf912fd2a446ab8a38a4ef64cfdd5cbc32a",
-      "size": 2279,
+      "sha": "aa7f6573913219b24e3967326ed21fab0e19f621",
+      "size": 2302,
       "mode": "100644"
     },
     {
@@ -3440,14 +3440,14 @@
     },
     {
       "path": "projects/third-party-risk-assessment/README.md",
-      "sha": "3ea67c06c15b482806b1e6013bf985aa23fc45fc",
-      "size": 2131,
+      "sha": "756e1b4a1041f7f90e87c683306d9ea6ee629921",
+      "size": 2171,
       "mode": "100644"
     },
     {
       "path": "projects/third-party-risk-assessment/README.pt-BR.md",
-      "sha": "1f68e33237884e091494d0f8526410d32d71e1ea",
-      "size": 1803,
+      "sha": "a4ec2143eea3a147190bcf93a6a36e8c2dd56483",
+      "size": 1821,
       "mode": "100644"
     },
     {
@@ -3482,14 +3482,14 @@
     },
     {
       "path": "projects/third-party-risk-assessment/docs/methodology.md",
-      "sha": "dc7ccdca0077e551a8f554587e8f3bc68b2c5e91",
-      "size": 2825,
+      "sha": "5c83aacd898c1d426973326a8ce0512e359a1d8f",
+      "size": 2842,
       "mode": "100644"
     },
     {
       "path": "projects/third-party-risk-assessment/docs/methodology.pt-BR.md",
-      "sha": "9fcd51212631e9487b9689f3c5715c80f929fc74",
-      "size": 2116,
+      "sha": "c6a0e3035938aeef433879c6a69b55f52f30ab47",
+      "size": 2125,
       "mode": "100644"
     },
     {

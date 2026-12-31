@@ -1,4 +1,4 @@
-# Phase 11.6.4 | Executive reporting
+# Executive reporting
 
 [Português brasileiro](executive-report.pt-BR.md)
 
@@ -23,8 +23,8 @@ pwsh -NoProfile -File ./Get-ADExecutiveReport.ps1 -PlanDate 2026-12-31 -OutputDi
 ./Get-ADExecutiveReport.ps1 -PlanDate 2026-12-31 -EvidencePath ./evidence/dc-health/demo/evidence.json -OutputDirectory ./executive-partial
 ```
 
-The outputs are executive.json, modules.csv, executive.en.html, executive.pt-BR.html, and audit.jsonl. HTML is standalone, bilingual, responsive and has only local links; tables scroll within bounded containers. A successful completion marker is mandatory; a failed write can leave partial results. Output never overwrites an existing directory. No AD or network required. No PDF or interactive governance dashboard in this phase.
+The outputs are executive.json, modules.csv, executive.en.html, executive.pt-BR.html, and audit.jsonl. HTML is standalone, bilingual, responsive and has only local links; tables scroll within bounded containers. A successful completion marker is mandatory; a failed write can leave partial results. Output never overwrites an existing directory. No AD or network required. No PDF or interactive governance dashboard in this module.
 
 ## Validation and gate
 
-Target full fixture: 21 sources, 1,158 observations, 493 pass, 302 fail, 295 unknown, 68 not applicable, 597 proposed tasks. DC-only: 1/21 source, 164 observations, 99 proposed tasks (20 missing-source tasks). Refer to executable validation evidence under `evidence/executive-report/`. Owner accepted on 2026-12-31 and authorized Phase 11.6.5.
+Target full fixture: 21 sources, 1,158 observations, 493 pass, 302 fail, 295 unknown, 68 not applicable, 597 proposed tasks. DC-only: 1/21 source, 164 observations, 99 proposed tasks (20 missing-source tasks). Refer to executable validation evidence under `evidence/executive-report/`.

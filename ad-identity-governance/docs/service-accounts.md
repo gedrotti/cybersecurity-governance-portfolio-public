@@ -1,4 +1,4 @@
-# Phase 11.3.4 | Service account audit
+# Service account audit
 
 Version 0.9.0. Governance review of AD service identities, not runtime discovery, authentication testing or credential inspection.
 
@@ -25,4 +25,3 @@ if($r.FailedCount -or $r.TotalCount -eq 0 -or $r.SkippedCount -or $r.Inconclusiv
 
 Separate approval, Windows RSAT, least-privileged read-only identity, private AuthorizedLab policy, explicit DC FQDN and simple OU DN. Read one DC, enumerate scoped AD users and managed-service-account objects (20,000 combined cap; overflow rejected). Resolve exactly the domain Admins SID and builtin Administrators SID (may be outside OU but within verified domain); observe direct memberOf or domain-admin primary group ID only. No negative privilege conclusion, nested groups, SIDHistory, local privileges, service/host runtime, actual gMSA retrieval ACL, password retrieval or vault API. No password hashes or secrets requested, no changes. DC and OU completeness unverified; dMSA discovery depends on RSAT/server support. Do not commit real identity data. Review with service owner and test dependencies before proposed changes. No production certification.
 References: [Microsoft managed service accounts overview](https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview), [Manage gMSA](https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/getting-started-with-group-managed-service-accounts).
-11.3.3 and 11.3.4 owner accepted (2026-12-30).
