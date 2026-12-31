@@ -1,6 +1,6 @@
 # Verificação da edição pública
 
-Esta edição reúne dados sintéticos, sete estudos de caso e o toolkit AD. Os originais das evidências permanecem preservados; apenas os prefixos de caminhos internos foram removidos das cópias dos logs. Objetos Git do histórico anterior não fazem parte desta edição. Identificadores de evidência histórica não são links para commits públicos.
+Esta edição reúne dados sintéticos, sete estudos de caso e o toolkit AD. Os originais das evidências permanecem preservados. A árvore atual mantém as evidências fictícias necessárias e exemplos selecionados; relatórios e logs históricos permanecem no snapshot público anterior. Objetos Git do histórico anterior não fazem parte desta edição. Identificadores de evidência histórica não são links para commits públicos.
 
 Comece pelo [portfólio](../../README.pt-BR.md), [inventário](../deliverables-inventory.pt-BR.md) ou [estudos de caso](../case-studies/README.pt-BR.md). Baixe os painéis HTML e abra-os localmente. O [site bilíngue](../../website/index.html) aponta para os arquivos da edição pública.
 
@@ -20,3 +20,5 @@ python -B docs/public-release/check_public.py
 | Chromium nativo | 19 aprovados |
 
 A [evidência do GitHub Actions](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53010998129) inclui workflow reproduzível e logs separados de PowerShell e navegador. Os resultados são sintéticos, não representam AD real, prontidão para produção ou conformidade jurídica. A verificação de acesso público é independente destes testes.
+
+[Curadoria e acervo histórico](../deliverables-inventory.pt-BR.md).

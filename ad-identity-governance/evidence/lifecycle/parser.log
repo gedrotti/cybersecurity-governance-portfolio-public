@@ -1,6 +1,0 @@
-Get-ADIdentityLifecycleAudit.ps1 : parser OK
-src/ADIGT.Lifecycle.psm1 : parser OK
-src/ADIGT.Foundation.psm1 : parser OK
-tests/Lifecycle.Tests.ps1 : parser OK
-Get-ADDomain
-Get-ADUser

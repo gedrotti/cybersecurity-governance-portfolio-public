@@ -26,12 +26,24 @@ The output directory must be new with an existing parent. Outputs: bilingual sta
 Only Fixture mode and corp.example.com are accepted by the CLI. IDs are DEMO-numbers and subjects LAB-*; each finding contains bilingual evidence and recommendation, status (Pass, Fail, Unknown, NotApplicable), severity, and module name. Real data must not be passed as fixture content; identifiers alone do not prove anonymization. Coverage = decided / applicable; pass among decided = pass / decided. Zero denominators are N/A. These are not compliance scores. Severity weights are validated but reserved for the future risk module; language is reserved for future preferences (both reports are always rendered). CSV text is guarded against common formula prefixes and HTML text is encoded; JSON preserves original evidence.
 
 ### Validation
-See [evidence](evidence/validation.txt), [Pester execution](evidence/pester.log), [PowerShell parser](evidence/parser.log), [English sample](evidence/demo/report.en.html) and [Portuguese sample](evidence/demo/report.pt-BR.html). 31 passed, 0 failed on Debian 13, PowerShell 7.6.11 and Pester 5.7.1. No Windows/AD validation and no production readiness assertion.
+See [evidence](evidence/validation.txt), [Baseline CI](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53039201275), [English sample](evidence/demo/report.en.html) and [Portuguese sample](evidence/demo/report.pt-BR.html). 31 passed, 0 failed on Debian 13, PowerShell 7.6.11 and Pester 5.7.1. No Windows/AD validation and no production readiness assertion.
 
 ### Roadmap
 See [module catalogue](ROADMAP.md). The Microsoft AD DS tier model and modern enterprise access model inform privileged-account policy; ADM0/ADM1/ADM2 are local naming conventions, not universal mandated names.
 - [Microsoft AD DS tier model](https://learn.microsoft.com/windows-server/identity/ad-ds/tier-model)
 - [Microsoft enterprise access model](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model)
+
+## Selected samples
+
+* [Privileged accounts](evidence/privilege/demo/report.en.html) · [CSV](evidence/privilege/demo/findings.csv)
+* [Access reviews](evidence/access-review/demo/report.en.html) · [CSV](evidence/access-review/demo/findings.csv)
+* [Segregation of duties](evidence/sod/demo/report.en.html) · [CSV](evidence/sod/demo/findings.csv)
+* [NTFS permissions](evidence/ntfs/demo/report.en.html) · [CSV](evidence/ntfs/demo/findings.csv)
+* [Domain controller health](evidence/dc-health/demo/report.en.html) · [CSV](evidence/dc-health/demo/findings.csv)
+* [Service accounts](evidence/service-accounts/demo/report.en.html) · [CSV](evidence/service-accounts/demo/findings.csv)
+* [Group Policy](evidence/gpo-audit/demo/report.en.html) · [CSV](evidence/gpo-audit/demo/findings.csv)
+
+Other reports are reproducible using each module’s documented commands. [Evidence inventory](../docs/deliverables-inventory.md).
 
 ## Module catalogue
 

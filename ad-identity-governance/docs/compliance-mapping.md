@@ -49,4 +49,4 @@ Six outputs: mapping.json, finding-mapping.csv, control-summary.csv, mapping.en.
 
 ## Validation
 
-[Evidence](../evidence/compliance-mapping/validation.txt), [summary](../evidence/compliance-mapping/summary.json), [Pester](../evidence/compliance-mapping/pester.log), [parser](../evidence/compliance-mapping/parser.log). No production access or recurring task.
+[Evidence](../evidence/compliance-mapping/validation.txt), [summary](../evidence/compliance-mapping/summary.json), [Baseline CI](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53039201275). No production access or recurring task.

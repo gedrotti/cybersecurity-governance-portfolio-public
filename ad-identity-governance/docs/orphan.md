@@ -27,7 +27,7 @@ Import-Module Pester -RequiredVersion 5.7.1
 $r=Invoke-Pester -Path ./tests -PassThru -Output Detailed
 if($r.FailedCount -or $r.TotalCount -eq 0){throw 'Test gate failed'}
 ```
-28 fictional user objects and 27 registry entries; HTML EN/PT, CSV, JSON and JSONL completion log. [Validation](../evidence/orphan/validation.txt), [Pester](../evidence/orphan/pester.log), [parser](../evidence/orphan/parser.log), [EN HTML](../evidence/orphan/demo/report.en.html), [PT HTML](../evidence/orphan/demo/report.pt-BR.html).
+28 fictional user objects and 27 registry entries; HTML EN/PT, CSV, JSON and JSONL completion log. [Validation](../evidence/orphan/validation.txt), [Baseline CI](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53039201275), EN HTML (generate locally), PT HTML (generate locally).
 
 ## Optional authorized lab collector
 Separate approval, least-privileged read-only Windows RSAT identity, private AuthorizedLab policy and independent registry, DC FQDN and explicit simple OU DN required. Reads a single DC and scoped user objects (20,000 limit; overflow rejected), maps nonempty manager DNs only within captured objects. No cross-domain lookup or external HR lookup. Empty/unreadable AD attributes are unknown in lab; all enabled lab observations remain Unknown owing to unverified completeness, disabled observations N/A. Collection failure stops. Never commit real data. Windows RSAT and live AD not tested, no production readiness assertion.

@@ -1,6 +1,6 @@
 # Public-edition verification
 
-This edition is derived from synthetic, previously validated portfolio artifacts. It includes all seven governance case studies and the AD toolkit, with historical test evidence. Internal runner path prefixes have been removed in copies of the archived logs; their original results are unchanged. Original historical Git objects are not part of this edition. Historical evidence identifiers are not public commit links. No live directory, production data, or recruiter personal data is used.
+This edition is derived from synthetic, previously validated portfolio artifacts. It includes all seven governance case studies and the AD toolkit, with curated, reproducible test evidence. Historical reports and logs remain in the previous public snapshot; the current tree retains the necessary fixture evidence and selected human-readable outputs. Original historical Git objects are not part of this edition. Historical evidence identifiers are not public commit links. No live directory, production data, or recruiter personal data is used.
 
 Start with the [portfolio](../../README.md), [deliverable inventory](../deliverables-inventory.md), or [case studies](../case-studies/README.md). The standalone [website](../../website/index.html) links to the public-edition GitHub files. Download HTML dashboards and open them locally rather than relying on GitHub's source viewer.
 
@@ -22,3 +22,5 @@ python -B docs/public-release/check_public.py
 | Native Chromium | 19 passed |
 
 [GitHub Actions evidence](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53010998129) includes a reproducible workflow and separate logs for native PowerShell and the browser. Results apply to synthetic fixtures, not a live directory, production readiness or legal compliance. The public-access check is separate from these offline and browser tests.
+
+[Curated inventory and historical archive](../deliverables-inventory.md).

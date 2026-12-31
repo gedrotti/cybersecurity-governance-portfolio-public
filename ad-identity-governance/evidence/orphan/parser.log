@@ -1,6 +1,0 @@
-Get-ADOrphanAccounts.ps1 : parser OK
-src/ADIGT.Orphan.psm1 : parser OK
-src/ADIGT.Foundation.psm1 : parser OK
-tests/Orphan.Tests.ps1 : parser OK
-Get-ADDomain
-Get-ADUser

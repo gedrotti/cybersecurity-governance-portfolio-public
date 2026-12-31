@@ -26,12 +26,24 @@ A pasta de saída deve ser nova e ter diretório pai existente. Saídas: HTML in
 O CLI aceita apenas modo Fixture e corp.example.com. IDs DEMO-numérico e objetos LAB-*; cada achado possui evidência e recomendação bilíngues, status (Pass, Fail, Unknown, NotApplicable), criticidade e módulo. Não inserir dados reais no conteúdo fictício; os identificadores não comprovam anonimização. Cobertura = decididos / aplicáveis; aprovação entre decididos = aprovados / decididos. Denominador zero retorna N/A. Não são índices de conformidade. Pesos de criticidade são validados, mas reservados ao futuro motor de riscos; idioma é reservado para preferências futuras (ambos relatórios são gerados). CSV mitiga prefixos comuns de fórmulas e o HTML codifica texto; JSON preserva evidências originais.
 
 ### Validação
-[Evidências](evidence/validation.txt), [execução Pester](evidence/pester.log), [parser PowerShell](evidence/parser.log), [exemplo inglês](evidence/demo/report.en.html) e [exemplo português](evidence/demo/report.pt-BR.html). 31 aprovados, zero falhas em Debian 13, PowerShell 7.6.11 e Pester 5.7.1. Sem validação Windows/AD ou garantia de prontidão produtiva.
+[Evidências](evidence/validation.txt), [CI de referência](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53039201275), [exemplo inglês](evidence/demo/report.en.html) e [exemplo português](evidence/demo/report.pt-BR.html). 31 aprovados, zero falhas em Debian 13, PowerShell 7.6.11 e Pester 5.7.1. Sem validação Windows/AD ou garantia de prontidão produtiva.
 
 ### Roadmap
 [Catálogo de módulos](ROADMAP.md). O modelo de camadas do AD DS e o modelo empresarial moderno da Microsoft subsidiam a política de contas privilegiadas; ADM0/ADM1/ADM2 são convenções locais, não nomes obrigatórios universais.
 - [Modelo de camadas AD DS Microsoft](https://learn.microsoft.com/windows-server/identity/ad-ds/tier-model)
 - [Modelo empresarial de acesso Microsoft](https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-access-model)
+
+## Exemplos selecionados
+
+* [Contas privilegiadas](evidence/privilege/demo/report.pt-BR.html) · [CSV](evidence/privilege/demo/findings.csv)
+* [Revisões de acesso](evidence/access-review/demo/report.pt-BR.html) · [CSV](evidence/access-review/demo/findings.csv)
+* [Segregação de funções](evidence/sod/demo/report.pt-BR.html) · [CSV](evidence/sod/demo/findings.csv)
+* [Permissões NTFS](evidence/ntfs/demo/report.pt-BR.html) · [CSV](evidence/ntfs/demo/findings.csv)
+* [Saúde de controladores de domínio](evidence/dc-health/demo/report.pt-BR.html) · [CSV](evidence/dc-health/demo/findings.csv)
+* [Contas de serviço](evidence/service-accounts/demo/report.pt-BR.html) · [CSV](evidence/service-accounts/demo/findings.csv)
+* [Políticas de grupo](evidence/gpo-audit/demo/report.pt-BR.html) · [CSV](evidence/gpo-audit/demo/findings.csv)
+
+Todos os demais relatórios são regeneráveis a partir dos comandos da documentação de cada módulo. [Inventário de evidências](../docs/deliverables-inventory.pt-BR.md).
 
 ## Catálogo de módulos
 

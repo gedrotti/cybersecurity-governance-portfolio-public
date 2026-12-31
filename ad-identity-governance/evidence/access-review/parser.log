@@ -1,7 +1,0 @@
-Get-ADAccessReview.ps1 : parser OK
-src/ADIGT.AccessReview.psm1 : parser OK
-src/ADIGT.Foundation.psm1 : parser OK
-tests/AccessReview.Tests.ps1 : parser OK
-Get-ADDomain
-Get-ADGroup
-Get-ADUser

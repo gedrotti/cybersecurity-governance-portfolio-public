@@ -49,4 +49,4 @@ Seis saídas: mapping.json, finding-mapping.csv, control-summary.csv, mapping.en
 
 ## Validação
 
-[Evidências](../evidence/compliance-mapping/validation.txt), [resumo](../evidence/compliance-mapping/summary.json), [Pester](../evidence/compliance-mapping/pester.log), [parser](../evidence/compliance-mapping/parser.log). Sem acesso produtivo ou tarefa recorrente.
+[Evidências](../evidence/compliance-mapping/validation.txt), [resumo](../evidence/compliance-mapping/summary.json), [CI de referência](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53039201275). Sem acesso produtivo ou tarefa recorrente.

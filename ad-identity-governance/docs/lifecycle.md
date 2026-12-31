@@ -19,7 +19,7 @@ Import-Module Pester -RequiredVersion 5.7.1
 $r=Invoke-Pester -Path ./tests -PassThru -Output Detailed
 if($r.FailedCount -or $r.TotalCount -eq 0 -or $r.SkippedCount -or $r.InconclusiveCount){throw 'Test gate failed'}
 ```
-[Validation](../evidence/lifecycle/validation.txt), [Pester](../evidence/lifecycle/pester.log), [parser](../evidence/lifecycle/parser.log), [EN HTML](../evidence/lifecycle/demo/report.en.html), [PT HTML](../evidence/lifecycle/demo/report.pt-BR.html). Also generates CSV, JSON and JSONL.
+[Validation](../evidence/lifecycle/validation.txt), [Baseline CI](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53039201275), EN HTML (generate locally), PT HTML (generate locally). Also generates CSV, JSON and JSONL.
 
 ## Authorized lab and limitations
 

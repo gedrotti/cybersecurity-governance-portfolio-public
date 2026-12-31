@@ -19,7 +19,7 @@ Import-Module Pester -RequiredVersion 5.7.1
 $r=Invoke-Pester -Path ./tests -PassThru -Output Detailed
 if($r.FailedCount -or $r.TotalCount -eq 0 -or $r.SkippedCount -or $r.InconclusiveCount){throw 'Test gate failed'}
 ```
-[Validação](../evidence/service-accounts/validation.txt), [Pester](../evidence/service-accounts/pester.log), [parser](../evidence/service-accounts/parser.log), [HTML EN](../evidence/service-accounts/demo/report.en.html), [HTML PT](../evidence/service-accounts/demo/report.pt-BR.html). Também exporta CSV, JSON e JSONL.
+[Validação](../evidence/service-accounts/validation.txt), [CI de referência](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53039201275), [HTML EN](../evidence/service-accounts/demo/report.en.html), [HTML PT](../evidence/service-accounts/demo/report.pt-BR.html). Também exporta CSV, JSON e JSONL.
 
 ## Laboratório e limitações
 

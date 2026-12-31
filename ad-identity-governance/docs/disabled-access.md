@@ -19,7 +19,7 @@ Import-Module Pester -RequiredVersion 5.7.1
 $r=Invoke-Pester -Path ./tests -PassThru -Output Detailed
 if($r.FailedCount -or $r.TotalCount -eq 0 -or $r.SkippedCount -or $r.InconclusiveCount){throw 'Test gate failed'}
 ```
-26 fictional accounts, 14 groups, 4 fictional grant records. [Validation](../evidence/disabled-access/validation.txt), [Pester](../evidence/disabled-access/pester.log), [parser](../evidence/disabled-access/parser.log), [EN HTML](../evidence/disabled-access/demo/report.en.html), [PT HTML](../evidence/disabled-access/demo/report.pt-BR.html). CSV, JSON and audit JSONL also generated.
+26 fictional accounts, 14 groups, 4 fictional grant records. [Validation](../evidence/disabled-access/validation.txt), [Baseline CI](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53039201275), EN HTML (generate locally), PT HTML (generate locally). CSV, JSON and audit JSONL also generated.
 
 ## Authorized lab collector and limitations
 

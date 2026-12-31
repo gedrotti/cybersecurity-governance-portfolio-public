@@ -1,7 +1,0 @@
-PARSE OK: ./Get-ADAdminSDHolderAudit.ps1
-Named AD calls: 
-PARSE OK: ./src/ADIGT.AdminSDHolder.psm1
-Named AD calls: Get-ADDomain, Get-ADGroup, Get-ADObject
-PARSE OK: ./src/ADIGT.Foundation.psm1
-Named AD calls: 
-PARSE OK: ./tests/AdminSDHolder.Tests.ps1
