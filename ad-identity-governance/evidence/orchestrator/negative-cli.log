@@ -1,8 +1,0 @@
-Scenario: malformed fixture in isolated test copy
-IPv4/IPv6 socket creation blocked and tested.
-Exception: Invalid keys.
-Exit code: 1
-Scenario: malformed mapping in isolated test copy
-IPv4/IPv6 socket creation blocked and tested.
-Exception: Unexpected mapping object structure.
-Exit code: 1

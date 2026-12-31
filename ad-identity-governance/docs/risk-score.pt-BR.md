@@ -40,4 +40,4 @@ Saídas: risk.json (achados normalizados, filas, resumo de fontes e módulos), c
 
 ## Validação e aceite
 
-[Evidência de validação](../evidence/risk-score/validation.txt), [resumo](../evidence/risk-score/summary.json), [parser PowerShell](../evidence/risk-score/parser.log), [resultado Pester](../evidence/risk-score/pester.log). O exemplo integral pode ser reproduzido pelo comando acima; pacote bilíngue entregue separadamente. Sem AD real, Windows ou tarefa recorrente. Resultados anteriores de referência não constituem execução nativa.
+[Evidência de validação](../evidence/risk-score/validation.txt), [resumo](../evidence/risk-score/summary.json), [CI de referência](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53039201275). O exemplo integral pode ser reproduzido pelo comando acima; pacote bilíngue entregue separadamente. Sem AD real, Windows ou tarefa recorrente. Resultados anteriores de referência não constituem execução nativa.

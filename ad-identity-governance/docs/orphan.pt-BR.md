@@ -27,7 +27,7 @@ Import-Module Pester -RequiredVersion 5.7.1
 $r=Invoke-Pester -Path ./tests -PassThru -Output Detailed
 if($r.FailedCount -or $r.TotalCount -eq 0){throw 'Test gate failed'}
 ```
-28 objetos de usuário fictícios e 27 registros de cadastro; HTML EN/PT, CSV, JSON e log JSONL. [Validação](../evidence/orphan/validation.txt), [Pester](../evidence/orphan/pester.log), [parser](../evidence/orphan/parser.log), [HTML EN](../evidence/orphan/demo/report.en.html), [HTML PT](../evidence/orphan/demo/report.pt-BR.html).
+28 objetos de usuário fictícios e 27 registros de cadastro; HTML EN/PT, CSV, JSON e log JSONL. [Validação](../evidence/orphan/validation.txt), [CI de referência](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53039201275), HTML EN (gerar localmente), HTML PT (gerar localmente).
 
 ## Coletor autorizado de laboratório
 Autorização separada, identidade Windows RSAT somente leitura, política privada AuthorizedLab com cadastro independente, FQDN do DC e DN simples de OU explícita. Um único DC, objetos de usuário no escopo (limite 20.000, excesso rejeitado), DNs de gestores não vazios resolvidos apenas entre objetos capturados. Sem consulta externa ao RH ou outros domínios. Atributos vazios/ilegíveis ficam desconhecidos; contas habilitadas de laboratório ficam Unknown pela completude não verificada; desabilitadas N/A. Falhas de coleta interrompem. Não gravar dados reais no portfólio. Sem teste real Windows/RSAT/AD ou garantia operacional.

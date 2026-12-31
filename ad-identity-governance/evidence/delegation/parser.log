@@ -1,6 +1,0 @@
-Get-ADDelegationAudit.ps1 : parser OK
-src/ADIGT.Delegation.psm1 : parser OK
-src/ADIGT.Foundation.psm1 : parser OK
-tests/Delegation.Tests.ps1 : parser OK
-Get-ADDomain
-Get-ADObject

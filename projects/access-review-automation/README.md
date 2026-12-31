@@ -36,4 +36,4 @@ Fixed reference date 2026-12-29; simulated evaluation 2027-01-05. Review deadlin
 
 ## Acceptance
 
-Reproducible queue and review evaluation, explicit decisions, fail-closed validation of invalid records, actionable exception register, metrics separating decision coverage from verified simulated remediation, tests,.
+Reproducible queue and review evaluation, explicit decisions, fail-closed validation of invalid records, actionable exception register, metrics separating decision coverage from verified simulated remediation, tests.

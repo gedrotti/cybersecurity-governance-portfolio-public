@@ -1,7 +1,0 @@
-PARSE OK: ./Get-ADNestedGroupAudit.ps1
-Named AD calls: 
-PARSE OK: ./src/ADIGT.Nested.psm1
-Named AD calls: Get-ADDomain, Get-ADGroup, Get-ADUser
-PARSE OK: ./src/ADIGT.Foundation.psm1
-Named AD calls: 
-PARSE OK: ./tests/Nested.Tests.ps1

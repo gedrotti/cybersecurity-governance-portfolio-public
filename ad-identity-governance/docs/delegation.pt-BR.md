@@ -27,7 +27,7 @@ Import-Module Pester -RequiredVersion 5.7.1
 $r=Invoke-Pester -Path ./tests -PassThru -Output Detailed
 if($r.FailedCount -or $r.TotalCount -eq 0){throw 'Test gate failed'}
 ```
-Nove objetos fictícios configurados, oito observados, 16 ACEs. HTML EN/PT, CSV, JSON e log JSONL. [Validação](../evidence/delegation/validation.txt), [Pester](../evidence/delegation/pester.log), [parser](../evidence/delegation/parser.log), [HTML inglês](../evidence/delegation/demo/report.en.html), [HTML português](../evidence/delegation/demo/report.pt-BR.html).
+Nove objetos fictícios configurados, oito observados, 16 ACEs. HTML EN/PT, CSV, JSON e log JSONL. [Validação](../evidence/delegation/validation.txt), [CI de referência](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53039201275), HTML inglês (gerar localmente), HTML português (gerar localmente).
 
 ## Coletor opcional de laboratório
 Exige autorização separada, Windows/RSAT, identidade de leitura, política privada AuthorizedLab, FQDN do DC, OU explícita e AuthorizeLabRead. Lê domínio e DNs exatos configurados dentro da OU; não faz varredura recursiva ou da raiz. DNs simples não escapados; até 1.000 objetos e 1.000 ACEs gerenciadas por objeto. Falhas de leitura são desconhecidas. Toda evidência de laboratório permanece incompleta: visibilidade e representação dos descritores não foram comprovadas. Desvios observados podem ser reportados, nenhum Pass de laboratório. Representações não suportadas podem ficar desconhecidas; DACL nula só é indicada quando flag de presença explícita e DACL bruta nula. Extração Windows RawSecurityDescriptor/GetAccessRules ainda não validada em Windows. Dados reais privados, nunca no portfólio. Sem garantia de prontidão operacional.

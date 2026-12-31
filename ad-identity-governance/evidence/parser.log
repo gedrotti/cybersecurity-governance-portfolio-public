@@ -1,5 +1,0 @@
-PARSE OK ./Invoke-FoundationDemo.ps1
-No AD or remote command in named calls
-PARSE OK ./src/ADIGT.Foundation.psm1
-No AD or remote command in named calls
-PARSE OK ./tests/Foundation.Tests.ps1

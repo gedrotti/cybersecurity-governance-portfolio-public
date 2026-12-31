@@ -40,4 +40,4 @@ Outputs: risk.json (all normalized findings, queues, source and module summaries
 
 ## Validation and approval
 
-See [validation evidence](../evidence/risk-score/validation.txt), [summary](../evidence/risk-score/summary.json), [PowerShell parser](../evidence/risk-score/parser.log), [Pester results](../evidence/risk-score/pester.log). Sample outputs are reproducible using the command above; the complete bilingual output archive is delivered separately. No live AD, Windows or recurring job. Earlier reference-only results are not native execution evidence.
+See [validation evidence](../evidence/risk-score/validation.txt), [summary](../evidence/risk-score/summary.json), [Baseline CI](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53039201275). Sample outputs are reproducible using the command above; the complete bilingual output archive is delivered separately. No live AD, Windows or recurring job. Earlier reference-only results are not native execution evidence.
