@@ -4,20 +4,25 @@
 
 **Germano Pedrotti | Governança de Segurança da Informação, IAM e GRC**
 
-Atuo em governança de segurança da informação, com experiência em gestão de identidades e acessos (IAM), cibersegurança e infraestrutura de TI. Minha formação em Segurança da Informação, Direito e Governança de TI me ajuda a conectar controles técnicos a riscos de negócio, responsabilidades e conformidade. Este portfólio demonstra governança, riscos e conformidade (GRC) e governança e administração de identidades (IGA) por meio de projetos independentes e reproduzíveis.
+Conecto governança de segurança, gestão de identidades e riscos a decisões de negócio verificáveis. Minha formação em Segurança da Informação, Direito e Governança de TI complementa a experiência técnica.
 
-**Escopo:** organizações e registros fictícios. Os resultados abaixo são exclusivamente sintéticos; não representam ambientes de empregadores, incidentes reais, certificação ou conformidade jurídica.
+[**Abrir o portfólio online**](https://gedrotti.github.io/cybersecurity-governance-portfolio-public/) · [Ver estudos de caso](docs/case-studies/README.pt-BR.md) · [Inventário completo](docs/deliverables-inventory.pt-BR.md)
 
-[GitHub Pages (portfólio online)](https://gedrotti.github.io/cybersecurity-governance-portfolio-public/) | [Site bilíngue (HTML offline)](website/index.html) | [Inventário completo](docs/deliverables-inventory.pt-BR.md) | [Estudos de caso e gráficos](docs/case-studies/README.pt-BR.md) | [Roteiro de entrevista](presentation/README.pt-BR.md)
+## Três destaques
 
-## Explore por área de interesse
-
-| Área | Evidências para consulta |
+| Problema de negócio | Demonstração e decisão |
 | --- | --- |
-| Governança de segurança / GRC | [Avaliação ISO 27001](projects/iso27001-gap-assessment/README.pt-BR.md) e [painel de riscos](projects/cybersecurity-risk-dashboard/README.pt-BR.md) |
-| IAM / IGA | [Governança de papéis e ciclo de vida](projects/iam-governance-framework/README.pt-BR.md), [revisões de acesso](projects/access-review-automation/README.pt-BR.md) e [toolkit Active Directory (AD)](ad-identity-governance/README.pt-BR.md) |
-| Riscos de terceiros / avaliação | [Avaliação de fornecedores e tratamento](projects/third-party-risk-assessment/README.pt-BR.md) |
-| Risco de TIC / resiliência operacional | [Prontidão DORA](projects/dora-compliance-framework/README.pt-BR.md) e [prontidão NIS2](projects/nis2-compliance-assessment/README.pt-BR.md) |
+| Acessos sem evidência suficiente | [Governança AD](ad-identity-governance/README.pt-BR.md): distinguir desvios confirmados de lacunas de evidência e encaminhar propostas de tratamento, sem alterar acessos. |
+| Riscos concorrentes e recursos limitados | [Painel de riscos](projects/cybersecurity-risk-dashboard/README.pt-BR.md): priorizar a revisão de 11 das 17 hipóteses classificadas como altas ou críticas. Nenhum risco foi aprovado. |
+| Fornecedores com controles não comprovados | [Riscos de terceiros](projects/third-party-risk-assessment/README.pt-BR.md): recomendar retenção ou escalonamento de 3 dos 6 fornecedores diante de critérios bloqueados. |
+
+![Resumo visual do painel de riscos: 3 críticos, 8 altos, 5 médios e 1 baixo; dados fictícios.](docs/case-studies/visuals/risk-dashboard.svg)
+
+[**Explorar o painel de riscos interativo**](https://gedrotti.github.io/cybersecurity-governance-portfolio-public/projects/cybersecurity-risk-dashboard/reports/sample/dashboard.pt-BR.html) · Visualização derivada dos dados sintéticos do painel.
+
+**Escopo:** organizações e registros fictícios. Não representa ambientes de empregadores, incidentes reais, certificação ou conformidade jurídica.
+
+[Site bilíngue (HTML offline)](website/index.html) · [Roteiro de entrevista](presentation/README.pt-BR.md)
 
 ## Comece pelos resultados
 
@@ -32,7 +37,7 @@ Toolkit PowerShell para auditoria e governança de identidades, controles de ace
 | Resumo da orquestração | [JSON](ad-identity-governance/evidence/orchestrator/summary.json) |
 | Documentação técnica | [Toolkit](ad-identity-governance/README.pt-BR.md) · [Resultados históricos de testes](ad-identity-governance/evidence/orchestrator/validation.txt) |
 
-**Arquivos HTML:** no GitHub, use Download raw file e abra o arquivo no navegador local. O GitHub exibe o código-fonte, não o painel interativo.
+**Abra os seis painéis e relatórios sem download no [portfólio online](https://gedrotti.github.io/cybersecurity-governance-portfolio-public/).** Para a opção offline, baixe o HTML e abra no navegador.
 
 ### Sete estudos de caso de governança
 
@@ -46,9 +51,18 @@ Toolkit PowerShell para auditoria e governança de identidades, controles de ace
 | [Avaliação de Prontidão NIS2](projects/nis2-compliance-assessment/README.pt-BR.md) | 15 verificações selecionadas; 13 ações abertas | [Resultado de prontidão (JSON)](projects/nis2-compliance-assessment/reports/sample/summary.json) · [Matriz de prontidão (CSV)](projects/nis2-compliance-assessment/reports/sample/readiness_matrix.csv) |
 | [Framework de Prontidão DORA](projects/dora-compliance-framework/README.pt-BR.md) | 16 verificações selecionadas; 15 ações abertas | [Resultado de prontidão (JSON)](projects/dora-compliance-framework/reports/sample/summary.json) · [Plano de tratamento (CSV)](projects/dora-compliance-framework/reports/sample/remediation.csv) |
 
+## Explore por área de interesse
+
+| Área | Evidências para consulta |
+| --- | --- |
+| Governança de segurança / GRC | [Avaliação ISO 27001](projects/iso27001-gap-assessment/README.pt-BR.md) e [painel de riscos](projects/cybersecurity-risk-dashboard/README.pt-BR.md) |
+| IAM / IGA | [Governança de papéis e ciclo de vida](projects/iam-governance-framework/README.pt-BR.md), [revisões de acesso](projects/access-review-automation/README.pt-BR.md) e [toolkit Active Directory (AD)](ad-identity-governance/README.pt-BR.md) |
+| Riscos de terceiros / avaliação | [Avaliação de fornecedores e tratamento](projects/third-party-risk-assessment/README.pt-BR.md) |
+| Risco de TIC / resiliência operacional | [Prontidão DORA](projects/dora-compliance-framework/README.pt-BR.md) e [prontidão NIS2](projects/nis2-compliance-assessment/README.pt-BR.md) |
+
 ## Como reproduzir e verificar
 
-Consulte as instruções de execução e os testes nos READMEs de cada projeto. A [validação dos entregáveis](docs/deliverables-inventory.pt-BR.md) registrou 118 testes Python, 13 verificações JavaScript do site e 10 testes da referência Python independente do AD. Na [execução do GitHub Actions da edição pública](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53010998129) em 31/12/2026, **1.988 testes Pester nativos passaram (zero falhas), 90 arquivos PowerShell passaram na análise sintática, 189 verificações portáveis e 19 verificações em Chromium real passaram**. O Pester foi executado em Linux hospedado, com rede isolada. Nenhum AD real foi acessado.
+Consulte as instruções de execução e os testes nos READMEs de cada projeto. A [regressão no GitHub Actions](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53051875501) da integração da formatação PowerShell aprovou 1.988 testes Pester nativos, 90 análises sintáticas dos arquivos-fonte e os jobs de testes portáveis e Chromium. A regressão PowerShell foi executada em Linux com rede isolada; nenhum AD real foi acessado.
 
 [Índice de evidências](career/README.pt-BR.md) · [Manifesto de integridade](docs/deliverables-manifest.json) · [Documentação técnica](docs/README.pt-BR.md) · [Roadmap](ROADMAP.pt-BR.md) · [Contribuição](CONTRIBUTING.pt-BR.md)
 
