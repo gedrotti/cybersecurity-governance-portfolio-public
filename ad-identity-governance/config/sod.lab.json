@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "mode": "Fixture",
+  "domain": "corp.example.com",
+  "fixtureAsOfUtc": "2026-12-30T12:00:00Z",
+  "maxSnapshotAgeHours": 48,
+  "registryComplete": true,
+  "principals": [
+    {
+      "guid": "50000000-0000-4000-8000-000000000001",
+      "personId": "LAB-P001"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000002",
+      "personId": "LAB-P002"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000003",
+      "personId": "LAB-P002"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000004",
+      "personId": "LAB-P003"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000005",
+      "personId": "LAB-P004"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000006",
+      "personId": "LAB-P005"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000007",
+      "personId": "LAB-P006"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000008",
+      "personId": "LAB-P007"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000009",
+      "personId": "LAB-P008"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000010",
+      "personId": "LAB-P009"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000011",
+      "personId": "LAB-P010"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000012",
+      "personId": "LAB-P011"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000013",
+      "personId": "LAB-P011"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000014",
+      "personId": "LAB-P012"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000015",
+      "personId": "LAB-P013"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000016",
+      "personId": "LAB-P014"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000017",
+      "personId": "LAB-P015"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000018",
+      "personId": "LAB-P016"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000019",
+      "personId": "LAB-P017"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000020",
+      "personId": "LAB-P018"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000021",
+      "personId": "LAB-P019"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000022",
+      "personId": "LAB-P020"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000023",
+      "personId": "LAB-P021"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000024",
+      "personId": "LAB-P022"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000090",
+      "personId": "LAB-P090"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000091",
+      "personId": "LAB-P091"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000092",
+      "personId": "LAB-P092"
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000025",
+      "personId": "LAB-P015"
+    }
+  ],
+  "groups": [
+    {
+      "sid": "S-1-5-21-100-200-300-2401",
+      "label": "LAB-PAYMENT-REQUEST"
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2402",
+      "label": "LAB-PAYMENT-APPROVE"
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2403",
+      "label": "LAB-ACCESS-ADMIN"
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2404",
+      "label": "LAB-ACCESS-AUDIT"
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2405",
+      "label": "LAB-VENDOR-CREATE"
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2406",
+      "label": "LAB-VENDOR-PAY"
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2407",
+      "label": "LAB-DEPLOY"
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2408",
+      "label": "LAB-RELEASE-APPROVE"
+    }
+  ],
+  "rules": [
+    {
+      "id": "LAB-SOD-PAY",
+      "leftSid": "S-1-5-21-100-200-300-2401",
+      "rightSid": "S-1-5-21-100-200-300-2402",
+      "risk": "Critical",
+      "ownerPersonId": "LAB-P090"
+    },
+    {
+      "id": "LAB-SOD-IAM",
+      "leftSid": "S-1-5-21-100-200-300-2403",
+      "rightSid": "S-1-5-21-100-200-300-2404",
+      "risk": "Critical",
+      "ownerPersonId": "LAB-P091"
+    },
+    {
+      "id": "LAB-SOD-VENDOR",
+      "leftSid": "S-1-5-21-100-200-300-2405",
+      "rightSid": "S-1-5-21-100-200-300-2406",
+      "risk": "High",
+      "ownerPersonId": "LAB-P090"
+    },
+    {
+      "id": "LAB-SOD-CHANGE",
+      "leftSid": "S-1-5-21-100-200-300-2407",
+      "rightSid": "S-1-5-21-100-200-300-2408",
+      "risk": "High",
+      "ownerPersonId": "LAB-P092"
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "LAB-EX-1",
+      "ruleId": "LAB-SOD-PAY",
+      "personId": "LAB-P005",
+      "approverPersonId": "LAB-P090",
+      "approvedUtc": "2026-12-28T12:00:00Z",
+      "expiresUtc": "2027-01-15T00:00:00Z",
+      "reference": "LAB-TICKET-1",
+      "compensatingControlRef": "LAB-CONTROL-1"
+    },
+    {
+      "id": "LAB-EX-2",
+      "ruleId": "LAB-SOD-PAY",
+      "personId": "LAB-P006",
+      "approverPersonId": "LAB-P090",
+      "approvedUtc": "2026-12-28T12:00:00Z",
+      "expiresUtc": "2026-12-30T12:00:00Z",
+      "reference": "LAB-TICKET-2",
+      "compensatingControlRef": "LAB-CONTROL-2"
+    },
+    {
+      "id": "LAB-EX-3",
+      "ruleId": "LAB-SOD-IAM",
+      "personId": "LAB-P007",
+      "approverPersonId": "LAB-P007",
+      "approvedUtc": "2026-12-28T12:00:00Z",
+      "expiresUtc": "2027-01-15T00:00:00Z",
+      "reference": "LAB-TICKET-3",
+      "compensatingControlRef": "LAB-CONTROL-3"
+    },
+    {
+      "id": "LAB-EX-4",
+      "ruleId": "LAB-SOD-IAM",
+      "personId": "LAB-P008",
+      "approverPersonId": "LAB-P090",
+      "approvedUtc": "2026-12-28T12:00:00Z",
+      "expiresUtc": "2027-01-15T00:00:00Z",
+      "reference": "LAB-TICKET-4",
+      "compensatingControlRef": "LAB-CONTROL-4"
+    },
+    {
+      "id": "LAB-EX-5",
+      "ruleId": "LAB-SOD-VENDOR",
+      "personId": "LAB-P009",
+      "approverPersonId": "LAB-P090",
+      "approvedUtc": "2026-12-30T11:30:00Z",
+      "expiresUtc": "2027-01-15T00:00:00Z",
+      "reference": "LAB-TICKET-5",
+      "compensatingControlRef": "LAB-CONTROL-5"
+    },
+    {
+      "id": "LAB-EX-6",
+      "ruleId": "LAB-SOD-CHANGE",
+      "personId": "LAB-P010",
+      "approverPersonId": "LAB-P092",
+      "approvedUtc": "2026-12-28T12:00:00Z",
+      "expiresUtc": "2027-01-15T00:00:00Z",
+      "reference": "LAB-TICKET-6",
+      "compensatingControlRef": "LAB-CONTROL-6"
+    },
+    {
+      "id": "LAB-EX-7",
+      "ruleId": "LAB-SOD-IAM",
+      "personId": "LAB-P011",
+      "approverPersonId": "LAB-P091",
+      "approvedUtc": "2026-12-28T12:00:00Z",
+      "expiresUtc": "2027-01-15T00:00:00Z",
+      "reference": "LAB-TICKET-7",
+      "compensatingControlRef": "LAB-CONTROL-7"
+    },
+    {
+      "id": "LAB-EX-8",
+      "ruleId": "LAB-SOD-IAM",
+      "personId": "LAB-P016",
+      "approverPersonId": "LAB-P091",
+      "approvedUtc": "2026-12-28T12:00:00Z",
+      "expiresUtc": "2027-01-15T00:00:00Z",
+      "reference": "LAB-TICKET-8",
+      "compensatingControlRef": "LAB-CONTROL-8"
+    },
+    {
+      "id": "LAB-EX-9",
+      "ruleId": "LAB-SOD-VENDOR",
+      "personId": "LAB-P018",
+      "approverPersonId": "LAB-P090",
+      "approvedUtc": "2026-12-28T12:00:00Z",
+      "expiresUtc": "2027-01-15T00:00:00Z",
+      "reference": "LAB-TICKET-9",
+      "compensatingControlRef": "LAB-CONTROL-9"
+    },
+    {
+      "id": "LAB-EX-10",
+      "ruleId": "LAB-SOD-CHANGE",
+      "personId": "LAB-P019",
+      "approverPersonId": "LAB-P092",
+      "approvedUtc": "2026-12-28T12:00:00Z",
+      "expiresUtc": "2027-01-15T00:00:00Z",
+      "reference": "LAB-TICKET-10",
+      "compensatingControlRef": "LAB-CONTROL-10"
+    },
+    {
+      "id": "LAB-EX-11",
+      "ruleId": "LAB-SOD-PAY",
+      "personId": "LAB-P022",
+      "approverPersonId": "LAB-P090",
+      "approvedUtc": "2026-12-28T12:00:00Z",
+      "expiresUtc": "2027-01-15T00:00:00Z",
+      "reference": "LAB-TICKET-11",
+      "compensatingControlRef": "LAB-CONTROL-11"
+    }
+  ]
+}

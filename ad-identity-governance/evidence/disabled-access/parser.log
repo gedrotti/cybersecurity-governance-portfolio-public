@@ -1,0 +1,7 @@
+Get-ADDisabledAccountAccess.ps1 : parser OK
+src/ADIGT.DisabledAccess.psm1 : parser OK
+src/ADIGT.Foundation.psm1 : parser OK
+tests/DisabledAccess.Tests.ps1 : parser OK
+Get-ADDomain
+Get-ADGroup
+Get-ADUser

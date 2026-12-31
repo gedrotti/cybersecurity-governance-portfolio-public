@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "mode": "Fixture",
+  "domain": "corp.example.com",
+  "fixtureAsOfUtc": "2026-12-30T12:00:00Z",
+  "maxSnapshotAgeHours": 48,
+  "registryComplete": true,
+  "departments": [
+    {
+      "id": "FIN",
+      "adDepartment": "Finance",
+      "ou": "OU=Finance,OU=Users,DC=corp,DC=example,DC=com"
+    },
+    {
+      "id": "HR",
+      "adDepartment": "HR",
+      "ou": "OU=HR,OU=Users,DC=corp,DC=example,DC=com"
+    },
+    {
+      "id": "IT",
+      "adDepartment": "IT",
+      "ou": "OU=IT,OU=Users,DC=corp,DC=example,DC=com"
+    },
+    {
+      "id": "LEGAL",
+      "adDepartment": "Legal",
+      "ou": "OU=Legal,OU=Users,DC=corp,DC=example,DC=com"
+    }
+  ],
+  "principals": [
+    {
+      "guid": "40000000-0000-4000-8000-000000000001",
+      "department": "FIN"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000002",
+      "department": "HR"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000003",
+      "department": "IT"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000004",
+      "department": "FIN"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000005",
+      "department": "FIN"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000006",
+      "department": "FIN"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000007",
+      "department": "FIN"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000008",
+      "department": "FIN"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000009",
+      "department": "FIN"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000010",
+      "department": "FIN"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000011",
+      "department": "FIN"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000013",
+      "department": "LEGAL"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000014",
+      "department": "FIN"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000015",
+      "department": "HR"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000016",
+      "department": "FIN"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000017",
+      "department": "FIN"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000018",
+      "department": "HR"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000019",
+      "department": "IT"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000020",
+      "department": "FIN"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000101",
+      "department": "FIN"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000102",
+      "department": "HR"
+    },
+    {
+      "guid": "40000000-0000-4000-8000-000000000103",
+      "department": "IT"
+    }
+  ],
+  "groups": [
+    {
+      "sid": "S-1-5-21-100-200-300-2301",
+      "label": "LAB-FINANCE-RW",
+      "ownerDepartment": "FIN",
+      "allowedDepartments": [
+        "FIN"
+      ],
+      "risk": "High",
+      "ownerGuid": "40000000-0000-4000-8000-000000000101"
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2302",
+      "label": "LAB-HR-CONFIDENTIAL",
+      "ownerDepartment": "HR",
+      "allowedDepartments": [
+        "HR"
+      ],
+      "risk": "Critical",
+      "ownerGuid": "40000000-0000-4000-8000-000000000102"
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2303",
+      "label": "LAB-IT-ADMIN",
+      "ownerDepartment": "IT",
+      "allowedDepartments": [
+        "IT"
+      ],
+      "risk": "Critical",
+      "ownerGuid": "40000000-0000-4000-8000-000000000103"
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2304",
+      "label": "LAB-SHARED-READ",
+      "ownerDepartment": "IT",
+      "allowedDepartments": [
+        "FIN",
+        "HR",
+        "IT",
+        "LEGAL"
+      ],
+      "risk": "Low",
+      "ownerGuid": "40000000-0000-4000-8000-000000000103"
+    }
+  ],
+  "exceptions": [
+    {
+      "id": "LAB-EX-4",
+      "accountGuid": "40000000-0000-4000-8000-000000000004",
+      "groupSid": "S-1-5-21-100-200-300-2302",
+      "department": "FIN",
+      "approverGuid": "40000000-0000-4000-8000-000000000102",
+      "approvedUtc": "2026-12-28T12:00:00Z",
+      "expiresUtc": "2027-01-15T00:00:00Z",
+      "reference": "LAB-TICKET-4"
+    },
+    {
+      "id": "LAB-EX-5",
+      "accountGuid": "40000000-0000-4000-8000-000000000005",
+      "groupSid": "S-1-5-21-100-200-300-2303",
+      "department": "FIN",
+      "approverGuid": "40000000-0000-4000-8000-000000000103",
+      "approvedUtc": "2026-12-28T12:00:00Z",
+      "expiresUtc": "2026-12-30T12:00:00Z",
+      "reference": "LAB-TICKET-5"
+    },
+    {
+      "id": "LAB-EX-6",
+      "accountGuid": "40000000-0000-4000-8000-000000000006",
+      "groupSid": "S-1-5-21-100-200-300-2302",
+      "department": "FIN",
+      "approverGuid": "40000000-0000-4000-8000-000000000101",
+      "approvedUtc": "2026-12-28T12:00:00Z",
+      "expiresUtc": "2027-01-15T00:00:00Z",
+      "reference": "LAB-TICKET-6"
+    },
+    {
+      "id": "LAB-EX-7",
+      "accountGuid": "40000000-0000-4000-8000-000000000007",
+      "groupSid": "S-1-5-21-100-200-300-2303",
+      "department": "FIN",
+      "approverGuid": "40000000-0000-4000-8000-000000000103",
+      "approvedUtc": "2026-12-30T11:30:00Z",
+      "expiresUtc": "2027-01-15T00:00:00Z",
+      "reference": "LAB-TICKET-7"
+    },
+    {
+      "id": "LAB-EX-8",
+      "accountGuid": "40000000-0000-4000-8000-000000000008",
+      "groupSid": "S-1-5-21-100-200-300-2302",
+      "department": "IT",
+      "approverGuid": "40000000-0000-4000-8000-000000000102",
+      "approvedUtc": "2026-12-28T12:00:00Z",
+      "expiresUtc": "2027-01-15T00:00:00Z",
+      "reference": "LAB-TICKET-8"
+    },
+    {
+      "id": "LAB-EX-17",
+      "accountGuid": "40000000-0000-4000-8000-000000000017",
+      "groupSid": "S-1-5-21-100-200-300-2303",
+      "department": "FIN",
+      "approverGuid": "40000000-0000-4000-8000-000000000103",
+      "approvedUtc": "2026-12-28T12:00:00Z",
+      "expiresUtc": "2027-01-15T00:00:00Z",
+      "reference": "LAB-TICKET-17"
+    }
+  ]
+}

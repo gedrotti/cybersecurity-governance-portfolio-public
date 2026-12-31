@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-31",
+  "review_scope": "English and Brazilian Portuguese positioning, documentation currency, evidence and navigation",
+  "base_files_verified": 581,
+  "checks": {
+    "access-review-automation": {
+      "exit_code": 0,
+      "checks": 16
+    },
+    "cybersecurity-risk-dashboard": {
+      "exit_code": 0,
+      "checks": 16
+    },
+    "dora-compliance-framework": {
+      "exit_code": 0,
+      "checks": 24
+    },
+    "iam-governance-framework": {
+      "exit_code": 0,
+      "checks": 8
+    },
+    "iso27001-gap-assessment": {
+      "exit_code": 0,
+      "checks": 14
+    },
+    "nis2-compliance-assessment": {
+      "exit_code": 0,
+      "checks": 21
+    },
+    "third-party-risk-assessment": {
+      "exit_code": 0,
+      "checks": 19
+    },
+    "ad-independent-reference": {
+      "exit_code": 0,
+      "checks": 10
+    },
+    "website": {
+      "exit_code": 0,
+      "checks": 13
+    },
+    "showcase": {
+      "exit_code": 0,
+      "checks": 14
+    },
+    "charts": {
+      "exit_code": 0,
+      "checks": 13
+    },
+    "international-review": {
+      "exit_code": 0,
+      "checks": 16
+    }
+  },
+  "total_counted_checks": 184,
+  "relative_md_links": 853,
+  "markdown_files": 125,
+  "existing_changed": [
+    "README.md",
+    "README.pt-BR.md",
+    "ROADMAP.md",
+    "ROADMAP.pt-BR.md",
+    "ad-identity-governance/README.md",
+    "ad-identity-governance/README.pt-BR.md",
+    "career/README.md",
+    "career/README.pt-BR.md",
+    "presentation/README.md",
+    "presentation/README.pt-BR.md",
+    "projects/dora-compliance-framework/README.md",
+    "projects/iam-governance-framework/README.md",
+    "projects/iam-governance-framework/README.pt-BR.md",
+    "projects/nis2-compliance-assessment/README.md",
+    "website/README.md",
+    "website/README.pt-BR.md",
+    "website/index.html"
+  ],
+  "preserved_existing": 564,
+  "native_pester": "historical evidence only; not rerun",
+  "browser_visual": "pending; not rerun",
+  "real_ad_access": false,
+  "publication": false,
+  "source_edition": "historical synthetic source; original Git history retained separately",
+  "evidence_status": "historical execution, not new validation"
+}

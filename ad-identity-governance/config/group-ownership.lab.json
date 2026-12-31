@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "mode": "Fixture",
+  "domain": "corp.example.com",
+  "domainSid": "S-1-5-21-100-200-300",
+  "fixtureAsOfUtc": "2026-12-30T12:00:00Z",
+  "maxSnapshotAgeHours": 48,
+  "maxAttestationAgeDays": 90,
+  "privilegedSids": [
+    "S-1-5-21-100-200-300-2021"
+  ]
+}

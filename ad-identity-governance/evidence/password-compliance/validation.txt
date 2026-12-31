@@ -1,0 +1,9 @@
+Phase 11.5.1 executed validation (2026-12-30)
+PowerShell 7.6.0; Pester 5.7.1; Linux
+133 new + 1279 previous regression tests = 1412 passed; zero failed/skipped/inconclusive/not run.
+57 PowerShell files parsed; zero parser errors.
+Synthetic demo: 1 default domain policy, 5 PSOs, 20 accounts, 2 coverage rows, 54 policy controls, 120 account controls; 176 rows.
+113 Pass, 20 Fail (15 High, 5 Medium), 32 Unknown, 11 NotApplicable; decision coverage 80.61%, not compliance or unique incidents.
+CSV and JSON row counts and unique IDs checked, bilingual recommendations nonempty. Both offline HTML reports and JSONL generated and tested.
+No secret material, live AD, authentication attempts, policy or password changes. Windows collector mocked; all lab decisions Unknown until separately approved coverage validation.
+Owner accepted 11.4.7; 11.5.1 acceptance pending.

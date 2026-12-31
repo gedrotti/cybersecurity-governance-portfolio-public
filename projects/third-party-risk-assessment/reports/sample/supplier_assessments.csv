@@ -1,0 +1,7 @@
+supplier_id,name,service,owner,tier,source_risk,applicable_questions,unknown_questions,coverage_pct,assessed_control_score_pct,gate_failures,recommendation,review_interval_days,approval,residual_risk
+V01,Asterlab Cloud (fictional),Managed cloud platform,Infrastructure Lead,Critical,R-G15,10,0,100.0,91.3,,Conditional review,90,Not approved,Not assessed
+V02,Northwind Keyworks (fictional),Managed identity support,IAM Lead,Critical,R-G15,8,1,83.33,66.67,Q02;Q04,Hold / escalate,90,Not approved,Not assessed
+V03,Blue Finch Payroll (fictional),Payroll processing,HR Lead,High,R-G15,8,0,100.0,70.59,Q07,Hold / escalate,180,Not approved,Not assessed
+V04,Juniper Desk (fictional),HR ticketing,SaaS Owner,High,R-G15,8,1,88.24,93.33,,Conditional review,180,Not approved,Not assessed
+V05,Silver Brook Media (fictional),Public website design,Marketing Lead,Standard,R-G15,6,0,100.0,100.0,,Eligible for approval review,365,Not approved,Not assessed
+V06,Orchid Stationery (fictional),Office supplies,Procurement Lead,Standard,R-G15,6,2,75.0,72.22,,Hold / escalate,365,Not approved,Not assessed

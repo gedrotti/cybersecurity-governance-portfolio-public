@@ -1,0 +1,42 @@
+IPv4/IPv6 socket creation blocked and tested.
+Pester v5.7.1
+
+Starting discovery in 1 files.
+Discovery found 22 tests in 183ms.
+Running tests.
+
+Running tests from 'ad-identity-governance/tests/EvidenceExport.Tests.ps1'
+Describing Evidence archive export and verification
+  [+] creates exactly a ZIP and success receipt 111ms (82ms|30ms)
+  [+] preserves original evidence, marker and policy bytes 21ms (19ms|2ms)
+  [+] verifies manifest hashes and records missing sources 48ms (47ms|2ms)
+  [+] verifies locally without a trusted external digest but does not claim authenticity 256ms (252ms|4ms)
+  [+] checks independently supplied archive SHA-256 228ms (226ms|1ms)
+  [+] exports multiple modules and reports exact scope 570ms (568ms|2ms)
+  [+] exports all expected modules by default 2.97s (2.97s|1ms)
+  [+] reproducibly creates the same manifest for identical inputs 330ms (329ms|1ms)
+  [+] rejects an incorrect external digest 43ms (42ms|1ms)
+  [+] rejects a changed manifest 186ms (185ms|1ms)
+  [+] rejects changed evidence even if semantically identical 230ms (229ms|1ms)
+  [+] rejects missing marker 156ms (155ms|1ms)
+  [+] rejects a traversal path without extracting it 11ms (10ms|1ms)
+  [+] rejects duplicate case-insensitive paths 12ms (9ms|3ms)
+  [+] rejects an orphan marker 214ms (213ms|1ms)
+  [+] rejects an oversized manifest 16ms (15ms|1ms)
+  [+] rejects symlink archive entries 11ms (11ms|1ms)
+  [+] rejects duplicate source modules before export 321ms (320ms|1ms)
+  [+] rejects non-fixture source 169ms (166ms|3ms)
+  [+] rejects existing and nonlocal output directories 8ms (7ms|1ms)
+  [+] rejects source symlink 12ms (11ms|1ms)
+  [+] runs both CLI modes without modifying originals 535ms (534ms|1ms)
+Tests completed in 7.75s
+Tests Passed: 22, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
+{
+  "Result": "Passed",
+  "TotalCount": 22,
+  "PassedCount": 22,
+  "FailedCount": 0,
+  "SkippedCount": 0,
+  "InconclusiveCount": 0,
+  "NotRunCount": 0
+}

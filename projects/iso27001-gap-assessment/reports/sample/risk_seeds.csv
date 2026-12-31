@@ -1,0 +1,18 @@
+risk_id,source_check,scenario,condition,owner,likelihood_assumed,impact_assumed,priority_score,priority,treatment_proposed,validation_status
+R-G03,G03,Potential weakness: Information security risk planning,Designed,Risk Lead,4,5,20,Critical,Approve risk methodology and prioritized risk register,Hypothesis; not approved residual risk
+R-G11,G11,Potential weakness: Privileged access isolation,Designed,IAM Lead,4,5,20,Critical,Design tier boundaries and test privileged access in authorized lab,Hypothesis; not approved residual risk
+R-G13,G13,Potential weakness: Backup recovery assurance,Designed,Infrastructure Lead,4,5,20,Critical,Perform documented restore rehearsal against recovery objectives,Hypothesis; not approved residual risk
+R-G05,G05,Potential weakness: Execution and treatment monitoring,Designed,Security Operations Lead,4,4,16,High,Track treatment owners and confirm execution evidence,Hypothesis; not approved residual risk
+R-G06,G06,Potential weakness: Performance and internal audit,Absent,Internal Audit Lead,4,4,16,High,Establish internal audit schedule and indicators,Hypothesis; not approved residual risk
+R-G09,G09,Potential weakness: Identity lifecycle design,Partial,IAM Lead,4,4,16,High,Pilot joiner mover leaver controls and measure timely removal,Hypothesis; not approved residual risk
+R-G10,G10,Potential weakness: Access certification,Partial,Application Owners,4,4,16,High,Resolve remaining simulated review actions and validate independent closure,Hypothesis; not approved residual risk
+R-G14,G14,Potential weakness: Security event visibility,Unknown,SOC Lead,4,4,16,High,Collect logging scope and sample monitoring evidence,Hypothesis; not approved residual risk
+R-G18,G18,Potential weakness: Vulnerability remediation,Partial,Infrastructure Lead,4,4,16,High,Track aging of high-risk vulnerabilities and retest,Hypothesis; not approved residual risk
+R-G12,G12,Potential weakness: Strong authentication,Partial,Identity Platform Owner,3,5,15,High,Verify MFA coverage and exception approval using authorized reports,Hypothesis; not approved residual risk
+R-G19,G19,Potential weakness: Incident preparedness,Designed,Incident Response Lead,3,5,15,High,Run tabletop exercise and capture lessons,Hypothesis; not approved residual risk
+R-G01,G01,Potential weakness: ISMS scope and dependencies,Partial,Governance Lead,3,4,12,Medium,Approve boundary and document shared-service interfaces,Hypothesis; not approved residual risk
+R-G02,G02,Potential weakness: Leadership and accountability,Designed,Executive Sponsor,3,4,12,Medium,Obtain policy approval and assign accountable owners,Hypothesis; not approved residual risk
+R-G07,G07,Potential weakness: Corrective action and follow-up,Designed,Governance Lead,3,4,12,Medium,Formalize corrective actions and independent closure checks,Hypothesis; not approved residual risk
+R-G08,G08,Potential weakness: Climate relevance consideration,Unknown,Governance Lead,3,4,12,Medium,Assess climate relevance to ISMS outcomes and interested-party expectations,Hypothesis; not approved residual risk
+R-G15,G15,Potential weakness: Supplier assurance,Designed,Procurement Lead,3,4,12,Medium,Tier suppliers and collect risk-based due diligence,Hypothesis; not approved residual risk
+R-G04,G04,Potential weakness: Skills and controlled documentation,Partial,Governance Lead,2,3,6,Low,Introduce version review and competence tracking,Hypothesis; not approved residual risk

@@ -1,0 +1,5 @@
+identical : 1158 rows; 1158 matched; 0 unmatched; delta 0 ; all classes, source hashes, CSV and HTML independently reconciled
+full : 1159 rows; 1156 matched; 3 unmatched; delta 0 ; all classes, source hashes, CSV and HTML independently reconciled
+changed : 165 rows; 162 matched; 3 unmatched; delta 0 ; all classes, source hashes, CSV and HTML independently reconciled
+partial : 1159 rows; 162 matched; 997 unmatched; delta 0 ; all classes, source hashes, CSV and HTML independently reconciled
+disjoint : 194 rows; 0 matched; 194 unmatched; delta None ; all classes, source hashes, CSV and HTML independently reconciled

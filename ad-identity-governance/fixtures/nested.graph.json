@@ -1,0 +1,281 @@
+{
+  "groups": [
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-512",
+      "name": "LAB-TIER0",
+      "category": "Security",
+      "parents": [],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-519",
+      "name": "LAB-TIER0-ENTERPRISE",
+      "category": "Security",
+      "parents": [],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-1101",
+      "name": "LAB-TIER1",
+      "category": "Security",
+      "parents": [],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-1102",
+      "name": "LAB-TIER2",
+      "category": "Security",
+      "parents": [],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2001",
+      "name": "LAB-HELPDESK",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-1102"
+      ],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2002",
+      "name": "LAB-SERVER",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-1101"
+      ],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2003",
+      "name": "LAB-DANGEROUS",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-512"
+      ],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2004",
+      "name": "LAB-BRIDGE",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-2003"
+      ],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2005",
+      "name": "LAB-CYCLE-A",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-2006"
+      ],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2006",
+      "name": "LAB-CYCLE-B",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-2005"
+      ],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2007",
+      "name": "LAB-DIAMOND",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-2008",
+        "S-1-5-21-111111111-222222222-333333333-2009"
+      ],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2008",
+      "name": "LAB-LEFT",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-1101"
+      ],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2009",
+      "name": "LAB-RIGHT",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-1101"
+      ],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2010",
+      "name": "LAB-UNKNOWN",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-9999"
+      ],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2011",
+      "name": "LAB-DISTRIBUTION",
+      "category": "Distribution",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-512"
+      ],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2012",
+      "name": "LAB-CROSS",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-1101",
+        "S-1-5-21-111111111-222222222-333333333-512"
+      ],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2013",
+      "name": "LAB-INCOMPLETE",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-1102"
+      ],
+      "complete": false
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2014",
+      "name": "LAB-PRIMARY",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-2001"
+      ],
+      "complete": true
+    }
+  ],
+  "accounts": [
+    {
+      "id": "LAB-U001",
+      "name": "adm2-ana",
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2001"
+      ],
+      "complete": true
+    },
+    {
+      "id": "LAB-U002",
+      "name": "adm1-bruno",
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2002"
+      ],
+      "complete": true
+    },
+    {
+      "id": "LAB-U003",
+      "name": "adm2-carlos",
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2004"
+      ],
+      "complete": true
+    },
+    {
+      "id": "LAB-U004",
+      "name": "dan",
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2003"
+      ],
+      "complete": true
+    },
+    {
+      "id": "LAB-U005",
+      "name": "adm0-eva",
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2012"
+      ],
+      "complete": true
+    },
+    {
+      "id": "LAB-U006",
+      "name": "adm1-felix",
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2007"
+      ],
+      "complete": true
+    },
+    {
+      "id": "LAB-U007",
+      "name": "adm2-gabi",
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2005"
+      ],
+      "complete": true
+    },
+    {
+      "id": "LAB-U008",
+      "name": "adm2-hugo",
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2010"
+      ],
+      "complete": true
+    },
+    {
+      "id": "LAB-U009",
+      "name": "adm2-iris",
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2011"
+      ],
+      "complete": true
+    },
+    {
+      "id": "LAB-U010",
+      "name": "adm2-julia",
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-1102"
+      ],
+      "complete": true
+    },
+    {
+      "id": "LAB-U011",
+      "name": "adm2-kai",
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-1102",
+        "S-1-5-21-111111111-222222222-333333333-2001"
+      ],
+      "complete": true
+    },
+    {
+      "id": "LAB-U012",
+      "name": "adm2-lia",
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2013"
+      ],
+      "complete": true
+    },
+    {
+      "id": "LAB-U013",
+      "name": "adm1-marco",
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2004"
+      ],
+      "complete": false
+    },
+    {
+      "id": "LAB-U014",
+      "name": "nina",
+      "directGroups": [],
+      "complete": true
+    },
+    {
+      "id": "LAB-U015",
+      "name": "adm2-otto",
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2014"
+      ],
+      "complete": true
+    }
+  ]
+}

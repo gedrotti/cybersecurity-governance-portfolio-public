@@ -1,0 +1,570 @@
+{
+  "id": "LAB-NTFS-001",
+  "capturedUtc": "2026-12-30T12:00:00Z",
+  "inventoryComplete": true,
+  "principalInventoryComplete": true,
+  "principals": [
+    {
+      "sid": "S-1-5-18",
+      "name": "LAB-SYSTEM",
+      "resolution": "Resolved",
+      "kind": "System",
+      "department": null,
+      "enabled": null
+    },
+    {
+      "sid": "S-1-5-32-544",
+      "name": "LAB-ADMINS",
+      "resolution": "Resolved",
+      "kind": "System",
+      "department": null,
+      "enabled": null
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2001",
+      "name": "LAB-FIN-GROUP",
+      "resolution": "Resolved",
+      "kind": "Group",
+      "department": "Finance",
+      "enabled": null
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2002",
+      "name": "LAB-HR-GROUP",
+      "resolution": "Resolved",
+      "kind": "Group",
+      "department": "HR",
+      "enabled": null
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2003",
+      "name": "LAB-IT-GROUP",
+      "resolution": "Resolved",
+      "kind": "Group",
+      "department": "IT",
+      "enabled": null
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2004",
+      "name": "LAB-SHARED-GROUP",
+      "resolution": "Resolved",
+      "kind": "Group",
+      "department": "Shared",
+      "enabled": null
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2101",
+      "name": "LAB-FIN-USER",
+      "resolution": "Resolved",
+      "kind": "User",
+      "department": "Finance",
+      "enabled": true
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2102",
+      "name": "LAB-FIN-DISABLED",
+      "resolution": "Resolved",
+      "kind": "User",
+      "department": "Finance",
+      "enabled": false
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2103",
+      "name": "LAB-FIN-SERVICE",
+      "resolution": "Resolved",
+      "kind": "Service",
+      "department": "Finance",
+      "enabled": true
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2104",
+      "name": "LAB-STATE-UNKNOWN",
+      "resolution": "Resolved",
+      "kind": "User",
+      "department": "Finance",
+      "enabled": null
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2005",
+      "name": "LAB-DEPT-UNKNOWN",
+      "resolution": "Resolved",
+      "kind": "Group",
+      "department": null,
+      "enabled": null
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2006",
+      "name": "LAB-EXTRA-FIN",
+      "resolution": "Resolved",
+      "kind": "Group",
+      "department": "Finance",
+      "enabled": null
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2999",
+      "name": null,
+      "resolution": "VerifiedMissing",
+      "kind": null,
+      "department": null,
+      "enabled": null
+    },
+    {
+      "sid": "S-1-5-21-100-200-300-2998",
+      "name": null,
+      "resolution": "Unknown",
+      "kind": null,
+      "department": null,
+      "enabled": null
+    }
+  ],
+  "folders": [
+    {
+      "id": "LAB-FINANCE",
+      "path": "X:\\LAB\\LAB-FINANCE",
+      "aclReadable": true,
+      "daclState": "Present",
+      "canonical": true,
+      "inheritanceProtected": false,
+      "ownerSid": "S-1-5-32-544",
+      "aces": [
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "type": "Deny",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-18",
+          "type": "Allow",
+          "mask": 2032127,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2002",
+          "type": "Allow",
+          "mask": 1245631,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2101",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2102",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2999",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2998",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-1-0",
+          "type": "Allow",
+          "mask": 2032127,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "type": "Allow",
+          "mask": 2032127,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 8,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "type": "Allow",
+          "mask": 2147483648,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": null,
+          "type": "Other",
+          "mask": 0,
+          "flags": 0,
+          "supported": false
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2104",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2005",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2006",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2103",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-513",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-11",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 16,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "LAB-HR",
+      "path": "X:\\LAB\\LAB-HR",
+      "aclReadable": true,
+      "daclState": "Present",
+      "canonical": true,
+      "inheritanceProtected": false,
+      "ownerSid": "S-1-5-32-544",
+      "aces": [
+        {
+          "sid": "S-1-5-21-100-200-300-2002",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2003",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "type": "Allow",
+          "mask": 2032127,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2002",
+          "type": "Allow",
+          "mask": 1245631,
+          "flags": 0,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "LAB-IT",
+      "path": "X:\\LAB\\LAB-IT",
+      "aclReadable": true,
+      "daclState": "Present",
+      "canonical": true,
+      "inheritanceProtected": false,
+      "ownerSid": "S-1-5-32-544",
+      "aces": [
+        {
+          "sid": "S-1-5-21-100-200-300-2003",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2003",
+          "type": "Allow",
+          "mask": 1245631,
+          "flags": 0,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "LAB-SHARED",
+      "path": "X:\\LAB\\LAB-SHARED",
+      "aclReadable": true,
+      "daclState": "Present",
+      "canonical": true,
+      "inheritanceProtected": false,
+      "ownerSid": "S-1-5-32-544",
+      "aces": [
+        {
+          "sid": "S-1-5-21-100-200-300-2004",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-18",
+          "type": "Allow",
+          "mask": 2032127,
+          "flags": 0,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "LAB-NULL",
+      "path": "X:\\LAB\\LAB-NULL",
+      "aclReadable": true,
+      "daclState": "Null",
+      "canonical": true,
+      "inheritanceProtected": false,
+      "ownerSid": "S-1-5-32-544",
+      "aces": []
+    },
+    {
+      "id": "LAB-EMPTY",
+      "path": "X:\\LAB\\LAB-EMPTY",
+      "aclReadable": true,
+      "daclState": "Empty",
+      "canonical": true,
+      "inheritanceProtected": false,
+      "ownerSid": "S-1-5-32-544",
+      "aces": []
+    },
+    {
+      "id": "LAB-NONCANONICAL",
+      "path": "X:\\LAB\\LAB-NONCANONICAL",
+      "aclReadable": true,
+      "daclState": "Present",
+      "canonical": false,
+      "inheritanceProtected": false,
+      "ownerSid": "S-1-5-32-544",
+      "aces": [
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "type": "Deny",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "LAB-INHERITANCE",
+      "path": "X:\\LAB\\LAB-INHERITANCE",
+      "aclReadable": true,
+      "daclState": "Present",
+      "canonical": true,
+      "inheritanceProtected": true,
+      "ownerSid": "S-1-5-32-544",
+      "aces": [
+        {
+          "sid": "S-1-5-18",
+          "type": "Allow",
+          "mask": 2032127,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "LAB-APPROVED-BREAK",
+      "path": "X:\\LAB\\LAB-APPROVED-BREAK",
+      "aclReadable": true,
+      "daclState": "Present",
+      "canonical": true,
+      "inheritanceProtected": true,
+      "ownerSid": "S-1-5-32-544",
+      "aces": [
+        {
+          "sid": "S-1-5-18",
+          "type": "Allow",
+          "mask": 2032127,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 0,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "LAB-OWNER",
+      "path": "X:\\LAB\\LAB-OWNER",
+      "aclReadable": true,
+      "daclState": "Present",
+      "canonical": true,
+      "inheritanceProtected": false,
+      "ownerSid": "S-1-5-21-100-200-300-2101",
+      "aces": [
+        {
+          "sid": "S-1-5-18",
+          "type": "Allow",
+          "mask": 2032127,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 16,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "LAB-UNKNOWN-OWNER",
+      "path": "X:\\LAB\\LAB-UNKNOWN-OWNER",
+      "aclReadable": true,
+      "daclState": "Present",
+      "canonical": true,
+      "inheritanceProtected": false,
+      "ownerSid": null,
+      "aces": [
+        {
+          "sid": "S-1-5-18",
+          "type": "Allow",
+          "mask": 2032127,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 16,
+          "supported": true
+        }
+      ]
+    },
+    {
+      "id": "LAB-UNREADABLE",
+      "path": "X:\\LAB\\LAB-UNREADABLE",
+      "aclReadable": false,
+      "daclState": "Unknown",
+      "canonical": null,
+      "inheritanceProtected": null,
+      "ownerSid": null,
+      "aces": []
+    },
+    {
+      "id": "LAB-LAB-MASK",
+      "path": "X:\\LAB\\LAB-LAB-MASK",
+      "aclReadable": true,
+      "daclState": "Present",
+      "canonical": true,
+      "inheritanceProtected": false,
+      "ownerSid": "S-1-5-32-544",
+      "aces": [
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "type": "Allow",
+          "mask": 0,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "type": "Allow",
+          "mask": 1048576,
+          "flags": 0,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 3,
+          "supported": true
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "type": "Allow",
+          "mask": 1179817,
+          "flags": 16,
+          "supported": true
+        }
+      ]
+    }
+  ]
+}

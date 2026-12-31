@@ -1,0 +1,6 @@
+PowerShell 7.6.0; Pester 5.7.1. 1072 passed, 0 failed (93 new, 979 regression); 48 PowerShell files parsed, 0 errors.
+Synthetic report: {'total': 41, 'pass': 11, 'fail': 14, 'unknown': 14, 'notApplicable': 2, 'coverage': 64.1, 'passAmongDecided': 44.0}
+Failure risks: {'Medium': 9, 'High': 5}
+Codes: {'PLACEMENT_MATCH': 11, 'PLACEMENT_MISMATCH': 11, 'DEFAULT_CONTAINER': 2, 'DOMAIN_ROOT_PLACEMENT': 1, 'CLASSIFICATION_UNVERIFIED': 2, 'PLACEMENT_UNVERIFIED': 2, 'ACCOUNT_CLASS_CONFLICT': 1, 'DC_CLASS_CONFLICT': 1, 'CLASS_CONFLICT': 1, 'GROUP_CLASS_CONFLICT': 1, 'SYSTEM_OBJECT_HOLD': 2, 'SYSTEM_STATUS_UNVERIFIED': 1, 'ACTUAL_OU_UNVERIFIED': 1, 'ACCOUNT_STATE_UNVERIFIED': 1, 'COMPUTER_STATE_UNVERIFIED': 1, 'GROUP_CATEGORY_UNVERIFIED': 1, 'PRIVILEGE_CLASS_CONFLICT': 1}
+CSV/JSON IDs, codes and statuses match; both HTML reports contain 41 rows, CSP and no scripts; completion log count matches.
+Read-only lab collector mocked only. No actual AD, RSAT, IGA/HR/CMDB, GPO, ACL, default containers live or directory changes.

@@ -1,0 +1,5 @@
+"id","module","subject","status","severity","detailEn","detailPt","recommendationEn","recommendationPt"
+"DEMO-001","foundation-demo","LAB-DC01","Pass","Low","Sample evidence available","Evidência de exemplo disponível","Retain sample evidence","Manter evidencia de exemplo"
+"DEMO-002","foundation-demo","LAB-DC02","Fail","High","Synthetic configuration discrepancy","Divergência fictícia de configuração","Review against the approved baseline","Revisar conforme a linha de base aprovada"
+"DEMO-003","foundation-demo","LAB-DC03","Unknown","Medium","No evidence supplied","Nenhuma evidência fornecida","Collect evidence before deciding","Coletar evidências antes de decidir"
+"DEMO-004","foundation-demo","LAB-DC04","NotApplicable","Low","Sample check out of scope","Verificação de exemplo fora do escopo","Document scope","Documentar escopo"

@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "mode": "Fixture",
+  "domain": "corp.example.com",
+  "summary": {
+    "total": 17,
+    "pass": 5,
+    "fail": 6,
+    "unknown": 4,
+    "notApplicable": 2,
+    "coverage": 73.33,
+    "passAmongDecided": 45.45
+  },
+  "findings": [
+    {
+      "id": "SD-TEMPLATE",
+      "module": "adminsdholder-audit",
+      "subject": "LAB-TEMPLATE",
+      "status": "Pass",
+      "severity": "Low",
+      "detailEn": "[TEMPLATE_BASELINE_MATCH] DACL fingerprint=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; inheritance protected=True; owner=S-1-5-21-111111111-222222222-333333333-512.",
+      "detailPt": "[TEMPLATE_BASELINE_MATCH] Impressão digital DACL=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; herança protegida=True; proprietário=S-1-5-21-111111111-222222222-333333333-512.",
+      "recommendationEn": "Review the approved template baseline and authorized change history; do not edit automatically.",
+      "recommendationPt": "Revisar linha de base aprovada e histórico de mudanças; não editar automaticamente."
+    },
+    {
+      "id": "SD-0001",
+      "module": "adminsdholder-audit",
+      "subject": "LAB-O001",
+      "status": "Pass",
+      "severity": "Low",
+      "detailEn": "[PROTECTED_BASELINE_MATCH] Object=LAB-ADMIN-OK; type=User; SID=S-1-5-21-111111111-222222222-333333333-2200; membership=Protected; root=S-1-5-21-111111111-222222222-333333333-512; adminCount=1; read=True; inheritanceProtected=True; DACL=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; limit=False.",
+      "detailPt": "[PROTECTED_BASELINE_MATCH] Objeto=LAB-ADMIN-OK; tipo=User; SID=S-1-5-21-111111111-222222222-333333333-2200; associação=Protected; raiz=S-1-5-21-111111111-222222222-333333333-512; adminCount=1; lido=True; herança protegida=True; DACL=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; limite=False.",
+      "recommendationEn": "Retain evidence; do not restore inheritance on protected objects.",
+      "recommendationPt": "Manter evidência; não restaurar herança em objetos protegidos."
+    },
+    {
+      "id": "SD-0002",
+      "module": "adminsdholder-audit",
+      "subject": "LAB-O002",
+      "status": "Fail",
+      "severity": "High",
+      "detailEn": "[PROTECTED_FLAG_NOT_1] Object=LAB-ADMIN-UNMARKED; type=User; SID=S-1-5-21-111111111-222222222-333333333-2201; membership=Protected; root=S-1-5-21-111111111-222222222-333333333-512; adminCount=0; read=True; inheritanceProtected=True; DACL=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; limit=False.",
+      "detailPt": "[PROTECTED_FLAG_NOT_1] Objeto=LAB-ADMIN-UNMARKED; tipo=User; SID=S-1-5-21-111111111-222222222-333333333-2201; associação=Protected; raiz=S-1-5-21-111111111-222222222-333333333-512; adminCount=0; lido=True; herança protegida=True; DACL=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; limite=False.",
+      "recommendationEn": "Review current protection, replication/SDProp timing and authorized ACL changes with the directory owner.",
+      "recommendationPt": "Revisar proteção, tempo de replicação/SDProp e mudanças autorizadas de ACL com o responsável pelo diretório."
+    },
+    {
+      "id": "SD-0003",
+      "module": "adminsdholder-audit",
+      "subject": "LAB-O003",
+      "status": "Fail",
+      "severity": "High",
+      "detailEn": "[PROTECTED_INHERITS] Object=LAB-ADMIN-INHERITS; type=User; SID=S-1-5-21-111111111-222222222-333333333-2202; membership=Protected; root=S-1-5-21-111111111-222222222-333333333-512; adminCount=1; read=True; inheritanceProtected=False; DACL=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; limit=False.",
+      "detailPt": "[PROTECTED_INHERITS] Objeto=LAB-ADMIN-INHERITS; tipo=User; SID=S-1-5-21-111111111-222222222-333333333-2202; associação=Protected; raiz=S-1-5-21-111111111-222222222-333333333-512; adminCount=1; lido=True; herança protegida=False; DACL=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; limite=False.",
+      "recommendationEn": "Review current protection, replication/SDProp timing and authorized ACL changes with the directory owner.",
+      "recommendationPt": "Revisar proteção, tempo de replicação/SDProp e mudanças autorizadas de ACL com o responsável pelo diretório."
+    },
+    {
+      "id": "SD-0004",
+      "module": "adminsdholder-audit",
+      "subject": "LAB-O004",
+      "status": "Pass",
+      "severity": "Low",
+      "detailEn": "[PROTECTED_BASELINE_MATCH] Object=LAB-DISTRIBUTION-PROTECTED; type=User; SID=S-1-5-21-111111111-222222222-333333333-2203; membership=Protected; root=S-1-5-21-111111111-222222222-333333333-519; adminCount=1; read=True; inheritanceProtected=True; DACL=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; limit=False.",
+      "detailPt": "[PROTECTED_BASELINE_MATCH] Objeto=LAB-DISTRIBUTION-PROTECTED; tipo=User; SID=S-1-5-21-111111111-222222222-333333333-2203; associação=Protected; raiz=S-1-5-21-111111111-222222222-333333333-519; adminCount=1; lido=True; herança protegida=True; DACL=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; limite=False.",
+      "recommendationEn": "Retain evidence; do not restore inheritance on protected objects.",
+      "recommendationPt": "Manter evidência; não restaurar herança em objetos protegidos."
+    },
+    {
+      "id": "SD-0005",
+      "module": "adminsdholder-audit",
+      "subject": "LAB-O005",
+      "status": "Fail",
+      "severity": "Medium",
+      "detailEn": "[POSSIBLE_RESIDUAL_PROTECTION] Object=LAB-FORMER-ADMIN; type=User; SID=S-1-5-21-111111111-222222222-333333333-2204; membership=NotProtected; root=; adminCount=1; read=True; inheritanceProtected=True; DACL=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; limit=False.",
+      "detailPt": "[POSSIBLE_RESIDUAL_PROTECTION] Objeto=LAB-FORMER-ADMIN; tipo=User; SID=S-1-5-21-111111111-222222222-333333333-2204; associação=NotProtected; raiz=; adminCount=1; lido=True; herança protegida=True; DACL=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; limite=False.",
+      "recommendationEn": "Verify former membership, delegated access and approved exceptions; review remediation with the owner, not automatically.",
+      "recommendationPt": "Verificar associação anterior, delegações e exceções aprovadas; revisar tratamento com o responsável, sem automatizar."
+    },
+    {
+      "id": "SD-0006",
+      "module": "adminsdholder-audit",
+      "subject": "LAB-O006",
+      "status": "Fail",
+      "severity": "Medium",
+      "detailEn": "[POSSIBLE_RESIDUAL_ADMINCOUNT] Object=LAB-RESIDUAL-FLAG; type=User; SID=S-1-5-21-111111111-222222222-333333333-2205; membership=NotProtected; root=; adminCount=1; read=True; inheritanceProtected=False; DACL=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; limit=False.",
+      "detailPt": "[POSSIBLE_RESIDUAL_ADMINCOUNT] Objeto=LAB-RESIDUAL-FLAG; tipo=User; SID=S-1-5-21-111111111-222222222-333333333-2205; associação=NotProtected; raiz=; adminCount=1; lido=True; herança protegida=False; DACL=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; limite=False.",
+      "recommendationEn": "Verify former membership, delegated access and approved exceptions; review remediation with the owner, not automatically.",
+      "recommendationPt": "Verificar associação anterior, delegações e exceções aprovadas; revisar tratamento com o responsável, sem automatizar."
+    },
+    {
+      "id": "SD-0007",
+      "module": "adminsdholder-audit",
+      "subject": "LAB-O007",
+      "status": "Unknown",
+      "severity": "Medium",
+      "detailEn": "[BLOCKED_INHERITANCE_REVIEW] Object=LAB-BLOCKED-INHERITANCE; type=User; SID=S-1-5-21-111111111-222222222-333333333-2206; membership=NotProtected; root=; adminCount=0; read=True; inheritanceProtected=True; DACL=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; limit=False.",
+      "detailPt": "[BLOCKED_INHERITANCE_REVIEW] Objeto=LAB-BLOCKED-INHERITANCE; tipo=User; SID=S-1-5-21-111111111-222222222-333333333-2206; associação=NotProtected; raiz=; adminCount=0; lido=True; herança protegida=True; DACL=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; limite=False.",
+      "recommendationEn": "Blocked inheritance may be intentional; verify approved exceptions.",
+      "recommendationPt": "Herança bloqueada pode ser intencional; verificar exceções aprovadas."
+    },
+    {
+      "id": "SD-0008",
+      "module": "adminsdholder-audit",
+      "subject": "LAB-O008",
+      "status": "NotApplicable",
+      "severity": "Low",
+      "detailEn": "[NO_PROTECTED_INDICATOR] Object=LAB-STANDARD; type=User; SID=S-1-5-21-111111111-222222222-333333333-2207; membership=NotProtected; root=; adminCount=; read=True; inheritanceProtected=False; DACL=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; limit=False.",
+      "detailPt": "[NO_PROTECTED_INDICATOR] Objeto=LAB-STANDARD; tipo=User; SID=S-1-5-21-111111111-222222222-333333333-2207; associação=NotProtected; raiz=; adminCount=; lido=True; herança protegida=False; DACL=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; limite=False.",
+      "recommendationEn": "No indicator in this complete fixture; do not infer absence of administrative access.",
+      "recommendationPt": "Sem indicador nesta amostra completa; não inferir ausência de acesso administrativo."
+    },
+    {
+      "id": "SD-0009",
+      "module": "adminsdholder-audit",
+      "subject": "LAB-O009",
+      "status": "Unknown",
+      "severity": "Medium",
+      "detailEn": "[EVIDENCE_INCOMPLETE] Object=LAB-UNKNOWN-MEMBERSHIP; type=User; SID=S-1-5-21-111111111-222222222-333333333-2208; membership=Unknown; root=; adminCount=1; read=True; inheritanceProtected=True; DACL=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; limit=False.",
+      "detailPt": "[EVIDENCE_INCOMPLETE] Objeto=LAB-UNKNOWN-MEMBERSHIP; tipo=User; SID=S-1-5-21-111111111-222222222-333333333-2208; associação=Unknown; raiz=; adminCount=1; lido=True; herança protegida=True; DACL=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; limite=False.",
+      "recommendationEn": "Verify the current protected-membership scope and security descriptor visibility before deciding.",
+      "recommendationPt": "Verificar o escopo de associação protegida e a visibilidade do descritor antes de decidir."
+    },
+    {
+      "id": "SD-0010",
+      "module": "adminsdholder-audit",
+      "subject": "LAB-O010",
+      "status": "Unknown",
+      "severity": "Medium",
+      "detailEn": "[EVIDENCE_INCOMPLETE] Object=LAB-UNREADABLE-ACL; type=User; SID=S-1-5-21-111111111-222222222-333333333-2209; membership=Protected; root=S-1-5-21-111111111-222222222-333333333-512; adminCount=1; read=True; inheritanceProtected=; DACL=; limit=False.",
+      "detailPt": "[EVIDENCE_INCOMPLETE] Objeto=LAB-UNREADABLE-ACL; tipo=User; SID=S-1-5-21-111111111-222222222-333333333-2209; associação=Protected; raiz=S-1-5-21-111111111-222222222-333333333-512; adminCount=1; lido=True; herança protegida=; DACL=; limite=False.",
+      "recommendationEn": "Verify the current protected-membership scope and security descriptor visibility before deciding.",
+      "recommendationPt": "Verificar o escopo de associação protegida e a visibilidade do descritor antes de decidir."
+    },
+    {
+      "id": "SD-0011",
+      "module": "adminsdholder-audit",
+      "subject": "LAB-O011",
+      "status": "Fail",
+      "severity": "High",
+      "detailEn": "[PROTECTED_DACL_DRIFT] Object=LAB-ACL-DRIFT; type=User; SID=S-1-5-21-111111111-222222222-333333333-2210; membership=Protected; root=S-1-5-21-111111111-222222222-333333333-512; adminCount=1; read=True; inheritanceProtected=True; DACL=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; limit=False.",
+      "detailPt": "[PROTECTED_DACL_DRIFT] Objeto=LAB-ACL-DRIFT; tipo=User; SID=S-1-5-21-111111111-222222222-333333333-2210; associação=Protected; raiz=S-1-5-21-111111111-222222222-333333333-512; adminCount=1; lido=True; herança protegida=True; DACL=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; limite=False.",
+      "recommendationEn": "Review current protection, replication/SDProp timing and authorized ACL changes with the directory owner.",
+      "recommendationPt": "Revisar proteção, tempo de replicação/SDProp e mudanças autorizadas de ACL com o responsável pelo diretório."
+    },
+    {
+      "id": "SD-0012",
+      "module": "adminsdholder-audit",
+      "subject": "LAB-O012",
+      "status": "NotApplicable",
+      "severity": "Low",
+      "detailEn": "[NO_PROTECTED_INDICATOR] Object=LAB-CYCLE; type=User; SID=S-1-5-21-111111111-222222222-333333333-2211; membership=NotProtected; root=; adminCount=0; read=True; inheritanceProtected=False; DACL=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; limit=False.",
+      "detailPt": "[NO_PROTECTED_INDICATOR] Objeto=LAB-CYCLE; tipo=User; SID=S-1-5-21-111111111-222222222-333333333-2211; associação=NotProtected; raiz=; adminCount=0; lido=True; herança protegida=False; DACL=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; limite=False.",
+      "recommendationEn": "No indicator in this complete fixture; do not infer absence of administrative access.",
+      "recommendationPt": "Sem indicador nesta amostra completa; não inferir ausência de acesso administrativo."
+    },
+    {
+      "id": "SD-0013",
+      "module": "adminsdholder-audit",
+      "subject": "LAB-O013",
+      "status": "Pass",
+      "severity": "Low",
+      "detailEn": "[PROTECTED_BASELINE_MATCH] Object=LAB-BUILTIN-ADMIN; type=User; SID=S-1-5-21-111111111-222222222-333333333-500; membership=Protected; root=S-1-5-21-111111111-222222222-333333333-500; adminCount=1; read=True; inheritanceProtected=True; DACL=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; limit=False.",
+      "detailPt": "[PROTECTED_BASELINE_MATCH] Objeto=LAB-BUILTIN-ADMIN; tipo=User; SID=S-1-5-21-111111111-222222222-333333333-500; associação=Protected; raiz=S-1-5-21-111111111-222222222-333333333-500; adminCount=1; lido=True; herança protegida=True; DACL=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; limite=False.",
+      "recommendationEn": "Retain evidence; do not restore inheritance on protected objects.",
+      "recommendationPt": "Manter evidência; não restaurar herança em objetos protegidos."
+    },
+    {
+      "id": "SD-0014",
+      "module": "adminsdholder-audit",
+      "subject": "LAB-O014",
+      "status": "Pass",
+      "severity": "Low",
+      "detailEn": "[PROTECTED_BASELINE_MATCH] Object=LAB-PROTECTED-GROUP; type=Group; SID=S-1-5-21-111111111-222222222-333333333-512; membership=Protected; root=S-1-5-21-111111111-222222222-333333333-512; adminCount=1; read=True; inheritanceProtected=True; DACL=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; limit=False.",
+      "detailPt": "[PROTECTED_BASELINE_MATCH] Objeto=LAB-PROTECTED-GROUP; tipo=Group; SID=S-1-5-21-111111111-222222222-333333333-512; associação=Protected; raiz=S-1-5-21-111111111-222222222-333333333-512; adminCount=1; lido=True; herança protegida=True; DACL=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; limite=False.",
+      "recommendationEn": "Retain evidence; do not restore inheritance on protected objects.",
+      "recommendationPt": "Manter evidência; não restaurar herança em objetos protegidos."
+    },
+    {
+      "id": "SD-0015",
+      "module": "adminsdholder-audit",
+      "subject": "LAB-O015",
+      "status": "Fail",
+      "severity": "High",
+      "detailEn": "[PROTECTED_FLAG_NOT_1,PROTECTED_INHERITS,PROTECTED_DACL_DRIFT] Object=LAB-UNMARKED-COMPUTER; type=Computer; SID=S-1-5-21-111111111-222222222-333333333-2212; membership=Protected; root=S-1-5-21-111111111-222222222-333333333-512; adminCount=; read=True; inheritanceProtected=False; DACL=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; limit=False.",
+      "detailPt": "[PROTECTED_FLAG_NOT_1,PROTECTED_INHERITS,PROTECTED_DACL_DRIFT] Objeto=LAB-UNMARKED-COMPUTER; tipo=Computer; SID=S-1-5-21-111111111-222222222-333333333-2212; associação=Protected; raiz=S-1-5-21-111111111-222222222-333333333-512; adminCount=; lido=True; herança protegida=False; DACL=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb; limite=False.",
+      "recommendationEn": "Review current protection, replication/SDProp timing and authorized ACL changes with the directory owner.",
+      "recommendationPt": "Revisar proteção, tempo de replicação/SDProp e mudanças autorizadas de ACL com o responsável pelo diretório."
+    },
+    {
+      "id": "SD-0016",
+      "module": "adminsdholder-audit",
+      "subject": "LAB-O016",
+      "status": "Unknown",
+      "severity": "Medium",
+      "detailEn": "[EVIDENCE_INCOMPLETE] Object=LAB-UNKNOWN-FLAG; type=User; SID=S-1-5-21-111111111-222222222-333333333-2213; membership=Protected; root=S-1-5-21-111111111-222222222-333333333-512; adminCount=; read=False; inheritanceProtected=True; DACL=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; limit=False.",
+      "detailPt": "[EVIDENCE_INCOMPLETE] Objeto=LAB-UNKNOWN-FLAG; tipo=User; SID=S-1-5-21-111111111-222222222-333333333-2213; associação=Protected; raiz=S-1-5-21-111111111-222222222-333333333-512; adminCount=; lido=False; herança protegida=True; DACL=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; limite=False.",
+      "recommendationEn": "Verify the current protected-membership scope and security descriptor visibility before deciding.",
+      "recommendationPt": "Verificar o escopo de associação protegida e a visibilidade do descritor antes de decidir."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Phase 11.6.5 | 2026-12-31 | Executable evidence
+Phase 11.6.4 owner accepted; baseline a8064082aaaa01146791efaa62c6d87831b0d939.
+PowerShell 7.6.11 and Pester 5.7.1. IPv4/IPv6 socket creation blocked and tested.
+81 parsed files, zero errors; 19 targeted tests passed. Full regression: 1926/1926, 27 suites, zero failed/skipped/inconclusive/not run.
+All 193 working source/document/test/evidence hashes checked unchanged after tests. Only five prior documentation files changed to reflect acceptance and roadmap; previous executable files and evidence are unchanged.
+Both final CLI scenarios succeeded. Full: 21/21 sources, 1158 observations, 597 proposals. Partial: 1/21 sources, 164 observations, 99 proposals including 20 source collections. All executive aggregate fields and module CSV bytes match the accepted baseline outputs; independently reconciled fixture hashes and counts.
+Chromium 159.0.8154.112: 8 combinations of EN/PT-BR, complete/partial, desktop/mobile; all 3 radio filters, keyboard, stable global KPIs, table header bounds and scrolling verified offline with JavaScript disabled. No cross-browser claim.
+Initial test false-positive regex and header widths corrected, final targeted and regression suites passed.
+No live AD, no remediation or approved SLA, no compliance rating or historical trend. Owner acceptance pending. No merge or publication.

@@ -1,0 +1,30 @@
+{
+  "snapshot_date": "2026-12-29",
+  "total_checks": 20,
+  "applicable": 19,
+  "excluded": 1,
+  "assessed": 17,
+  "unknown": 2,
+  "evidence_coverage_pct": 89.47,
+  "sample_maturity_pct": 50.98,
+  "score_counts": {
+    "0": 1,
+    "1": 8,
+    "2": 6,
+    "3": 2
+  },
+  "target_met_synthetic": 2,
+  "remediation_gaps": 15,
+  "evidence_requests": 2,
+  "open_tasks": 17,
+  "priority_counts": {
+    "Critical": 3,
+    "High": 8,
+    "Medium": 5,
+    "Low": 1
+  },
+  "annex_sample_entries": 12,
+  "risk_seed_count": 17,
+  "synthetic": true,
+  "certification_claim": false
+}

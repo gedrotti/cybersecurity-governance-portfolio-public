@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "mode": "Fixture",
+  "domain": "corp.example.com",
+  "server": "lab-dc01.corp.example.com",
+  "searchBase": "OU=LAB-MANAGED,DC=corp,DC=example,DC=com",
+  "fixtureAsOfUtc": "2026-12-30T12:00:00Z",
+  "maxSnapshotAgeHours": 24,
+  "inactiveDays": 90,
+  "logonLagDays": 14,
+  "passwordAgeDays": 60,
+  "newGraceDays": 14,
+  "roles": {
+    "Workstation": {
+      "ous": [
+        "OU=LAB-WORKSTATIONS,OU=LAB-MANAGED,DC=corp,DC=example,DC=com"
+      ],
+      "osVersions": [
+        {
+          "name": "Windows 11 Enterprise",
+          "version": "10.0 (26100)"
+        }
+      ]
+    },
+    "Server": {
+      "ous": [
+        "OU=LAB-SERVERS,OU=LAB-MANAGED,DC=corp,DC=example,DC=com"
+      ],
+      "osVersions": [
+        {
+          "name": "Windows Server 2025 Standard",
+          "version": "10.0 (26100)"
+        }
+      ]
+    },
+    "DomainController": {
+      "ous": [
+        "OU=LAB-DC,OU=LAB-MANAGED,DC=corp,DC=example,DC=com"
+      ],
+      "osVersions": [
+        {
+          "name": "Windows Server 2025 Standard",
+          "version": "10.0 (26100)"
+        }
+      ]
+    }
+  },
+  "approved": [
+    {
+      "guid": "00000000-0000-4000-9000-000000000001",
+      "role": "Workstation",
+      "enabled": true
+    },
+    {
+      "guid": "00000000-0000-4000-9000-000000000002",
+      "role": "Workstation",
+      "enabled": true
+    },
+    {
+      "guid": "00000000-0000-4000-9000-000000000003",
+      "role": "Server",
+      "enabled": true
+    },
+    {
+      "guid": "00000000-0000-4000-9000-000000000004",
+      "role": "Server",
+      "enabled": true
+    },
+    {
+      "guid": "00000000-0000-4000-9000-000000000005",
+      "role": "DomainController",
+      "enabled": true
+    },
+    {
+      "guid": "00000000-0000-4000-9000-000000000006",
+      "role": "Workstation",
+      "enabled": true
+    },
+    {
+      "guid": "00000000-0000-4000-9000-000000000007",
+      "role": "Workstation",
+      "enabled": true
+    },
+    {
+      "guid": "00000000-0000-4000-9000-000000000008",
+      "role": "Workstation",
+      "enabled": false
+    },
+    {
+      "guid": "00000000-0000-4000-9000-000000000009",
+      "role": "Workstation",
+      "enabled": true
+    },
+    {
+      "guid": "00000000-0000-4000-9000-000000000010",
+      "role": "Server",
+      "enabled": true
+    },
+    {
+      "guid": "00000000-0000-4000-9000-000000000011",
+      "role": "Workstation",
+      "enabled": true
+    },
+    {
+      "guid": "00000000-0000-4000-9000-000000000012",
+      "role": "Workstation",
+      "enabled": true
+    },
+    {
+      "guid": "00000000-0000-4000-9000-000000000013",
+      "role": "Workstation",
+      "enabled": true
+    },
+    {
+      "guid": "00000000-0000-4000-9000-000000000014",
+      "role": "Workstation",
+      "enabled": true
+    }
+  ]
+}

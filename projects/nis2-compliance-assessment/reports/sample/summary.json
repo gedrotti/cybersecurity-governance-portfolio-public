@@ -1,0 +1,25 @@
+{
+  "snapshot": "2026-12-29",
+  "classification": "Indicative important entity under EU directive baseline; national applicability unverified",
+  "sample_checks": 15,
+  "counts": {
+    "Supported": 2,
+    "Partial": 8,
+    "Gap": 3,
+    "Unknown": 2
+  },
+  "evidence_coverage_pct": 86.67,
+  "sample_readiness_index_pct": 46.15,
+  "open_actions": 13,
+  "evidence_requests": 2,
+  "action_priorities": {
+    "High": 9,
+    "Critical": 3,
+    "Medium": 1
+  },
+  "incident_scenarios": 3,
+  "national_law_verified": false,
+  "legal_compliance_claim": false,
+  "notifications_sent": 0,
+  "synthetic": true
+}

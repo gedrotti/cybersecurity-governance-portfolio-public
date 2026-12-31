@@ -1,0 +1,35 @@
+
+Starting discovery in 23 files.
+Discovery found 1796 tests in 1.03s.
+Running tests.
+[+] ad-identity-governance/tests/AccessReview.Tests.ps1 2.66s (1.91s|541ms)
+[+] ad-identity-governance/tests/AdminSDHolder.Tests.ps1 976ms (788ms|147ms)
+[+] ad-identity-governance/tests/ComputerCompliance.Tests.ps1 1.57s (1.31s|227ms)
+[+] ad-identity-governance/tests/CrossDepartment.Tests.ps1 1.38s (1.15s|195ms)
+[+] ad-identity-governance/tests/DCHealth.Tests.ps1 3.83s (3.49s|293ms)
+[+] ad-identity-governance/tests/Delegation.Tests.ps1 998ms (801ms|162ms)
+[+] ad-identity-governance/tests/DisabledAccess.Tests.ps1 920ms (743ms|135ms)
+[+] ad-identity-governance/tests/EmptyGroups.Tests.ps1 1.38s (1.18s|177ms)
+[+] ad-identity-governance/tests/Foundation.Tests.ps1 363ms (255ms|93ms)
+[+] ad-identity-governance/tests/GPOAudit.Tests.ps1 1.88s (1.66s|180ms)
+[+] ad-identity-governance/tests/GroupOwnership.Tests.ps1 1.28s (1.06s|169ms)
+[+] ad-identity-governance/tests/Inactive.Tests.ps1 650ms (497ms|126ms)
+[+] ad-identity-governance/tests/Lifecycle.Tests.ps1 1.14s (969ms|139ms)
+[+] ad-identity-governance/tests/Nested.Tests.ps1 563ms (465ms|83ms)
+[+] ad-identity-governance/tests/NTFS.Tests.ps1 1.6s (1.38s|159ms)
+[+] ad-identity-governance/tests/Orphan.Tests.ps1 585ms (448ms|106ms)
+[+] ad-identity-governance/tests/OUCompliance.Tests.ps1 1.04s (880ms|128ms)
+[+] ad-identity-governance/tests/PasswordCompliance.Tests.ps1 2.14s (1.89s|198ms)
+[+] ad-identity-governance/tests/Privilege.Tests.ps1 325ms (227ms|64ms)
+[+] ad-identity-governance/tests/RiskScore.Tests.ps1 5.14s (4.99s|120ms)
+[+] ad-identity-governance/tests/ServiceAccounts.Tests.ps1 672ms (519ms|126ms)
+[+] ad-identity-governance/tests/SharePermissions.Tests.ps1 1.39s (1.2s|148ms)
+[+] ad-identity-governance/tests/SoD.Tests.ps1 1.71s (1.55s|114ms)
+Tests completed in 34.23s
+Tests Passed: 1796, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
+
+TotalCount   : 1796
+PassedCount  : 1796
+FailedCount  : 0
+SkippedCount : 0
+

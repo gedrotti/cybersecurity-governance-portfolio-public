@@ -1,0 +1,3 @@
+rule_id,role_a,role_b,risk,reason
+SOD-01,ERP-AP-CREATE,ERP-AP-APPROVE,High,Separate invoice preparation from approval
+SOD-02,SUP-VENDOR-EDIT,ERP-PAY-RELEASE,High,Separate supplier banking maintenance from payment release

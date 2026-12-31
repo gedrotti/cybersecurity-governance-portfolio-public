@@ -1,0 +1,6 @@
+Phase 11.5.2 | 2026-12-30
+PowerShell parser: 60 files, 0 errors.
+Pester: 1504 passed, 0 failed; 92 new tests, 1412 regression tests.
+Synthetic snapshot: 138 unique evaluations, 80 Pass, 28 Fail (17 High, 11 Medium), 21 Unknown, 9 NotApplicable; 83.72% decision coverage.
+CSV and JSON unique IDs matched; both HTML reports generated.
+No live AD, no production changes, no recurring automation. Lab adapter mocked; lab decisions deliberately Unknown.

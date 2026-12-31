@@ -1,0 +1,15 @@
+test_calendar_arithmetic (__main__.ReferenceChecks.test_calendar_arithmetic) ... ok
+test_context_only (__main__.ReferenceChecks.test_context_only) ... ok
+test_fixture_hashes (__main__.ReferenceChecks.test_fixture_hashes) ... ok
+test_no_explicit_directory_mutators_in_new_source (__main__.ReferenceChecks.test_no_explicit_directory_mutators_in_new_source) ... ok
+test_partial (__main__.ReferenceChecks.test_partial) ... ok
+test_proposal_counts (__main__.ReferenceChecks.test_proposal_counts) ... ok
+test_proposed_owners_cover_modules (__main__.ReferenceChecks.test_proposed_owners_cover_modules) ... ok
+test_reference_reproducibility (__main__.ReferenceChecks.test_reference_reproducibility) ... ok
+test_source_markers_and_counts (__main__.ReferenceChecks.test_source_markers_and_counts) ... ok
+test_source_policy_matches_reference (__main__.ReferenceChecks.test_source_policy_matches_reference) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.069s
+
+OK

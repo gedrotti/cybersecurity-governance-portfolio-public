@@ -1,0 +1,65 @@
+{
+  "as_of": "2026-12-29",
+  "identity_records": 10,
+  "catalog_roles": 10,
+  "assignment_records": 16,
+  "active_assignments": 15,
+  "sod_rules": 2,
+  "finding_count": 8,
+  "affected_identity_ids": 7,
+  "findings_by_severity": {
+    "Critical": 2,
+    "High": 5,
+    "Medium": 1
+  },
+  "findings": [
+    {
+      "code": "EXPIRED_GRANT",
+      "severity": "Critical",
+      "identity_id": "U004",
+      "subject": "A007"
+    },
+    {
+      "code": "INACTIVE_IDENTITY_ACCESS",
+      "severity": "Critical",
+      "identity_id": "U006",
+      "subject": "A010"
+    },
+    {
+      "code": "SOD_CONFLICT",
+      "severity": "High",
+      "identity_id": "U001",
+      "subject": "SOD-01"
+    },
+    {
+      "code": "INELIGIBLE_ROLE",
+      "severity": "High",
+      "identity_id": "U003",
+      "subject": "A006"
+    },
+    {
+      "code": "SOD_CONFLICT",
+      "severity": "High",
+      "identity_id": "U003",
+      "subject": "SOD-02"
+    },
+    {
+      "code": "INELIGIBLE_ROLE",
+      "severity": "High",
+      "identity_id": "U005",
+      "subject": "A009"
+    },
+    {
+      "code": "ORPHAN_IDENTITY",
+      "severity": "High",
+      "identity_id": "U999",
+      "subject": "A015"
+    },
+    {
+      "code": "OVERDUE_REVIEW",
+      "severity": "Medium",
+      "identity_id": "U002",
+      "subject": "A004"
+    }
+  ]
+}

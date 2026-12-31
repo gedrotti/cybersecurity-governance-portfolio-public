@@ -1,0 +1,35 @@
+[
+  {
+    "id": "I01",
+    "status": "Illustrative significant incident; no notification sent",
+    "early_warning": "2026-12-30T09:00:00+00:00",
+    "notification_due": "2027-01-01T09:00:00+00:00",
+    "notification_late": false,
+    "initial_final_due": "2027-01-30T09:00:00+00:00",
+    "progress_due": null,
+    "final_after_handling": null,
+    "simulation_only": true
+  },
+  {
+    "id": "I02",
+    "status": "Illustrative significant incident; no notification sent",
+    "early_warning": "2026-12-30T09:00:00+00:00",
+    "notification_due": "2027-01-01T09:00:00+00:00",
+    "notification_late": false,
+    "initial_final_due": "2027-01-31T15:00:00+00:00",
+    "progress_due": "2027-01-31T15:00:00+00:00",
+    "final_after_handling": "2027-03-14T12:00:00+00:00",
+    "simulation_only": true
+  },
+  {
+    "id": "I03",
+    "status": "Escalate for significance assessment; no deadline inferred",
+    "early_warning": null,
+    "notification_due": null,
+    "notification_late": null,
+    "initial_final_due": null,
+    "progress_due": null,
+    "final_after_handling": null,
+    "simulation_only": true
+  }
+]

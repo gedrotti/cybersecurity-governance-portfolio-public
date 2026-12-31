@@ -1,0 +1,47 @@
+supplier_id,question_id,response,evidence_id,scenario_observation
+V01,Q01,Pass,EV-V01-Q01,Synthetic assertion: requested control is evidenced in fixture
+V01,Q02,Pass,EV-V01-Q02,Synthetic assertion: requested control is evidenced in fixture
+V01,Q03,Pass,EV-V01-Q03,Synthetic assertion: requested control is evidenced in fixture
+V01,Q04,Pass,EV-V01-Q04,Synthetic assertion: requested control is evidenced in fixture
+V01,Q05,Partial,EV-V01-Q05,Synthetic assertion: incomplete implementation or evidence
+V01,Q06,Pass,EV-V01-Q06,Synthetic assertion: requested control is evidenced in fixture
+V01,Q07,Pass,EV-V01-Q07,Synthetic assertion: requested control is evidenced in fixture
+V01,Q08,Partial,EV-V01-Q08,Synthetic assertion: incomplete implementation or evidence
+V01,Q09,Pass,EV-V01-Q09,Synthetic assertion: requested control is evidenced in fixture
+V01,Q10,Pass,EV-V01-Q10,Synthetic assertion: requested control is evidenced in fixture
+V02,Q01,Pass,EV-V02-Q01,Synthetic assertion: requested control is evidenced in fixture
+V02,Q02,Fail,EV-V02-Q02,Synthetic assertion: control absent in fixture
+V02,Q03,Pass,EV-V02-Q03,Synthetic assertion: requested control is evidenced in fixture
+V02,Q04,Unknown,,No evidence provided in fixture
+V02,Q05,Partial,EV-V02-Q05,Synthetic assertion: incomplete implementation or evidence
+V02,Q08,Pass,EV-V02-Q08,Synthetic assertion: requested control is evidenced in fixture
+V02,Q09,Partial,EV-V02-Q09,Synthetic assertion: incomplete implementation or evidence
+V02,Q10,Pass,EV-V02-Q10,Synthetic assertion: requested control is evidenced in fixture
+V03,Q01,Pass,EV-V03-Q01,Synthetic assertion: requested control is evidenced in fixture
+V03,Q03,Partial,EV-V03-Q03,Synthetic assertion: incomplete implementation or evidence
+V03,Q05,Pass,EV-V03-Q05,Synthetic assertion: requested control is evidenced in fixture
+V03,Q06,Pass,EV-V03-Q06,Synthetic assertion: requested control is evidenced in fixture
+V03,Q07,Fail,EV-V03-Q07,Synthetic assertion: control absent in fixture
+V03,Q08,Pass,EV-V03-Q08,Synthetic assertion: requested control is evidenced in fixture
+V03,Q09,Pass,EV-V03-Q09,Synthetic assertion: requested control is evidenced in fixture
+V03,Q10,Partial,EV-V03-Q10,Synthetic assertion: incomplete implementation or evidence
+V04,Q01,Pass,EV-V04-Q01,Synthetic assertion: requested control is evidenced in fixture
+V04,Q03,Pass,EV-V04-Q03,Synthetic assertion: requested control is evidenced in fixture
+V04,Q05,Pass,EV-V04-Q05,Synthetic assertion: requested control is evidenced in fixture
+V04,Q06,Partial,EV-V04-Q06,Synthetic assertion: incomplete implementation or evidence
+V04,Q07,Pass,EV-V04-Q07,Synthetic assertion: requested control is evidenced in fixture
+V04,Q08,Unknown,,No evidence provided in fixture
+V04,Q09,Pass,EV-V04-Q09,Synthetic assertion: requested control is evidenced in fixture
+V04,Q10,Pass,EV-V04-Q10,Synthetic assertion: requested control is evidenced in fixture
+V05,Q01,Pass,EV-V05-Q01,Synthetic assertion: requested control is evidenced in fixture
+V05,Q03,Pass,EV-V05-Q03,Synthetic assertion: requested control is evidenced in fixture
+V05,Q05,Pass,EV-V05-Q05,Synthetic assertion: requested control is evidenced in fixture
+V05,Q08,Pass,EV-V05-Q08,Synthetic assertion: requested control is evidenced in fixture
+V05,Q09,Pass,EV-V05-Q09,Synthetic assertion: requested control is evidenced in fixture
+V05,Q10,Pass,EV-V05-Q10,Synthetic assertion: requested control is evidenced in fixture
+V06,Q01,Partial,EV-V06-Q01,Synthetic assertion: incomplete implementation or evidence
+V06,Q03,Partial,EV-V06-Q03,Synthetic assertion: incomplete implementation or evidence
+V06,Q05,Pass,EV-V06-Q05,Synthetic assertion: requested control is evidenced in fixture
+V06,Q08,Unknown,,No evidence provided in fixture
+V06,Q09,Pass,EV-V06-Q09,Synthetic assertion: requested control is evidenced in fixture
+V06,Q10,Unknown,,No evidence provided in fixture

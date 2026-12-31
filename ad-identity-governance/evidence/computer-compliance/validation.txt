@@ -1,0 +1,6 @@
+Phase 11.5.3 | 2026-12-30
+Parser: 63 files, 0 errors. PowerShell 7.6.0.
+Pester 5.7.1: 1590 passed, 0 failed, 86 new and 1504 regression tests.
+Fixture: 14 observed computers, 14 approved GUIDs, including one missing and one unexpected; 128 unique evaluations, 79 Pass, 15 Fail (7 High, 8 Medium), 28 Unknown, 6 NotApplicable. Decision coverage 77.05%.
+JSON and CSV row IDs matched; both HTML reports generated and nonempty.
+No live AD, changes, endpoint contact or recurring automation; Windows collection mocked and lab compliance decisions deliberately Unknown.

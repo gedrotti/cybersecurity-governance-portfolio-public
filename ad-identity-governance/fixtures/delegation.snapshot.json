@@ -1,0 +1,233 @@
+{
+  "targets": [
+    {
+      "id": "LAB-FINANCE",
+      "ownerSid": "S-1-5-21-111111111-222222222-333333333-512",
+      "inheritanceProtected": false,
+      "daclState": "Present",
+      "complete": true,
+      "aces": [
+        {
+          "sid": "S-1-5-21-111111111-222222222-333333333-2001",
+          "type": "Allow",
+          "mask": 32,
+          "objectGuid": "11111111-2222-3333-4444-555555555555",
+          "inheritedObjectGuid": "22222222-3333-4444-5555-666666666666",
+          "inheritanceFlags": 2,
+          "propagationFlags": 2,
+          "inherited": false
+        },
+        {
+          "sid": "S-1-5-21-111111111-222222222-333333333-2003",
+          "type": "Allow",
+          "mask": 131220,
+          "objectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritedObjectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritanceFlags": 0,
+          "propagationFlags": 0,
+          "inherited": true
+        },
+        {
+          "sid": "S-1-5-21-111111111-222222222-333333333-2004",
+          "type": "Deny",
+          "mask": 32,
+          "objectGuid": "11111111-2222-3333-4444-555555555555",
+          "inheritedObjectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritanceFlags": 0,
+          "propagationFlags": 0,
+          "inherited": false
+        },
+        {
+          "sid": "S-1-5-21-111111111-222222222-333333333-2008",
+          "type": "Allow",
+          "mask": 131220,
+          "objectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritedObjectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritanceFlags": 0,
+          "propagationFlags": 0,
+          "inherited": false
+        }
+      ]
+    },
+    {
+      "id": "LAB-IT",
+      "ownerSid": "S-1-5-21-111111111-222222222-333333333-512",
+      "inheritanceProtected": false,
+      "daclState": "Present",
+      "complete": true,
+      "aces": [
+        {
+          "sid": "S-1-5-21-111111111-222222222-333333333-2002",
+          "type": "Allow",
+          "mask": 256,
+          "objectGuid": "11111111-2222-3333-4444-555555555555",
+          "inheritedObjectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritanceFlags": 0,
+          "propagationFlags": 0,
+          "inherited": false
+        },
+        {
+          "sid": "S-1-5-21-111111111-222222222-333333333-2001",
+          "type": "Allow",
+          "mask": 32,
+          "objectGuid": "22222222-3333-4444-5555-666666666666",
+          "inheritedObjectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritanceFlags": 2,
+          "propagationFlags": 2,
+          "inherited": false
+        },
+        {
+          "sid": "S-1-5-21-111111111-222222222-333333333-2005",
+          "type": "Deny",
+          "mask": 32,
+          "objectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritedObjectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritanceFlags": 0,
+          "propagationFlags": 0,
+          "inherited": false
+        }
+      ]
+    },
+    {
+      "id": "LAB-PRIVILEGED",
+      "ownerSid": "S-1-5-21-111111111-222222222-333333333-2006",
+      "inheritanceProtected": false,
+      "daclState": "Present",
+      "complete": true,
+      "aces": [
+        {
+          "sid": "S-1-5-21-111111111-222222222-333333333-2006",
+          "type": "Allow",
+          "mask": 262144,
+          "objectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritedObjectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritanceFlags": 0,
+          "propagationFlags": 0,
+          "inherited": false
+        },
+        {
+          "sid": "S-1-5-21-111111111-222222222-333333333-2007",
+          "type": "Allow",
+          "mask": 524288,
+          "objectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritedObjectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritanceFlags": 0,
+          "propagationFlags": 0,
+          "inherited": false
+        },
+        {
+          "sid": "S-1-5-21-111111111-222222222-333333333-2009",
+          "type": "Allow",
+          "mask": 983551,
+          "objectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritedObjectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritanceFlags": 0,
+          "propagationFlags": 0,
+          "inherited": false
+        },
+        {
+          "sid": "S-1-5-21-111111111-222222222-333333333-2010",
+          "type": "Allow",
+          "mask": 32,
+          "objectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritedObjectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritanceFlags": 0,
+          "propagationFlags": 0,
+          "inherited": true
+        }
+      ]
+    },
+    {
+      "id": "LAB-HR",
+      "ownerSid": "S-1-5-21-111111111-222222222-333333333-512",
+      "inheritanceProtected": false,
+      "daclState": "Present",
+      "complete": true,
+      "aces": [
+        {
+          "sid": "S-1-5-21-111111111-222222222-333333333-2001",
+          "type": "Allow",
+          "mask": 32,
+          "objectGuid": "11111111-2222-3333-4444-555555555555",
+          "inheritedObjectGuid": "22222222-3333-4444-5555-666666666666",
+          "inheritanceFlags": 2,
+          "propagationFlags": 0,
+          "inherited": false
+        },
+        {
+          "sid": "S-1-5-21-111111111-222222222-333333333-2011",
+          "type": "Allow",
+          "mask": 16777216,
+          "objectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritedObjectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritanceFlags": 0,
+          "propagationFlags": 0,
+          "inherited": false
+        }
+      ]
+    },
+    {
+      "id": "LAB-EMPTY",
+      "ownerSid": "S-1-5-21-111111111-222222222-333333333-512",
+      "inheritanceProtected": false,
+      "daclState": "Present",
+      "complete": true,
+      "aces": []
+    },
+    {
+      "id": "LAB-UNREADABLE",
+      "ownerSid": null,
+      "inheritanceProtected": null,
+      "daclState": "Unreadable",
+      "complete": false,
+      "aces": []
+    },
+    {
+      "id": "LAB-NULL",
+      "ownerSid": "S-1-5-21-111111111-222222222-333333333-512",
+      "inheritanceProtected": true,
+      "daclState": "Null",
+      "complete": false,
+      "aces": []
+    },
+    {
+      "id": "LAB-PARTIAL",
+      "ownerSid": "S-1-5-21-111111111-222222222-333333333-512",
+      "inheritanceProtected": false,
+      "daclState": "Present",
+      "complete": false,
+      "aces": [
+        {
+          "sid": "S-1-5-21-111111111-222222222-333333333-2001",
+          "type": "Allow",
+          "mask": 32,
+          "objectGuid": "11111111-2222-3333-4444-555555555555",
+          "inheritedObjectGuid": "22222222-3333-4444-5555-666666666666",
+          "inheritanceFlags": 2,
+          "propagationFlags": 2,
+          "inherited": false
+        },
+        {
+          "sid": "S-1-5-21-111111111-222222222-333333333-2008",
+          "type": "Allow",
+          "mask": 131220,
+          "objectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritedObjectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritanceFlags": 0,
+          "propagationFlags": 0,
+          "inherited": false
+        },
+        {
+          "sid": "S-1-5-21-111111111-222222222-333333333-2012",
+          "type": "Allow",
+          "mask": 2,
+          "objectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritedObjectGuid": "00000000-0000-0000-0000-000000000000",
+          "inheritanceFlags": 0,
+          "propagationFlags": 0,
+          "inherited": false
+        }
+      ]
+    }
+  ]
+}

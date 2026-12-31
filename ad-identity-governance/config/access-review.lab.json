@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "mode": "Fixture",
+  "domain": "corp.example.com",
+  "fixtureAsOfUtc": "2026-12-30T00:00:00Z",
+  "campaignId": "LAB-REVIEW-2026",
+  "startUtc": "2026-12-28T00:00:00Z",
+  "dueUtc": "2026-12-30T00:00:00Z",
+  "maxSnapshotAgeHours": 48,
+  "registryComplete": true,
+  "principals": [
+    {
+      "guid": "30000000-0000-4000-8000-000000000090",
+      "kind": "Human",
+      "personId": "LAB-P090",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000091",
+      "kind": "Human",
+      "personId": "LAB-P091",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000092",
+      "kind": "Human",
+      "personId": "LAB-P092",
+      "state": "Separated"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000093",
+      "kind": "Service",
+      "personId": null,
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000094",
+      "kind": "Human",
+      "personId": "LAB-P094",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000001",
+      "kind": "Human",
+      "personId": "LAB-P001",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000002",
+      "kind": "Human",
+      "personId": "LAB-P002",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000003",
+      "kind": "Human",
+      "personId": "LAB-P003",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000004",
+      "kind": "Human",
+      "personId": "LAB-P004",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000005",
+      "kind": "Human",
+      "personId": "LAB-P005",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000006",
+      "kind": "Human",
+      "personId": "LAB-P006",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000007",
+      "kind": "Human",
+      "personId": "LAB-P007",
+      "state": "Separated"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000008",
+      "kind": "Human",
+      "personId": "LAB-P008",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000009",
+      "kind": "Human",
+      "personId": "LAB-P094",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000010",
+      "kind": "Human",
+      "personId": "LAB-P010",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000011",
+      "kind": "Human",
+      "personId": "LAB-P011",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000012",
+      "kind": "Human",
+      "personId": "LAB-P012",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000013",
+      "kind": "Human",
+      "personId": "LAB-P013",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000014",
+      "kind": "Human",
+      "personId": "LAB-P014",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000015",
+      "kind": "Human",
+      "personId": "LAB-P015",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000016",
+      "kind": "Human",
+      "personId": "LAB-P016",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000017",
+      "kind": "Human",
+      "personId": "LAB-P017",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000019",
+      "kind": "Human",
+      "personId": "LAB-P019",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000020",
+      "kind": "Service",
+      "personId": null,
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000021",
+      "kind": "Human",
+      "personId": "LAB-P021",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000022",
+      "kind": "Human",
+      "personId": "LAB-P022",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000023",
+      "kind": "Human",
+      "personId": "LAB-P023",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000024",
+      "kind": "Human",
+      "personId": "LAB-P024",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000025",
+      "kind": "Human",
+      "personId": "LAB-P025",
+      "state": "Unknown"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000026",
+      "kind": "Human",
+      "personId": "LAB-P026",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000027",
+      "kind": "Human",
+      "personId": "LAB-P027",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000028",
+      "kind": "Human",
+      "personId": "LAB-P028",
+      "state": "Active"
+    },
+    {
+      "guid": "30000000-0000-4000-8000-000000000029",
+      "kind": "Human",
+      "personId": "LAB-P029",
+      "state": "Active"
+    }
+  ],
+  "groups": [
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-512",
+      "risk": "Critical",
+      "reviewerGuids": [
+        "30000000-0000-4000-8000-000000000090",
+        "30000000-0000-4000-8000-000000000092",
+        "30000000-0000-4000-8000-000000000093",
+        "30000000-0000-4000-8000-000000000094"
+      ]
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2201",
+      "risk": "High",
+      "reviewerGuids": [
+        "30000000-0000-4000-8000-000000000090",
+        "30000000-0000-4000-8000-000000000008"
+      ]
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2202",
+      "risk": "Medium",
+      "reviewerGuids": [
+        "30000000-0000-4000-8000-000000000091"
+      ]
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2203",
+      "risk": "Low",
+      "reviewerGuids": []
+    }
+  ]
+}

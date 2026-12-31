@@ -1,0 +1,13 @@
+IPv4/IPv6 socket creation blocked and tested.
+{
+  "status": "Verified",
+  "archiveSha256": "b902e68c7ececdc08e413b634541d807da94c1116b76a06110e21c349ae43448",
+  "manifestSha256": "51d3f167b07f0a9eccd1b5301fef9996d9c862e80cdfd6dc0c9f2f96006fd46e",
+  "externalDigestMatched": true,
+  "authenticity": "NotEstablished",
+  "presentModules": 1,
+  "expectedModules": 21,
+  "observations": 164,
+  "payloadFiles": 3,
+  "scope": "PartialSources"
+}

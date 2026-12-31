@@ -1,0 +1,11 @@
+Phase 10 regression, source f8b38fef6520b1eaaec2a39aedb5902e17fb2630, 2026-12-29
+iam-governance-framework: 8 tests passed (rerun)
+access-review-automation: 16 tests passed (rerun)
+iso27001-gap-assessment: 14 tests passed (rerun)
+cybersecurity-risk-dashboard: 16 tests passed (rerun)
+third-party-risk-assessment: 19 tests passed (rerun)
+nis2-compliance-assessment: 21 tests passed (rerun)
+dora-compliance-framework: 24 tests passed (rerun)
+Emitted JavaScript filter, reset, displayed count and matrix total checks passed.
+PASS: 17 localized rows, unchanged keys and scores/dates, filters, reset, localized count and matching heatmap
+118 unit tests passed across seven suites. No browser visual certification, no production changes. Source evidence JSON recorded as retrieved text; hash is local retrieved bytes, not remote binary verification.

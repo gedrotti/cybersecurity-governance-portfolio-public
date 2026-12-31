@@ -1,0 +1,7 @@
+PARSE OK: ./Get-ADPrivilegeAudit.ps1
+Named AD commands: 
+PARSE OK: ./src/ADIGT.Privilege.psm1
+Named AD commands: Get-ADDomain, Get-ADGroup, Get-ADUser
+PARSE OK: ./src/ADIGT.Foundation.psm1
+Named AD commands: 
+PARSE OK: ./tests/Privilege.Tests.ps1

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "mode": "Fixture",
+  "domain": "corp.example.com",
+  "severityWeights": {
+    "Critical": 4,
+    "High": 3,
+    "Medium": 2,
+    "Low": 1
+  },
+  "expectedModules": {
+    "access-review": "evidence/access-review/demo/evidence.json",
+    "adminsdholder-audit": "evidence/adminsdholder/demo/evidence.json",
+    "computer-compliance": "evidence/computer-compliance/demo/evidence.json",
+    "cross-department": "evidence/cross-department/demo/evidence.json",
+    "dc-health": "evidence/dc-health/demo/evidence.json",
+    "delegation-audit": "evidence/delegation/demo/evidence.json",
+    "disabled-account-access": "evidence/disabled-access/demo/evidence.json",
+    "empty-groups": "evidence/empty-groups/demo/evidence.json",
+    "gpo-audit": "evidence/gpo-audit/demo/evidence.json",
+    "group-ownership": "evidence/group-ownership/demo/evidence.json",
+    "inactive-accounts": "evidence/inactive/demo/evidence.json",
+    "identity-lifecycle": "evidence/lifecycle/demo/evidence.json",
+    "nested-group-audit": "evidence/nested/demo/evidence.json",
+    "ntfs-audit": "evidence/ntfs/demo/evidence.json",
+    "orphan-accounts": "evidence/orphan/demo/evidence.json",
+    "ou-compliance": "evidence/ou-compliance/demo/evidence.json",
+    "password-compliance": "evidence/password-compliance/demo/evidence.json",
+    "privileged-account-audit": "evidence/privilege/demo/evidence.json",
+    "service-account": "evidence/service-accounts/demo/evidence.json",
+    "share-permissions": "evidence/share-permissions/demo/evidence.json",
+    "sod": "evidence/sod/demo/evidence.json"
+  }
+}

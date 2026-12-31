@@ -1,0 +1,5 @@
+[
+  {"id":"I01","significance":"significant","aware_utc":"2026-12-29T09:00:00+00:00","notification_utc":"2026-12-30T09:00:00+00:00","ongoing_at_final_due":false,"handled_utc":null},
+  {"id":"I02","significance":"significant","aware_utc":"2026-12-29T09:00:00+00:00","notification_utc":"2026-12-31T15:00:00+00:00","ongoing_at_final_due":true,"handled_utc":"2027-02-14T12:00:00+00:00"},
+  {"id":"I03","significance":"undetermined","aware_utc":null,"notification_utc":null,"ongoing_at_final_due":null,"handled_utc":null}
+]

@@ -1,0 +1,4 @@
+demo-output/
+audit-output/
+local-output/
+*.local.json

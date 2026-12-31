@@ -1,0 +1,11 @@
+identity_id,department,worker_type,status,manager_id,start_date,end_date
+U001,Finance,Employee,Active,M-FIN,2025-02-01,
+U002,Finance,Employee,Active,M-FIN,2025-03-01,
+U003,Procurement,Employee,Active,M-PROC,2025-04-01,
+U004,IT,Employee,Active,M-IT,2025-01-01,
+U005,IT,Contractor,Active,M-IT,2026-09-01,2027-03-01
+U006,Finance,Employee,Terminated,M-FIN,2025-01-01,2026-12-20
+U007,IT,Employee,Active,M-IT,2025-01-01,
+U008,Procurement,Employee,Active,M-PROC,2026-02-01,
+U009,Finance,Employee,Active,M-FIN,2026-01-15,
+U010,IT,Employee,Active,M-IT,2025-06-01,

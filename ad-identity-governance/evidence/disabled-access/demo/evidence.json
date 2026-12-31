@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "mode": "Fixture",
+  "domain": "corp.example.com",
+  "summary": {
+    "total": 26,
+    "pass": 4,
+    "fail": 14,
+    "unknown": 6,
+    "notApplicable": 2,
+    "coverage": 75.0,
+    "passAmongDecided": 22.22
+  },
+  "findings": [
+    {
+      "id": "DA-00001",
+      "module": "disabled-account-access",
+      "subject": "LAB-D001",
+      "status": "Pass",
+      "severity": "Low",
+      "detailEn": "[SCOPED_BASELINE_ONLY] name=LAB-BASELINE; SID=S-1-5-21-111111111-222222222-333333333-3001; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=; retention=",
+      "detailPt": "[SCOPED_BASELINE_ONLY] name=LAB-BASELINE; SID=S-1-5-21-111111111-222222222-333333333-3001; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=; retention=",
+      "recommendationEn": "Verify state, scoped memberships, permissions and dependencies with the owner before change.",
+      "recommendationPt": "Verificar estado, associações, permissões e dependências com o responsável antes de mudança."
+    },
+    {
+      "id": "DA-00002",
+      "module": "disabled-account-access",
+      "subject": "LAB-D002",
+      "status": "Fail",
+      "severity": "Critical",
+      "detailEn": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-TIER0; SID=S-1-5-21-111111111-222222222-333333333-3002; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-512 (LAB-TIER0); route=Direct; root=Direct; path=S-1-5-21-111111111-222222222-333333333-512; exception=None; retention=",
+      "detailPt": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-TIER0; SID=S-1-5-21-111111111-222222222-333333333-3002; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-512 (LAB-TIER0); route=Direct; root=Direct; path=S-1-5-21-111111111-222222222-333333333-512; exception=None; retention=",
+      "recommendationEn": "Validate retained memberships/explicit allows, session or ticket exposure and dependencies; propose revocation via approval, never automatically.",
+      "recommendationPt": "Validar grupos/Allows explícitos, exposição de sessões ou tickets e dependências; propor revogação mediante aprovação, nunca automaticamente."
+    },
+    {
+      "id": "DA-00003",
+      "module": "disabled-account-access",
+      "subject": "LAB-D003",
+      "status": "Fail",
+      "severity": "Critical",
+      "detailEn": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-NESTED; SID=S-1-5-21-111111111-222222222-333333333-3003; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=2; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-512 (LAB-TIER0); route=Nested; root=Direct; path=S-1-5-21-111111111-222222222-333333333-2203 > S-1-5-21-111111111-222222222-333333333-512; exception=None; retention=",
+      "detailPt": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-NESTED; SID=S-1-5-21-111111111-222222222-333333333-3003; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=2; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-512 (LAB-TIER0); route=Nested; root=Direct; path=S-1-5-21-111111111-222222222-333333333-2203 > S-1-5-21-111111111-222222222-333333333-512; exception=None; retention=",
+      "recommendationEn": "Validate retained memberships/explicit allows, session or ticket exposure and dependencies; propose revocation via approval, never automatically.",
+      "recommendationPt": "Validar grupos/Allows explícitos, exposição de sessões ou tickets e dependências; propor revogação mediante aprovação, nunca automaticamente."
+    },
+    {
+      "id": "DA-00004",
+      "module": "disabled-account-access",
+      "subject": "LAB-D004",
+      "status": "Fail",
+      "severity": "Critical",
+      "detailEn": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-PRIMARY-ADMIN; SID=S-1-5-21-111111111-222222222-333333333-3004; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-512; residualCount=1; baselineGroups=0; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-512 (LAB-TIER0); route=Primary; root=Primary; path=S-1-5-21-111111111-222222222-333333333-512; exception=None; retention=",
+      "detailPt": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-PRIMARY-ADMIN; SID=S-1-5-21-111111111-222222222-333333333-3004; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-512; residualCount=1; baselineGroups=0; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-512 (LAB-TIER0); route=Primary; root=Primary; path=S-1-5-21-111111111-222222222-333333333-512; exception=None; retention=",
+      "recommendationEn": "Validate retained memberships/explicit allows, session or ticket exposure and dependencies; propose revocation via approval, never automatically.",
+      "recommendationPt": "Validar grupos/Allows explícitos, exposição de sessões ou tickets e dependências; propor revogação mediante aprovação, nunca automaticamente."
+    },
+    {
+      "id": "DA-00005",
+      "module": "disabled-account-access",
+      "subject": "LAB-D005",
+      "status": "Fail",
+      "severity": "Medium",
+      "detailEn": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-BUSINESS; SID=S-1-5-21-111111111-222222222-333333333-3005; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-2202 (LAB-FINANCE); route=Direct; root=Direct; path=S-1-5-21-111111111-222222222-333333333-2202; exception=None; retention=",
+      "detailPt": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-BUSINESS; SID=S-1-5-21-111111111-222222222-333333333-3005; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-2202 (LAB-FINANCE); route=Direct; root=Direct; path=S-1-5-21-111111111-222222222-333333333-2202; exception=None; retention=",
+      "recommendationEn": "Validate retained memberships/explicit allows, session or ticket exposure and dependencies; propose revocation via approval, never automatically.",
+      "recommendationPt": "Validar grupos/Allows explícitos, exposição de sessões ou tickets e dependências; propor revogação mediante aprovação, nunca automaticamente."
+    },
+    {
+      "id": "DA-00006",
+      "module": "disabled-account-access",
+      "subject": "LAB-D006",
+      "status": "Pass",
+      "severity": "Low",
+      "detailEn": "[SCOPED_BASELINE_ONLY] name=LAB-DISTRIBUTION; SID=S-1-5-21-111111111-222222222-333333333-3006; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=1; complete=True; traversalLimited=False; details=; retention=",
+      "detailPt": "[SCOPED_BASELINE_ONLY] name=LAB-DISTRIBUTION; SID=S-1-5-21-111111111-222222222-333333333-3006; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=1; complete=True; traversalLimited=False; details=; retention=",
+      "recommendationEn": "Verify state, scoped memberships, permissions and dependencies with the owner before change.",
+      "recommendationPt": "Verificar estado, associações, permissões e dependências com o responsável antes de mudança."
+    },
+    {
+      "id": "DA-00007",
+      "module": "disabled-account-access",
+      "subject": "LAB-D007",
+      "status": "Pass",
+      "severity": "Low",
+      "detailEn": "[SCOPED_BASELINE_ONLY] name=LAB-CYCLE; SID=S-1-5-21-111111111-222222222-333333333-3007; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=3; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=; retention=",
+      "detailPt": "[SCOPED_BASELINE_ONLY] name=LAB-CYCLE; SID=S-1-5-21-111111111-222222222-333333333-3007; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=3; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=; retention=",
+      "recommendationEn": "Verify state, scoped memberships, permissions and dependencies with the owner before change.",
+      "recommendationPt": "Verificar estado, associações, permissões e dependências com o responsável antes de mudança."
+    },
+    {
+      "id": "DA-00008",
+      "module": "disabled-account-access",
+      "subject": "LAB-D008",
+      "status": "NotApplicable",
+      "severity": "Medium",
+      "detailEn": "[APPROVED_RETENTION_REVIEW] name=LAB-APPROVED; SID=S-1-5-21-111111111-222222222-333333333-3008; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=1; approvedRetained=1; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=; retention=S-1-5-21-111111111-222222222-333333333-2207; owner=LAB-OWNER; reason=LAB-APPROVED-RETENTION; expiryUTC=2027-01-31",
+      "detailPt": "[APPROVED_RETENTION_REVIEW] name=LAB-APPROVED; SID=S-1-5-21-111111111-222222222-333333333-3008; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=1; approvedRetained=1; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=; retention=S-1-5-21-111111111-222222222-333333333-2207; owner=LAB-OWNER; reason=LAB-APPROVED-RETENTION; expiryUTC=2027-01-31",
+      "recommendationEn": "Review each approved retention before expiry; retain evidence.",
+      "recommendationPt": "Revisar cada retenção aprovada antes do vencimento; preservar evidências."
+    },
+    {
+      "id": "DA-00009",
+      "module": "disabled-account-access",
+      "subject": "LAB-D009",
+      "status": "Fail",
+      "severity": "High",
+      "detailEn": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-EXPIRED; SID=S-1-5-21-111111111-222222222-333333333-3009; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-2207 (LAB-RETENTION); route=Direct; root=Direct; path=S-1-5-21-111111111-222222222-333333333-2207; exception=Expired; retention=",
+      "detailPt": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-EXPIRED; SID=S-1-5-21-111111111-222222222-333333333-3009; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-2207 (LAB-RETENTION); route=Direct; root=Direct; path=S-1-5-21-111111111-222222222-333333333-2207; exception=Expired; retention=",
+      "recommendationEn": "Validate retained memberships/explicit allows, session or ticket exposure and dependencies; propose revocation via approval, never automatically.",
+      "recommendationPt": "Validar grupos/Allows explícitos, exposição de sessões ou tickets e dependências; propor revogação mediante aprovação, nunca automaticamente."
+    },
+    {
+      "id": "DA-00010",
+      "module": "disabled-account-access",
+      "subject": "LAB-D010",
+      "status": "Fail",
+      "severity": "High",
+      "detailEn": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-UNAPPROVED; SID=S-1-5-21-111111111-222222222-333333333-3010; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-2207 (LAB-RETENTION); route=Direct; root=Direct; path=S-1-5-21-111111111-222222222-333333333-2207; exception=Unapproved; retention=",
+      "detailPt": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-UNAPPROVED; SID=S-1-5-21-111111111-222222222-333333333-3010; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-2207 (LAB-RETENTION); route=Direct; root=Direct; path=S-1-5-21-111111111-222222222-333333333-2207; exception=Unapproved; retention=",
+      "recommendationEn": "Validate retained memberships/explicit allows, session or ticket exposure and dependencies; propose revocation via approval, never automatically.",
+      "recommendationPt": "Validar grupos/Allows explícitos, exposição de sessões ou tickets e dependências; propor revogação mediante aprovação, nunca automaticamente."
+    },
+    {
+      "id": "DA-00011",
+      "module": "disabled-account-access",
+      "subject": "LAB-D011",
+      "status": "Unknown",
+      "severity": "Medium",
+      "detailEn": "[EVIDENCE_INCOMPLETE] name=LAB-UNKNOWN-LINK; SID=S-1-5-21-111111111-222222222-333333333-3011; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=2; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=False; traversalLimited=False; details=; retention=",
+      "detailPt": "[EVIDENCE_INCOMPLETE] name=LAB-UNKNOWN-LINK; SID=S-1-5-21-111111111-222222222-333333333-3011; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=2; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=False; traversalLimited=False; details=; retention=",
+      "recommendationEn": "Verify state, scoped memberships, permissions and dependencies with the owner before change.",
+      "recommendationPt": "Verificar estado, associações, permissões e dependências com o responsável antes de mudança."
+    },
+    {
+      "id": "DA-00012",
+      "module": "disabled-account-access",
+      "subject": "LAB-D012",
+      "status": "Unknown",
+      "severity": "Medium",
+      "detailEn": "[EVIDENCE_INCOMPLETE] name=LAB-MISSING-GROUP; SID=S-1-5-21-111111111-222222222-333333333-3012; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=False; traversalLimited=False; details=; retention=",
+      "detailPt": "[EVIDENCE_INCOMPLETE] name=LAB-MISSING-GROUP; SID=S-1-5-21-111111111-222222222-333333333-3012; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=False; traversalLimited=False; details=; retention=",
+      "recommendationEn": "Verify state, scoped memberships, permissions and dependencies with the owner before change.",
+      "recommendationPt": "Verificar estado, associações, permissões e dependências com o responsável antes de mudança."
+    },
+    {
+      "id": "DA-00013",
+      "module": "disabled-account-access",
+      "subject": "LAB-D013",
+      "status": "Unknown",
+      "severity": "Medium",
+      "detailEn": "[EVIDENCE_INCOMPLETE] name=LAB-MISSING-PRIMARY; SID=S-1-5-21-111111111-222222222-333333333-3013; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=; residualCount=0; baselineGroups=0; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=False; traversalLimited=False; details=; retention=",
+      "detailPt": "[EVIDENCE_INCOMPLETE] name=LAB-MISSING-PRIMARY; SID=S-1-5-21-111111111-222222222-333333333-3013; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=; residualCount=0; baselineGroups=0; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=False; traversalLimited=False; details=; retention=",
+      "recommendationEn": "Verify state, scoped memberships, permissions and dependencies with the owner before change.",
+      "recommendationPt": "Verificar estado, associações, permissões e dependências com o responsável antes de mudança."
+    },
+    {
+      "id": "DA-00014",
+      "module": "disabled-account-access",
+      "subject": "LAB-D014",
+      "status": "NotApplicable",
+      "severity": "Low",
+      "detailEn": "[ENABLED_OUT_OF_SCOPE] name=LAB-ENABLED; SID=S-1-5-21-111111111-222222222-333333333-3014; enabled=True; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=0; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=; retention=",
+      "detailPt": "[ENABLED_OUT_OF_SCOPE] name=LAB-ENABLED; SID=S-1-5-21-111111111-222222222-333333333-3014; enabled=True; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=0; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=; retention=",
+      "recommendationEn": "Verify state, scoped memberships, permissions and dependencies with the owner before change.",
+      "recommendationPt": "Verificar estado, associações, permissões e dependências com o responsável antes de mudança."
+    },
+    {
+      "id": "DA-00015",
+      "module": "disabled-account-access",
+      "subject": "LAB-D015",
+      "status": "Unknown",
+      "severity": "Medium",
+      "detailEn": "[STATE_UNKNOWN] name=LAB-UNKNOWN-STATE; SID=S-1-5-21-111111111-222222222-333333333-3015; enabled=; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=0; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=; retention=",
+      "detailPt": "[STATE_UNKNOWN] name=LAB-UNKNOWN-STATE; SID=S-1-5-21-111111111-222222222-333333333-3015; enabled=; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=0; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=; retention=",
+      "recommendationEn": "Verify state, scoped memberships, permissions and dependencies with the owner before change.",
+      "recommendationPt": "Verificar estado, associações, permissões e dependências com o responsável antes de mudança."
+    },
+    {
+      "id": "DA-00016",
+      "module": "disabled-account-access",
+      "subject": "LAB-D016",
+      "status": "Fail",
+      "severity": "High",
+      "detailEn": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-DIRECT-ACL; SID=S-1-5-21-111111111-222222222-333333333-3016; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=DIRECT_ACL_ALLOW LAB-GR001; resource=LAB-FINANCE-SHARE; permission=Modify; retention=",
+      "detailPt": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-DIRECT-ACL; SID=S-1-5-21-111111111-222222222-333333333-3016; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=DIRECT_ACL_ALLOW LAB-GR001; resource=LAB-FINANCE-SHARE; permission=Modify; retention=",
+      "recommendationEn": "Validate retained memberships/explicit allows, session or ticket exposure and dependencies; propose revocation via approval, never automatically.",
+      "recommendationPt": "Validar grupos/Allows explícitos, exposição de sessões ou tickets e dependências; propor revogação mediante aprovação, nunca automaticamente."
+    },
+    {
+      "id": "DA-00017",
+      "module": "disabled-account-access",
+      "subject": "LAB-D017",
+      "status": "Pass",
+      "severity": "Low",
+      "detailEn": "[SCOPED_BASELINE_ONLY] name=LAB-DENY-ONLY; SID=S-1-5-21-111111111-222222222-333333333-3017; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=1; approvedRetained=0; directDenyCount=1; distributionSkipped=0; complete=True; traversalLimited=False; details=; retention=",
+      "detailPt": "[SCOPED_BASELINE_ONLY] name=LAB-DENY-ONLY; SID=S-1-5-21-111111111-222222222-333333333-3017; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=1; approvedRetained=0; directDenyCount=1; distributionSkipped=0; complete=True; traversalLimited=False; details=; retention=",
+      "recommendationEn": "Verify state, scoped memberships, permissions and dependencies with the owner before change.",
+      "recommendationPt": "Verificar estado, associações, permissões e dependências com o responsável antes de mudança."
+    },
+    {
+      "id": "DA-00018",
+      "module": "disabled-account-access",
+      "subject": "LAB-D018",
+      "status": "Fail",
+      "severity": "Critical",
+      "detailEn": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-ALLOW-AND-DENY; SID=S-1-5-21-111111111-222222222-333333333-3018; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=0; directDenyCount=1; distributionSkipped=0; complete=True; traversalLimited=False; details=DIRECT_ACL_ALLOW LAB-GR003; resource=LAB-TIER0-RESOURCE; permission=FullControl; retention=",
+      "detailPt": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-ALLOW-AND-DENY; SID=S-1-5-21-111111111-222222222-333333333-3018; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=0; directDenyCount=1; distributionSkipped=0; complete=True; traversalLimited=False; details=DIRECT_ACL_ALLOW LAB-GR003; resource=LAB-TIER0-RESOURCE; permission=FullControl; retention=",
+      "recommendationEn": "Validate retained memberships/explicit allows, session or ticket exposure and dependencies; propose revocation via approval, never automatically.",
+      "recommendationPt": "Validar grupos/Allows explícitos, exposição de sessões ou tickets e dependências; propor revogação mediante aprovação, nunca automaticamente."
+    },
+    {
+      "id": "DA-00019",
+      "module": "disabled-account-access",
+      "subject": "LAB-D019",
+      "status": "Fail",
+      "severity": "Critical",
+      "detailEn": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-INCOMPLETE-POSITIVE; SID=S-1-5-21-111111111-222222222-333333333-3019; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=False; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-512 (LAB-TIER0); route=Direct; root=Direct; path=S-1-5-21-111111111-222222222-333333333-512; exception=None; retention=",
+      "detailPt": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-INCOMPLETE-POSITIVE; SID=S-1-5-21-111111111-222222222-333333333-3019; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=False; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-512 (LAB-TIER0); route=Direct; root=Direct; path=S-1-5-21-111111111-222222222-333333333-512; exception=None; retention=",
+      "recommendationEn": "Validate retained memberships/explicit allows, session or ticket exposure and dependencies; propose revocation via approval, never automatically.",
+      "recommendationPt": "Validar grupos/Allows explícitos, exposição de sessões ou tickets e dependências; propor revogação mediante aprovação, nunca automaticamente."
+    },
+    {
+      "id": "DA-00020",
+      "module": "disabled-account-access",
+      "subject": "LAB-D020",
+      "status": "Unknown",
+      "severity": "Medium",
+      "detailEn": "[EVIDENCE_INCOMPLETE] name=LAB-INCOMPLETE-NO-HIT; SID=S-1-5-21-111111111-222222222-333333333-3020; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=False; traversalLimited=False; details=; retention=",
+      "detailPt": "[EVIDENCE_INCOMPLETE] name=LAB-INCOMPLETE-NO-HIT; SID=S-1-5-21-111111111-222222222-333333333-3020; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=0; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=False; traversalLimited=False; details=; retention=",
+      "recommendationEn": "Verify state, scoped memberships, permissions and dependencies with the owner before change.",
+      "recommendationPt": "Verificar estado, associações, permissões e dependências com o responsável antes de mudança."
+    },
+    {
+      "id": "DA-00021",
+      "module": "disabled-account-access",
+      "subject": "LAB-D021",
+      "status": "Fail",
+      "severity": "High",
+      "detailEn": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-NESTED-BASELINE; SID=S-1-5-21-111111111-222222222-333333333-3021; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=2; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-2201 (LAB-IT-ADMIN); route=Nested; root=Direct; path=S-1-5-21-111111111-222222222-333333333-2209 > S-1-5-21-111111111-222222222-333333333-2201; exception=None; retention=",
+      "detailPt": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-NESTED-BASELINE; SID=S-1-5-21-111111111-222222222-333333333-3021; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=2; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-2201 (LAB-IT-ADMIN); route=Nested; root=Direct; path=S-1-5-21-111111111-222222222-333333333-2209 > S-1-5-21-111111111-222222222-333333333-2201; exception=None; retention=",
+      "recommendationEn": "Validate retained memberships/explicit allows, session or ticket exposure and dependencies; propose revocation via approval, never automatically.",
+      "recommendationPt": "Validar grupos/Allows explícitos, exposição de sessões ou tickets e dependências; propor revogação mediante aprovação, nunca automaticamente."
+    },
+    {
+      "id": "DA-00022",
+      "module": "disabled-account-access",
+      "subject": "LAB-D022",
+      "status": "Fail",
+      "severity": "Critical",
+      "detailEn": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-DUPLICATE-PATH; SID=S-1-5-21-111111111-222222222-333333333-3022; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=3; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-512 (LAB-TIER0); route=Direct; root=Direct; path=S-1-5-21-111111111-222222222-333333333-512; exception=None; retention=",
+      "detailPt": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-DUPLICATE-PATH; SID=S-1-5-21-111111111-222222222-333333333-3022; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=3; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-512 (LAB-TIER0); route=Direct; root=Direct; path=S-1-5-21-111111111-222222222-333333333-512; exception=None; retention=",
+      "recommendationEn": "Validate retained memberships/explicit allows, session or ticket exposure and dependencies; propose revocation via approval, never automatically.",
+      "recommendationPt": "Validar grupos/Allows explícitos, exposição de sessões ou tickets e dependências; propor revogação mediante aprovação, nunca automaticamente."
+    },
+    {
+      "id": "DA-00023",
+      "module": "disabled-account-access",
+      "subject": "LAB-D023",
+      "status": "Fail",
+      "severity": "Medium",
+      "detailEn": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-UNCLASSIFIED; SID=S-1-5-21-111111111-222222222-333333333-3023; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-2211 (LAB-UNCLASSIFIED); route=Direct; root=Direct; path=S-1-5-21-111111111-222222222-333333333-2211; exception=None; retention=",
+      "detailPt": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-UNCLASSIFIED; SID=S-1-5-21-111111111-222222222-333333333-3023; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-2211 (LAB-UNCLASSIFIED); route=Direct; root=Direct; path=S-1-5-21-111111111-222222222-333333333-2211; exception=None; retention=",
+      "recommendationEn": "Validate retained memberships/explicit allows, session or ticket exposure and dependencies; propose revocation via approval, never automatically.",
+      "recommendationPt": "Validar grupos/Allows explícitos, exposição de sessões ou tickets e dependências; propor revogação mediante aprovação, nunca automaticamente."
+    },
+    {
+      "id": "DA-00024",
+      "module": "disabled-account-access",
+      "subject": "LAB-D024",
+      "status": "Fail",
+      "severity": "High",
+      "detailEn": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-EXCEPTION-NOT-TRANSITIVE; SID=S-1-5-21-111111111-222222222-333333333-3024; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=1; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-2207 (LAB-RETENTION); route=Nested; root=Direct; path=S-1-5-21-111111111-222222222-333333333-2212 > S-1-5-21-111111111-222222222-333333333-2207; exception=None; retention=S-1-5-21-111111111-222222222-333333333-2212; owner=LAB-OWNER; reason=LAB-APPROVED-RETENTION; expiryUTC=2027-01-31",
+      "detailPt": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-EXCEPTION-NOT-TRANSITIVE; SID=S-1-5-21-111111111-222222222-333333333-3024; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=1; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-2207 (LAB-RETENTION); route=Nested; root=Direct; path=S-1-5-21-111111111-222222222-333333333-2212 > S-1-5-21-111111111-222222222-333333333-2207; exception=None; retention=S-1-5-21-111111111-222222222-333333333-2212; owner=LAB-OWNER; reason=LAB-APPROVED-RETENTION; expiryUTC=2027-01-31",
+      "recommendationEn": "Validate retained memberships/explicit allows, session or ticket exposure and dependencies; propose revocation via approval, never automatically.",
+      "recommendationPt": "Validar grupos/Allows explícitos, exposição de sessões ou tickets e dependências; propor revogação mediante aprovação, nunca automaticamente."
+    },
+    {
+      "id": "DA-00025",
+      "module": "disabled-account-access",
+      "subject": "LAB-D025",
+      "status": "Fail",
+      "severity": "Critical",
+      "detailEn": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-MIXED-EXCEPTION; SID=S-1-5-21-111111111-222222222-333333333-3025; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=1; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-512 (LAB-TIER0); route=Direct; root=Direct; path=S-1-5-21-111111111-222222222-333333333-512; exception=None; retention=S-1-5-21-111111111-222222222-333333333-2207; owner=LAB-OWNER; reason=LAB-APPROVED-RETENTION; expiryUTC=2027-02-01",
+      "detailPt": "[RESIDUAL_ASSIGNMENT_REVIEW] name=LAB-MIXED-EXCEPTION; SID=S-1-5-21-111111111-222222222-333333333-3025; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-513; residualCount=1; baselineGroups=1; approvedRetained=1; directDenyCount=0; distributionSkipped=0; complete=True; traversalLimited=False; details=GROUP S-1-5-21-111111111-222222222-333333333-512 (LAB-TIER0); route=Direct; root=Direct; path=S-1-5-21-111111111-222222222-333333333-512; exception=None; retention=S-1-5-21-111111111-222222222-333333333-2207; owner=LAB-OWNER; reason=LAB-APPROVED-RETENTION; expiryUTC=2027-02-01",
+      "recommendationEn": "Validate retained memberships/explicit allows, session or ticket exposure and dependencies; propose revocation via approval, never automatically.",
+      "recommendationPt": "Validar grupos/Allows explícitos, exposição de sessões ou tickets e dependências; propor revogação mediante aprovação, nunca automaticamente."
+    },
+    {
+      "id": "DA-00026",
+      "module": "disabled-account-access",
+      "subject": "LAB-D026",
+      "status": "Unknown",
+      "severity": "Medium",
+      "detailEn": "[EVIDENCE_INCOMPLETE] name=LAB-PRIMARY-MISSING-GROUP; SID=S-1-5-21-111111111-222222222-333333333-3026; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-9997; residualCount=0; baselineGroups=0; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=False; traversalLimited=False; details=; retention=",
+      "detailPt": "[EVIDENCE_INCOMPLETE] name=LAB-PRIMARY-MISSING-GROUP; SID=S-1-5-21-111111111-222222222-333333333-3026; enabled=False; asOf=2026-12-30T00:00:00.0000000+00:00; primary=S-1-5-21-111111111-222222222-333333333-9997; residualCount=0; baselineGroups=0; approvedRetained=0; directDenyCount=0; distributionSkipped=0; complete=False; traversalLimited=False; details=; retention=",
+      "recommendationEn": "Verify state, scoped memberships, permissions and dependencies with the owner before change.",
+      "recommendationPt": "Verificar estado, associações, permissões e dependências com o responsável antes de mudança."
+    }
+  ]
+}

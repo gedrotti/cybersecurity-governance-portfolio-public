@@ -1,0 +1,38 @@
+Offline gate verified: AF_INET and AF_INET6 socket creation denied; telemetry disabled.
+
+Starting discovery in 24 files.
+Discovery found 1860 tests in 1.26s.
+Running tests.
+[+] ad-identity-governance/tests/AccessReview.Tests.ps1 2.67s (1.96s|487ms)
+[+] ad-identity-governance/tests/AdminSDHolder.Tests.ps1 980ms (785ms|154ms)
+[+] ad-identity-governance/tests/ComplianceMapping.Tests.ps1 12.84s (12.68s|132ms)
+[+] ad-identity-governance/tests/ComputerCompliance.Tests.ps1 932ms (784ms|118ms)
+[+] ad-identity-governance/tests/CrossDepartment.Tests.ps1 945ms (788ms|122ms)
+[+] ad-identity-governance/tests/DCHealth.Tests.ps1 2.2s (1.98s|165ms)
+[+] ad-identity-governance/tests/Delegation.Tests.ps1 637ms (498ms|96ms)
+[+] ad-identity-governance/tests/DisabledAccess.Tests.ps1 539ms (403ms|89ms)
+[+] ad-identity-governance/tests/EmptyGroups.Tests.ps1 806ms (680ms|88ms)
+[+] ad-identity-governance/tests/Foundation.Tests.ps1 240ms (163ms|52ms)
+[+] ad-identity-governance/tests/GPOAudit.Tests.ps1 1.13s (948ms|136ms)
+[+] ad-identity-governance/tests/GroupOwnership.Tests.ps1 804ms (639ms|105ms)
+[+] ad-identity-governance/tests/Inactive.Tests.ps1 490ms (378ms|83ms)
+[+] ad-identity-governance/tests/Lifecycle.Tests.ps1 788ms (614ms|117ms)
+[+] ad-identity-governance/tests/Nested.Tests.ps1 409ms (313ms|66ms)
+[+] ad-identity-governance/tests/NTFS.Tests.ps1 1.25s (1.06s|123ms)
+[+] ad-identity-governance/tests/Orphan.Tests.ps1 605ms (446ms|97ms)
+[+] ad-identity-governance/tests/OUCompliance.Tests.ps1 928ms (737ms|133ms)
+[+] ad-identity-governance/tests/PasswordCompliance.Tests.ps1 1.76s (1.55s|144ms)
+[+] ad-identity-governance/tests/Privilege.Tests.ps1 318ms (213ms|64ms)
+[+] ad-identity-governance/tests/RiskScore.Tests.ps1 3.8s (3.66s|117ms)
+[+] ad-identity-governance/tests/ServiceAccounts.Tests.ps1 598ms (463ms|104ms)
+[+] ad-identity-governance/tests/SharePermissions.Tests.ps1 1.28s (1.08s|140ms)
+[+] ad-identity-governance/tests/SoD.Tests.ps1 1.49s (1.36s|96ms)
+Tests completed in 38.48s
+Tests Passed: 1860, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
+
+TotalCount   : 1860
+PassedCount  : 1860
+FailedCount  : 0
+SkippedCount : 0
+
+PowerShell exit code: 0

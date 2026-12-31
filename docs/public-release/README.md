@@ -1,0 +1,15 @@
+# Public-edition verification
+
+This edition is derived from synthetic, previously validated portfolio artifacts. It includes all seven governance case studies and the AD toolkit, with historical test evidence. Internal runner path prefixes have been removed in copies of the archived logs; their original results are unchanged. Original historical Git objects are not part of this edition. Historical evidence identifiers are not public commit links. No live directory, production data, or recruiter personal data is used.
+
+Start with the [portfolio](../../README.md), [deliverable inventory](../deliverables-inventory.md), or [case studies](../case-studies/README.md). The standalone [website](../../website/index.html) links to the public-edition GitHub files. Download HTML dashboards and open them locally rather than relying on GitHub's source viewer.
+
+The current release verification distinguishes historical execution from new execution. The provided workflow runs portable checks, parser and Pester tests inside a network-isolated Linux runner, and native Chromium tests. No job may contact a real AD environment. The workflow is provided for execution, not evidence that it has run.
+
+All files in this edition, except the manifest itself, are listed in the [current payload manifest](../deliverables-manifest.json). For offline verification:
+
+```sh
+python -B docs/public-release/check_public.py
+```
+
+Before public release, run the workflow on a hosted, isolated runner, review every result, and confirm that the public repository can be read without signing in. No native PowerShell or Chromium result is claimed for the current prepublication snapshot without actual execution evidence.

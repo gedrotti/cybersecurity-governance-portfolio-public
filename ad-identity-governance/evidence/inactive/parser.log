@@ -1,0 +1,6 @@
+Get-ADInactiveAccounts.ps1 : parser OK
+src/ADIGT.Inactive.psm1 : parser OK
+src/ADIGT.Foundation.psm1 : parser OK
+tests/Inactive.Tests.ps1 : parser OK
+Get-ADDomain
+Get-ADUser

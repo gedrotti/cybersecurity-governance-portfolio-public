@@ -1,0 +1,46 @@
+IPv4/IPv6 socket creation blocked and tested.
+
+Starting discovery in 30 files.
+Discovery found 1988 tests in 1.28s.
+Running tests.
+[+] ad-identity-governance/tests/AccessReview.Tests.ps1 2.53s (1.81s|516ms)
+[+] ad-identity-governance/tests/AdminSDHolder.Tests.ps1 914ms (724ms|154ms)
+[+] ad-identity-governance/tests/ComplianceMapping.Tests.ps1 12.27s (12.09s|139ms)
+[+] ad-identity-governance/tests/ComputerCompliance.Tests.ps1 967ms (795ms|134ms)
+[+] ad-identity-governance/tests/CrossDepartment.Tests.ps1 903ms (776ms|83ms)
+[+] ad-identity-governance/tests/DCHealth.Tests.ps1 2.09s (1.88s|155ms)
+[+] ad-identity-governance/tests/Delegation.Tests.ps1 620ms (498ms|93ms)
+[+] ad-identity-governance/tests/DisabledAccess.Tests.ps1 668ms (463ms|100ms)
+[+] ad-identity-governance/tests/EmptyGroups.Tests.ps1 802ms (684ms|81ms)
+[+] ad-identity-governance/tests/EvidenceExport.Tests.ps1 3.72s (3.65s|51ms)
+[+] ad-identity-governance/tests/ExecutiveReport.Tests.ps1 6.92s (6.81s|83ms)
+[+] ad-identity-governance/tests/Foundation.Tests.ps1 235ms (161ms|58ms)
+[+] ad-identity-governance/tests/GovernanceDashboard.Tests.ps1 6.47s (6.36s|76ms)
+[+] ad-identity-governance/tests/GPOAudit.Tests.ps1 1.19s (1.01s|133ms)
+[+] ad-identity-governance/tests/GroupOwnership.Tests.ps1 840ms (689ms|112ms)
+[+] ad-identity-governance/tests/Inactive.Tests.ps1 525ms (414ms|75ms)
+[+] ad-identity-governance/tests/Lifecycle.Tests.ps1 898ms (725ms|130ms)
+[+] ad-identity-governance/tests/Nested.Tests.ps1 522ms (390ms|105ms)
+[+] ad-identity-governance/tests/NTFS.Tests.ps1 1.25s (1.06s|134ms)
+[+] ad-identity-governance/tests/Orchestrator.Tests.ps1 25.01s (24.93s|70ms)
+[+] ad-identity-governance/tests/Orphan.Tests.ps1 527ms (417ms|76ms)
+[+] ad-identity-governance/tests/OUCompliance.Tests.ps1 1.02s (855ms|134ms)
+[+] ad-identity-governance/tests/PasswordCompliance.Tests.ps1 2.15s (1.87s|213ms)
+[+] ad-identity-governance/tests/Privilege.Tests.ps1 334ms (237ms|78ms)
+[+] ad-identity-governance/tests/RemediationPlan.Tests.ps1 6.23s (6.11s|108ms)
+[+] ad-identity-governance/tests/RiskScore.Tests.ps1 4.74s (4.57s|140ms)
+[+] ad-identity-governance/tests/ServiceAccounts.Tests.ps1 628ms (488ms|113ms)
+[+] ad-identity-governance/tests/SharePermissions.Tests.ps1 1.48s (1.29s|151ms)
+[+] ad-identity-governance/tests/SnapshotComparison.Tests.ps1 1.21s (1.13s|59ms)
+[+] ad-identity-governance/tests/SoD.Tests.ps1 1.62s (1.48s|109ms)
+Tests completed in 89.33s
+Tests Passed: 1988, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
+{
+  "Result": "Passed",
+  "TotalCount": 1988,
+  "PassedCount": 1988,
+  "FailedCount": 0,
+  "SkippedCount": 0,
+  "InconclusiveCount": 0,
+  "NotRunCount": 0
+}

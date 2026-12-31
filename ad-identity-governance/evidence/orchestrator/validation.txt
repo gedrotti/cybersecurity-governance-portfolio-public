@@ -1,0 +1,9 @@
+Phase 11.6.8 | 2026-12-31 | Executable evidence
+Phase 11.6.7 owner accepted; base 9f1929ae9944752aec8b22e7fe2e05741612f56b.
+PowerShell 7.6.11, Pester 5.7.1; IPv4/IPv6 sockets blocked and tested.
+90 parser files, zero errors; 20 targeted tests passed; 1988/1988 regression in 30 suites, zero failed/skipped/inconclusive/not run.
+234 working-file hashes unchanged during tests. Prior executable code and evidence preserved; five existing docs updated for owner acceptance and roadmap.
+Complete CLI run: 28/28 stages including explicitly declared synthetic baseline, 21/21 sources, 1158 observations (493 Pass, 302 Fail, 295 Unknown, 68 NA), 597 proposals, 142 hashed child output files. Baseline comparison matched 1158, delta zero, no verified real historical collection.
+Partial CLI run: 7 succeeded, 21 skipped (20 unselected sources, comparison without baseline), 1/21 sources, 164 observations, 99 proposals, 37 hashed child output files. Independent verifier reconciled hashes, raw statuses against prior checked-in fixtures, source identities, derived aggregates, ZIP bytes, and run marker.
+Two CLI failures executed against isolated test copy: malformed DC fixture and malformed mapping. Both exit 1, failed stage recorded, archive blocked, root success marker absent. Pester also exercises mock faults.
+No live AD, production collection, remediation execution, GUI, merge or publication. No new visual interface introduced; no new cross-browser claim. Phase 11.7 integrated acceptance not initiated. Owner acceptance pending.

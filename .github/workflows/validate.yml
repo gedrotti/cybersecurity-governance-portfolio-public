@@ -1,0 +1,59 @@
+name: Validate synthetic portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-powershell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Pester
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Install-Module Pester -RequiredVersion 5.7.1 -Scope CurrentUser -Force -ErrorAction Stop
+      - name: Run parser and Pester in an isolated network namespace
+        shell: bash
+        run: |
+          set -euo pipefail
+          pwsh_path="$(command -v pwsh)"
+          sudo unshare --net -- sudo -u "$(id -un)" -H "$pwsh_path" -NoLogo -NoProfile -NonInteractive -File "$PWD/docs/public-release/Test-SyntheticAD.ps1"
+  offline-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser and chart dependencies
+        run: |
+          python -m pip install "playwright==1.62.0" "matplotlib==3.10.8"
+          python -m playwright install --with-deps chromium
+      - name: Run portable checks
+        run: |
+          set -euo pipefail
+          export PYTHONDONTWRITEBYTECODE=1
+          for project in projects/*; do (cd "$project" && python -B -m unittest discover -s tests -v); done
+          (cd ad-identity-governance && python -B tests/verify_remediation_reference.py)
+          node website/tests/check.js
+          python -B website/tests/showcase_check.py
+          python -B docs/case-studies/check_visuals.py
+          python -B docs/international-review/check_review.py
+          python -B docs/public-release/check_public.py
+      - name: Run real Chromium browser checks
+        run: |
+          set -euo pipefail
+          chromium="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          python -B website/tests/browser_check.py "$chromium"

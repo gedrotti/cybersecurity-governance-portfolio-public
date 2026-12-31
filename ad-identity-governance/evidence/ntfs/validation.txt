@@ -1,0 +1,6 @@
+PowerShell 7.6.0; Pester 5.7.1. 1171 passed, 0 failed (99 new, 1072 regression); 51 PowerShell files parsed, 0 errors.
+14 folder targets and 44 observed ACE rows. Synthetic report: {'total': 58, 'pass': 25, 'fail': 21, 'unknown': 10, 'notApplicable': 2, 'coverage': 82.14, 'passAmongDecided': 54.35}
+Failure risks: {'High': 19, 'Medium': 1, 'Critical': 1}
+Codes: {'FOLDER_BASELINE_MATCH': 6, 'ALLOW_WITHIN_POLICY': 19, 'EMPTY_DACL': 1, 'DENY_REVIEW': 2, 'CROSS_DEPARTMENT_ALLOW': 5, 'DIRECT_USER_ALLOW': 1, 'DISABLED_PRINCIPAL_ALLOW': 1, 'ORPHAN_SID': 1, 'SID_UNRESOLVED': 1, 'BROAD_ALLOW': 3, 'EXCESSIVE_ALLOW': 3, 'ACE_SEMANTICS_UNVERIFIED': 4, 'ACCOUNT_STATE_UNVERIFIED': 1, 'DEPARTMENT_UNVERIFIED': 1, 'UNAPPROVED_ALLOW': 2, 'INHERITANCE_BLOCKED': 1, 'SCOPE_OR_ACL_UNVERIFIED': 2, 'NONCANONICAL_DACL': 1, 'NULL_DACL': 1, 'OWNER_NOT_APPROVED': 1, 'ACL_METADATA_UNVERIFIED': 1}
+CSV/JSON IDs, codes and statuses match; both HTML reports contain 58 rows, CSP and no scripts; completion log count matches.
+Windows adapter mocked only; no real NTFS, AD or SID lookup, no effective access, SMB, recursion, or permission changes.

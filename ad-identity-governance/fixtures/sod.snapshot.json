@@ -1,0 +1,345 @@
+{
+  "id": "LAB-SOD-SNAPSHOT-001",
+  "capturedUtc": "2026-12-30T11:00:00Z",
+  "inventoryComplete": true,
+  "accounts": [
+    {
+      "guid": "50000000-0000-4000-8000-000000000001",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2401",
+          "source": "Direct"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2402",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000002",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2401",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000003",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2402",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000004",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2403",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000005",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2404",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000006",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2401",
+          "source": "Direct"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2402",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000007",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2401",
+          "source": "Direct"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2402",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000008",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2403",
+          "source": "Direct"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2404",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000009",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2403",
+          "source": "Direct"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2404",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000010",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2405",
+          "source": "Direct"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2406",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000011",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2407",
+          "source": "Direct"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2408",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000012",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2403",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000013",
+      "enabled": false,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2404",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000014",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2401",
+          "source": "Direct"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2402",
+          "source": "Primary"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000015",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2405",
+          "source": "Direct"
+        }
+      ],
+      "complete": false
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000016",
+      "enabled": null,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2407",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000017",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2401",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000018",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2403",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000019",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2401",
+          "source": "Direct"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2402",
+          "source": "Direct"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2403",
+          "source": "Direct"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2404",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000020",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2405",
+          "source": "Direct"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2406",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000021",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2407",
+          "source": "Direct"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2408",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000022",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2401",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000023",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-9999",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000024",
+      "enabled": true,
+      "memberships": [
+        {
+          "sid": "S-1-5-21-100-200-300-2401",
+          "source": "Direct"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2402",
+          "source": "Direct"
+        }
+      ],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000090",
+      "enabled": true,
+      "memberships": [],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000091",
+      "enabled": true,
+      "memberships": [],
+      "complete": true
+    },
+    {
+      "guid": "50000000-0000-4000-8000-000000000092",
+      "enabled": false,
+      "memberships": [],
+      "complete": true
+    }
+  ]
+}

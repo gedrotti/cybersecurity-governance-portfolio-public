@@ -1,0 +1,16 @@
+Scenario: altered-evidence.zip
+IPv4/IPv6 socket creation blocked and tested.
+Exception: Manifest mismatch: contents, hashes or metadata changed.
+Exit code: 1
+Scenario: altered-manifest.zip
+IPv4/IPv6 socket creation blocked and tested.
+Exception: Manifest mismatch: contents, hashes or metadata changed.
+Exit code: 1
+Scenario: missing-marker.zip
+IPv4/IPv6 socket creation blocked and tested.
+Exception: Invalid archive entry count.
+Exit code: 1
+Scenario: traversal.zip
+IPv4/IPv6 socket creation blocked and tested.
+Exception: Unexpected archive entry path.
+Exit code: 1

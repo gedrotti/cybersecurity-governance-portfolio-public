@@ -1,0 +1,105 @@
+[
+  {
+    "id": "LAB-U001",
+    "name": "adm0-alex",
+    "enabled": true,
+    "mappedGroupSids": [
+      "S-1-5-21-111111111-222222222-333333333-512"
+    ],
+    "evidenceComplete": true
+  },
+  {
+    "id": "LAB-U002",
+    "name": "adm1-bruno",
+    "enabled": true,
+    "mappedGroupSids": [
+      "S-1-5-21-111111111-222222222-333333333-1101"
+    ],
+    "evidenceComplete": true
+  },
+  {
+    "id": "LAB-U003",
+    "name": "adm2-carol",
+    "enabled": true,
+    "mappedGroupSids": [
+      "S-1-5-21-111111111-222222222-333333333-1102"
+    ],
+    "evidenceComplete": true
+  },
+  {
+    "id": "LAB-U004",
+    "name": "adm2-diego",
+    "enabled": true,
+    "mappedGroupSids": [
+      "S-1-5-21-111111111-222222222-333333333-512",
+      "S-1-5-21-111111111-222222222-333333333-1102"
+    ],
+    "evidenceComplete": true
+  },
+  {
+    "id": "LAB-U005",
+    "name": "adm0-eva",
+    "enabled": true,
+    "mappedGroupSids": [
+      "S-1-5-21-111111111-222222222-333333333-1101"
+    ],
+    "evidenceComplete": true
+  },
+  {
+    "id": "LAB-U006",
+    "name": "felix",
+    "enabled": true,
+    "mappedGroupSids": [
+      "S-1-5-21-111111111-222222222-333333333-512"
+    ],
+    "evidenceComplete": true
+  },
+  {
+    "id": "LAB-U007",
+    "name": "adm1-gabi",
+    "enabled": true,
+    "mappedGroupSids": [],
+    "evidenceComplete": true
+  },
+  {
+    "id": "LAB-U008",
+    "name": "adm2-hugo",
+    "enabled": false,
+    "mappedGroupSids": [
+      "S-1-5-21-111111111-222222222-333333333-1102"
+    ],
+    "evidenceComplete": true
+  },
+  {
+    "id": "LAB-U009",
+    "name": "adm0-iris",
+    "enabled": true,
+    "mappedGroupSids": [],
+    "evidenceComplete": false
+  },
+  {
+    "id": "LAB-U010",
+    "name": "julia",
+    "enabled": true,
+    "mappedGroupSids": [],
+    "evidenceComplete": true
+  },
+  {
+    "id": "LAB-U011",
+    "name": "adm1-kai",
+    "enabled": true,
+    "mappedGroupSids": [
+      "S-1-5-21-111111111-222222222-333333333-1101"
+    ],
+    "evidenceComplete": false
+  },
+  {
+    "id": "LAB-U012",
+    "name": "adm2-lia",
+    "enabled": true,
+    "mappedGroupSids": [
+      "S-1-5-21-111111111-222222222-333333333-512"
+    ],
+    "evidenceComplete": false
+  }
+]

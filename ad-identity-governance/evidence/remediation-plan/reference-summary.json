@@ -1,0 +1,31 @@
+{
+  "validationType": "IndependentPythonReferenceOnly",
+  "powerShellExecuted": false,
+  "planDate": "2026-12-31",
+  "observations": 1158,
+  "tasks": 597,
+  "taskCounts": {
+    "Remediate": 302,
+    "Investigate": 295
+  },
+  "bySeverity": {
+    "Remediate": {
+      "Critical": 51,
+      "High": 176,
+      "Medium": 73,
+      "Low": 2
+    },
+    "Investigate": {
+      "Critical": 15,
+      "High": 63,
+      "Medium": 217,
+      "Low": 0
+    }
+  },
+  "partial": {
+    "CollectSource": 20,
+    "Remediate": 32,
+    "Investigate": 47
+  },
+  "previousMappingSha256": "9f57972976c1dd12a667b6d1dd1477ef5d191899c2b85a337ee0f01c9ad959b2"
+}

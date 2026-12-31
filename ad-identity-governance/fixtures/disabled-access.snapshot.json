@@ -1,0 +1,425 @@
+{
+  "inventoryComplete": true,
+  "grantCoverageComplete": true,
+  "groups": [
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-513",
+      "name": "LAB-DOMAIN-USERS",
+      "category": "Security",
+      "parents": [],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-512",
+      "name": "LAB-TIER0",
+      "category": "Security",
+      "parents": [],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2201",
+      "name": "LAB-IT-ADMIN",
+      "category": "Security",
+      "parents": [],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2202",
+      "name": "LAB-FINANCE",
+      "category": "Security",
+      "parents": [],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2203",
+      "name": "LAB-BRIDGE",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-512"
+      ],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2204",
+      "name": "LAB-DISTRIBUTION",
+      "category": "Distribution",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-512"
+      ],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2205",
+      "name": "LAB-CYCLE-A",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-2206"
+      ],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2206",
+      "name": "LAB-CYCLE-B",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-2205"
+      ],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2207",
+      "name": "LAB-RETENTION",
+      "category": "Security",
+      "parents": [],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2208",
+      "name": "LAB-LINK-UNKNOWN",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-9999"
+      ],
+      "complete": false
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2209",
+      "name": "LAB-BASELINE-BRIDGE",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-2201"
+      ],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2210",
+      "name": "LAB-DOUBLE-PATH",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-2203",
+        "S-1-5-21-111111111-222222222-333333333-512"
+      ],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2211",
+      "name": "LAB-UNCLASSIFIED",
+      "category": "Security",
+      "parents": [],
+      "complete": true
+    },
+    {
+      "sid": "S-1-5-21-111111111-222222222-333333333-2212",
+      "name": "LAB-BASELINE-DIRECT",
+      "category": "Security",
+      "parents": [
+        "S-1-5-21-111111111-222222222-333333333-2207"
+      ],
+      "complete": true
+    }
+  ],
+  "accounts": [
+    {
+      "id": "LAB-D001",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3001",
+      "name": "LAB-BASELINE",
+      "enabled": false,
+      "directGroups": [],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D002",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3002",
+      "name": "LAB-TIER0",
+      "enabled": false,
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-512"
+      ],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D003",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3003",
+      "name": "LAB-NESTED",
+      "enabled": false,
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2203"
+      ],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D004",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3004",
+      "name": "LAB-PRIMARY-ADMIN",
+      "enabled": false,
+      "directGroups": [],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-512",
+      "complete": true
+    },
+    {
+      "id": "LAB-D005",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3005",
+      "name": "LAB-BUSINESS",
+      "enabled": false,
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2202"
+      ],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D006",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3006",
+      "name": "LAB-DISTRIBUTION",
+      "enabled": false,
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2204"
+      ],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D007",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3007",
+      "name": "LAB-CYCLE",
+      "enabled": false,
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2205"
+      ],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D008",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3008",
+      "name": "LAB-APPROVED",
+      "enabled": false,
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2207"
+      ],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D009",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3009",
+      "name": "LAB-EXPIRED",
+      "enabled": false,
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2207"
+      ],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D010",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3010",
+      "name": "LAB-UNAPPROVED",
+      "enabled": false,
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2207"
+      ],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D011",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3011",
+      "name": "LAB-UNKNOWN-LINK",
+      "enabled": false,
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2208"
+      ],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D012",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3012",
+      "name": "LAB-MISSING-GROUP",
+      "enabled": false,
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-9998"
+      ],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D013",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3013",
+      "name": "LAB-MISSING-PRIMARY",
+      "enabled": false,
+      "directGroups": [],
+      "primaryGroupSid": null,
+      "complete": true
+    },
+    {
+      "id": "LAB-D014",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3014",
+      "name": "LAB-ENABLED",
+      "enabled": true,
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-512"
+      ],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D015",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3015",
+      "name": "LAB-UNKNOWN-STATE",
+      "enabled": null,
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-512"
+      ],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D016",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3016",
+      "name": "LAB-DIRECT-ACL",
+      "enabled": false,
+      "directGroups": [],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D017",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3017",
+      "name": "LAB-DENY-ONLY",
+      "enabled": false,
+      "directGroups": [],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D018",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3018",
+      "name": "LAB-ALLOW-AND-DENY",
+      "enabled": false,
+      "directGroups": [],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D019",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3019",
+      "name": "LAB-INCOMPLETE-POSITIVE",
+      "enabled": false,
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-512"
+      ],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": false
+    },
+    {
+      "id": "LAB-D020",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3020",
+      "name": "LAB-INCOMPLETE-NO-HIT",
+      "enabled": false,
+      "directGroups": [],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": false
+    },
+    {
+      "id": "LAB-D021",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3021",
+      "name": "LAB-NESTED-BASELINE",
+      "enabled": false,
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2209"
+      ],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D022",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3022",
+      "name": "LAB-DUPLICATE-PATH",
+      "enabled": false,
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2210",
+        "S-1-5-21-111111111-222222222-333333333-512"
+      ],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D023",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3023",
+      "name": "LAB-UNCLASSIFIED",
+      "enabled": false,
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2211"
+      ],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D024",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3024",
+      "name": "LAB-EXCEPTION-NOT-TRANSITIVE",
+      "enabled": false,
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2212"
+      ],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D025",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3025",
+      "name": "LAB-MIXED-EXCEPTION",
+      "enabled": false,
+      "directGroups": [
+        "S-1-5-21-111111111-222222222-333333333-2207",
+        "S-1-5-21-111111111-222222222-333333333-512"
+      ],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-513",
+      "complete": true
+    },
+    {
+      "id": "LAB-D026",
+      "sid": "S-1-5-21-111111111-222222222-333333333-3026",
+      "name": "LAB-PRIMARY-MISSING-GROUP",
+      "enabled": false,
+      "directGroups": [],
+      "primaryGroupSid": "S-1-5-21-111111111-222222222-333333333-9997",
+      "complete": true
+    }
+  ],
+  "directGrants": [
+    {
+      "id": "LAB-GR001",
+      "accountSid": "S-1-5-21-111111111-222222222-333333333-3016",
+      "resourceId": "LAB-FINANCE-SHARE",
+      "accessType": "Allow",
+      "permission": "Modify"
+    },
+    {
+      "id": "LAB-GR002",
+      "accountSid": "S-1-5-21-111111111-222222222-333333333-3017",
+      "resourceId": "LAB-FINANCE-SHARE",
+      "accessType": "Deny",
+      "permission": "Modify"
+    },
+    {
+      "id": "LAB-GR003",
+      "accountSid": "S-1-5-21-111111111-222222222-333333333-3018",
+      "resourceId": "LAB-TIER0-RESOURCE",
+      "accessType": "Allow",
+      "permission": "FullControl"
+    },
+    {
+      "id": "LAB-GR004",
+      "accountSid": "S-1-5-21-111111111-222222222-333333333-3018",
+      "resourceId": "LAB-TIER0-RESOURCE",
+      "accessType": "Deny",
+      "permission": "FullControl"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Verified synthetic output: 26 items; 8 Pass, 10 Fail, 8 Unknown; coverage 69.23%; pass among decided 44.44%.
+CSV and JSON codes/order/count match; HTML EN/PT parsed, 26 data rows each, no scripts, CSP present. Audit log count matches.
+10 failures by risk: {'Critical': 9, 'High': 1}
+No real AD, RSAT, filesystem ACL or share ACL tested. Live collector mocks only.

@@ -1,0 +1,308 @@
+{
+  "id": "LAB-SMB-001",
+  "server": "LAB-FS01",
+  "capturedUtc": "2026-12-30T12:00:00Z",
+  "inventoryComplete": true,
+  "ownerRegistryComplete": true,
+  "ntfsSnapshotId": "LAB-NTFS-001",
+  "shares": [
+    {
+      "id": "LAB-FINANCE",
+      "name": "LAB-FINANCE",
+      "path": "X:\\LAB\\LAB-FINANCE",
+      "aclReadable": true,
+      "special": false,
+      "encryptData": false,
+      "ownerSid": "S-1-5-21-100-200-300-2001",
+      "aces": [
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2002",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Change"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2101",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2102",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2999",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2998",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        },
+        {
+          "sid": "S-1-1-0",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Full"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Full"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Deny",
+          "right": "Read"
+        },
+        {
+          "sid": null,
+          "accountName": "LAB-UNKNOWN",
+          "type": "Allow",
+          "right": "Read"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Unknown"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2104",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2005",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2006",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        },
+        {
+          "sid": "S-1-5-11",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        },
+        {
+          "sid": "S-1-5-18",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Full"
+        }
+      ]
+    },
+    {
+      "id": "LAB-HR",
+      "name": "LAB-HR",
+      "path": "X:\\LAB\\LAB-HR",
+      "aclReadable": true,
+      "special": false,
+      "encryptData": true,
+      "ownerSid": "S-1-5-21-100-200-300-2002",
+      "aces": [
+        {
+          "sid": "S-1-5-21-100-200-300-2002",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Full"
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Full"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2003",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2002",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        }
+      ]
+    },
+    {
+      "id": "LAB-IT",
+      "name": "LAB-IT",
+      "path": "X:\\LAB\\LAB-IT",
+      "aclReadable": true,
+      "special": false,
+      "encryptData": null,
+      "ownerSid": "S-1-5-21-100-200-300-2003",
+      "aces": [
+        {
+          "sid": "S-1-5-21-100-200-300-2003",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Change"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2003",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        }
+      ]
+    },
+    {
+      "id": "LAB-SHARED",
+      "name": "LAB-SHARED$",
+      "path": "X:\\LAB\\LAB-SHARED",
+      "aclReadable": true,
+      "special": false,
+      "encryptData": true,
+      "ownerSid": "S-1-5-21-100-200-300-2004",
+      "aces": [
+        {
+          "sid": "S-1-5-21-100-200-300-2004",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2002",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        }
+      ]
+    },
+    {
+      "id": "LAB-OWNER",
+      "name": "LAB-OWNER",
+      "path": "X:\\LAB\\LAB-OWNER",
+      "aclReadable": true,
+      "special": false,
+      "encryptData": true,
+      "ownerSid": null,
+      "aces": [
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        }
+      ]
+    },
+    {
+      "id": "LAB-UNKNOWN-OWNER",
+      "name": "LAB-UNKNOWN-OWNER",
+      "path": "X:\\LAB\\LAB-UNKNOWN-OWNER",
+      "aclReadable": true,
+      "special": false,
+      "encryptData": true,
+      "ownerSid": "S-1-5-21-100-200-300-2002",
+      "aces": [
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        }
+      ]
+    },
+    {
+      "id": "LAB-UNREADABLE",
+      "name": "LAB-UNREADABLE",
+      "path": "X:\\LAB\\LAB-UNREADABLE",
+      "aclReadable": false,
+      "special": false,
+      "encryptData": true,
+      "ownerSid": "S-1-5-21-100-200-300-2001",
+      "aces": []
+    },
+    {
+      "id": "LAB-EMPTY",
+      "name": "LAB-EMPTY",
+      "path": "X:\\LAB\\LAB-EMPTY",
+      "aclReadable": true,
+      "special": false,
+      "encryptData": true,
+      "ownerSid": "S-1-5-21-100-200-300-2001",
+      "aces": []
+    },
+    {
+      "id": "LAB-INHERITANCE",
+      "name": "LAB-INHERITANCE",
+      "path": "X:\\LAB\\LAB-INHERITANCE",
+      "aclReadable": true,
+      "special": false,
+      "encryptData": true,
+      "ownerSid": "S-1-5-21-100-200-300-2102",
+      "aces": [
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        }
+      ]
+    },
+    {
+      "id": "LAB-NULL",
+      "name": "LAB-NULL",
+      "path": "X:\\LAB\\LAB-WRONG",
+      "aclReadable": true,
+      "special": false,
+      "encryptData": true,
+      "ownerSid": "S-1-5-21-100-200-300-2001",
+      "aces": [
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "accountName": "LAB-PRINCIPAL",
+          "type": "Allow",
+          "right": "Read"
+        }
+      ]
+    },
+    {
+      "id": "LAB-APPROVED-BREAK",
+      "name": "LAB-APPROVED-BREAK",
+      "path": "X:\\LAB\\LAB-APPROVED-BREAK",
+      "aclReadable": false,
+      "special": true,
+      "encryptData": true,
+      "ownerSid": "S-1-5-21-100-200-300-2001",
+      "aces": []
+    }
+  ]
+}

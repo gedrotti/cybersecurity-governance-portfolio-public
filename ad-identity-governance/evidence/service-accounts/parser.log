@@ -1,0 +1,8 @@
+Get-ADServiceAccountAudit.ps1 : parser OK
+src/ADIGT.ServiceAccounts.psm1 : parser OK
+src/ADIGT.Foundation.psm1 : parser OK
+tests/ServiceAccounts.Tests.ps1 : parser OK
+Get-ADDomain
+Get-ADGroup
+Get-ADServiceAccount
+Get-ADUser

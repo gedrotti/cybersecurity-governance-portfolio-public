@@ -1,0 +1,140 @@
+Pester v5.7.1
+
+Starting discovery in 3 files.
+Discovery found 108 tests in 283ms.
+Running tests.
+
+Running tests from 'tests/Foundation.Tests.ps1'
+Describing Fixture-only configuration
+  [+] accepts the provided config 113ms (77ms|36ms)
+  [+] rejects Live mode 113ms (111ms|1ms)
+  [+] rejects non-lab domains 28ms (25ms|3ms)
+  [+] rejects unapproved properties 33ms (29ms|4ms)
+  [+] rejects unsupported languages 19ms (16ms|3ms)
+  [+] rejects invalid weight ordering 15ms (12ms|2ms)
+  [+] rejects strings instead of integers 17ms (15ms|2ms)
+  [+] rejects missing property 14ms (13ms|1ms)
+
+Describing Finding validation and summary
+  [+] reads four synthetic rows 34ms (31ms|2ms)
+  [+] rejects duplicates 14ms (12ms|1ms)
+  [+] rejects unknown status labels 12ms (11ms|1ms)
+  [+] rejects non-lab subjects 17ms (16ms|1ms)
+  [+] rejects invalid severity 17ms (16ms|2ms)
+  [+] rejects blank recommendation 25ms (24ms|1ms)
+  [+] rejects object instead of array 16ms (15ms|1ms)
+  [+] accepts an empty fixture array 10ms (7ms|2ms)
+  [+] counts all four statuses separately 31ms (30ms|1ms)
+  [+] calculates coverage independently from pass rate 17ms (16ms|1ms)
+  [+] does not show empty scope as compliant 19ms (18ms|1ms)
+  [+] does not treat unknown as pass 7ms (5ms|1ms)
+
+Describing Evidence export
+  [+] creates all five artifacts 6ms (4ms|2ms)
+  [+] round-trips four CSV rows 5ms (4ms|1ms)
+  [+] round-trips JSON counts 11ms (10ms|1ms)
+  [+] creates a structured completion log 10ms (8ms|2ms)
+  [+] produces Portuguese labels 9ms (8ms|1ms)
+  [+] produces English labels 9ms (7ms|2ms)
+  [+] prevents overwriting existing output 8ms (7ms|1ms)
+  [+] escapes HTML and mitigates spreadsheet formula injection 49ms (48ms|1ms)
+  [+] produces header-only CSV for an empty fixture 26ms (25ms|1ms)
+  [+] rejects existing parent absence 6ms (5ms|1ms)
+  [+] rejects direct live export 9ms (8ms|1ms)
+
+Running tests from 'tests/Nested.Tests.ps1'
+Describing Graph validation
+  [+] loads 15 accounts and 18 groups 12ms (4ms|7ms)
+  [+] rejects duplicate group SID 24ms (22ms|1ms)
+  [+] rejects duplicate account ID 32ms (31ms|1ms)
+  [+] rejects malformed SID 12ms (11ms|1ms)
+  [+] rejects duplicate edges 12ms (11ms|1ms)
+  [+] rejects non-boolean completeness 17ms (16ms|1ms)
+  [+] rejects unexpected properties 15ms (14ms|1ms)
+  [+] allows unresolved references to be assessed as unknown 22ms (21ms|1ms)
+  [+] rejects tier mapping to distribution group 21ms (20ms|1ms)
+
+Describing Nested membership traversal
+  [+] returns one result per account 9ms (7ms|2ms)
+  [+] passes matching ADM2 nested membership 3ms (2ms|1ms)
+  [+] passes matching ADM1 nested membership 4ms (3ms|1ms)
+  [+] detects ADM2 to ADM0 through multiple levels 4ms (3ms|1ms)
+  [+] detects ordinary account with inherited ADM0 3ms (2ms|1ms)
+  [+] flags incompatible lower tier reached by ADM0 3ms (2ms|1ms)
+  [+] does not treat diamond convergence as circular 13ms (13ms|1ms)
+  [+] detects circular group membership 12ms (11ms|1ms)
+  [+] does not follow distribution-only path as security evidence 7ms (6ms|1ms)
+  [+] reports direct-only target as not applicable 18ms (17ms|1ms)
+  [+] reports nested path even when target is also directly assigned 4ms (4ms|1ms)
+  [+] does not pass an incomplete group path 3ms (2ms|1ms)
+  [+] retains observed failure despite incomplete account 6ms (6ms|1ms)
+  [+] reports complete empty standard account as not applicable 3ms (3ms|1ms)
+  [+] marks depth-limited traversal unknown rather than pass 20ms (19ms|1ms)
+  [+] handles empty graph without inventing findings 6ms (5ms|1ms)
+  [+] counts findings and coverage correctly 12ms (11ms|1ms)
+  [+] detects a reachable cycle hidden by convergence 24ms (23ms|1ms)
+  [+] treats missing mapped policy groups as incomplete 37ms (33ms|4ms)
+  [+] bounds traversal by step count 30ms (29ms|1ms)
+  [+] does not invent indirect route from a self loop 17ms (17ms|1ms)
+
+Describing Read-only lab guard and mocks
+  [+] rejects no lab authorization 12ms (11ms|1ms)
+  [+] rejects fixture policy even with switch 3ms (2ms|1ms)
+  [+] rejects out-of-domain DC 4ms (4ms|1ms)
+  [+] rejects domain-root scope 4ms (4ms|1ms)
+  [+] rejects unavailable Windows RSAT on Linux 7ms (6ms|1ms)
+  [+] refuses mismatched returned domain 180ms (180ms|1ms)
+  [+] maps group-parent and primary edges in a mocked scoped graph 207ms (202ms|5ms)
+  [+] stops on mapped distribution group 42ms (41ms|1ms)
+
+Describing Evidence integration
+  [+] creates five artifacts and correct bilingual report 59ms (58ms|1ms)
+  [+] labels authorized lab sensitive 18ms (18ms|1ms)
+
+Running tests from 'tests/Privilege.Tests.ps1'
+Describing Policy validation
+  [+] accepts the synthetic policy 3ms (2ms|1ms)
+  [+] rejects another fixture domain 16ms (15ms|2ms)
+  [+] rejects duplicate mapped SID 8ms (8ms|1ms)
+  [+] rejects overlapping prefixes 8ms (8ms|1ms)
+  [+] rejects empty tier group mapping 36ms (34ms|1ms)
+  [+] rejects malformed SID 16ms (14ms|2ms)
+  [+] rejects unapproved mode 10ms (9ms|1ms)
+  [+] rejects duplicate account IDs 11ms (10ms|1ms)
+  [+] rejects string booleans 9ms (8ms|1ms)
+  [+] rejects duplicate membership 14ms (13ms|1ms)
+
+Describing Tier assessment
+  [+] produces one distinct result per account 7ms (4ms|2ms)
+  [+] passes each matching tier 5ms (4ms|1ms)
+  [+] flags ADM2 with ADM0 direct membership as critical 5ms (3ms|1ms)
+  [+] flags ADM0 with ADM1 as incompatible 5ms (5ms|1ms)
+  [+] flags standard account with Tier 0 rights 3ms (3ms|1ms)
+  [+] never recommends granting missing privilege automatically 3ms (3ms|1ms)
+  [+] flags disabled residual privilege 2ms (2ms|1ms)
+  [+] reports incomplete evidence as unknown 4ms (2ms|3ms)
+  [+] does not infer standard account effective access 6ms (5ms|1ms)
+  [+] does not pass a matching group with incomplete evidence 3ms (2ms|1ms)
+  [+] retains observed mismatch despite incomplete evidence 7ms (6ms|1ms)
+  [+] does not pass unmapped evidence 6ms (5ms|1ms)
+  [+] handles lowercase and uppercase naming consistently 6ms (5ms|1ms)
+  [+] calculates counts and coverage without counting unknown as pass 13ms (12ms|1ms)
+  [+] handles empty inventory 3ms (2ms|1ms)
+
+Describing Lab collector gates and mocked read path
+  [+] rejects absent explicit authorization 13ms (11ms|2ms)
+  [+] rejects fixture policy even with authorization 5ms (4ms|1ms)
+  [+] rejects out-of-scope server 5ms (4ms|1ms)
+  [+] rejects domain-root scope 9ms (4ms|5ms)
+  [+] rejects missing Windows RSAT on Linux 5ms (4ms|1ms)
+  [+] maps observed direct and primary-group SIDs in mocked collection without passing evidence 116ms (115ms|1ms)
+  [+] fails closed when the returned domain differs 26ms (25ms|1ms)
+  [+] fails closed when a group is not a security group 28ms (27ms|1ms)
+
+Describing Evidence integration
+  [+] exports five artifacts with correct privilege titles and 12 rows 40ms (39ms|1ms)
+  [+] marks synthetic report scope 33ms (32ms|1ms)
+  [+] labels authorized lab evidence sensitive and does not label it synthetic 19ms (18ms|1ms)
+  [+] rejects lab mode in foundation report 6ms (5ms|1ms)
+Tests completed in 3.52s
+Tests Passed: 108, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0

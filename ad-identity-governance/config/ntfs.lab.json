@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "mode": "Fixture",
+  "domain": "corp.example.com",
+  "domainSid": "S-1-5-21-100-200-300",
+  "fixtureAsOfUtc": "2026-12-30T12:00:00Z",
+  "maxSnapshotAgeHours": 48,
+  "targets": [
+    {
+      "id": "LAB-FINANCE",
+      "path": "X:\\LAB\\LAB-FINANCE",
+      "department": "Finance",
+      "sensitive": true,
+      "inheritanceRequired": true,
+      "allowedOwners": [
+        "S-1-5-32-544",
+        "S-1-5-18"
+      ],
+      "grants": [
+        {
+          "sid": "S-1-5-18",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "maxMask": 1179817
+        }
+      ]
+    },
+    {
+      "id": "LAB-HR",
+      "path": "X:\\LAB\\LAB-HR",
+      "department": "HR",
+      "sensitive": true,
+      "inheritanceRequired": true,
+      "allowedOwners": [
+        "S-1-5-32-544",
+        "S-1-5-18"
+      ],
+      "grants": [
+        {
+          "sid": "S-1-5-18",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2002",
+          "maxMask": 1179817
+        }
+      ]
+    },
+    {
+      "id": "LAB-IT",
+      "path": "X:\\LAB\\LAB-IT",
+      "department": "IT",
+      "sensitive": false,
+      "inheritanceRequired": true,
+      "allowedOwners": [
+        "S-1-5-32-544",
+        "S-1-5-18"
+      ],
+      "grants": [
+        {
+          "sid": "S-1-5-18",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2003",
+          "maxMask": 1179817
+        }
+      ]
+    },
+    {
+      "id": "LAB-SHARED",
+      "path": "X:\\LAB\\LAB-SHARED",
+      "department": "Shared",
+      "sensitive": false,
+      "inheritanceRequired": true,
+      "allowedOwners": [
+        "S-1-5-32-544",
+        "S-1-5-18"
+      ],
+      "grants": [
+        {
+          "sid": "S-1-5-18",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2004",
+          "maxMask": 1179817
+        }
+      ]
+    },
+    {
+      "id": "LAB-NULL",
+      "path": "X:\\LAB\\LAB-NULL",
+      "department": "Finance",
+      "sensitive": true,
+      "inheritanceRequired": true,
+      "allowedOwners": [
+        "S-1-5-32-544",
+        "S-1-5-18"
+      ],
+      "grants": [
+        {
+          "sid": "S-1-5-18",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "maxMask": 1179817
+        }
+      ]
+    },
+    {
+      "id": "LAB-EMPTY",
+      "path": "X:\\LAB\\LAB-EMPTY",
+      "department": "Finance",
+      "sensitive": true,
+      "inheritanceRequired": true,
+      "allowedOwners": [
+        "S-1-5-32-544",
+        "S-1-5-18"
+      ],
+      "grants": [
+        {
+          "sid": "S-1-5-18",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "maxMask": 1179817
+        }
+      ]
+    },
+    {
+      "id": "LAB-NONCANONICAL",
+      "path": "X:\\LAB\\LAB-NONCANONICAL",
+      "department": "Finance",
+      "sensitive": true,
+      "inheritanceRequired": true,
+      "allowedOwners": [
+        "S-1-5-32-544",
+        "S-1-5-18"
+      ],
+      "grants": [
+        {
+          "sid": "S-1-5-18",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "maxMask": 1179817
+        }
+      ]
+    },
+    {
+      "id": "LAB-INHERITANCE",
+      "path": "X:\\LAB\\LAB-INHERITANCE",
+      "department": "Finance",
+      "sensitive": true,
+      "inheritanceRequired": true,
+      "allowedOwners": [
+        "S-1-5-32-544",
+        "S-1-5-18"
+      ],
+      "grants": [
+        {
+          "sid": "S-1-5-18",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "maxMask": 1179817
+        }
+      ]
+    },
+    {
+      "id": "LAB-APPROVED-BREAK",
+      "path": "X:\\LAB\\LAB-APPROVED-BREAK",
+      "department": "Finance",
+      "sensitive": true,
+      "inheritanceRequired": false,
+      "allowedOwners": [
+        "S-1-5-32-544",
+        "S-1-5-18"
+      ],
+      "grants": [
+        {
+          "sid": "S-1-5-18",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "maxMask": 1179817
+        }
+      ]
+    },
+    {
+      "id": "LAB-OWNER",
+      "path": "X:\\LAB\\LAB-OWNER",
+      "department": "Finance",
+      "sensitive": true,
+      "inheritanceRequired": true,
+      "allowedOwners": [
+        "S-1-5-32-544",
+        "S-1-5-18"
+      ],
+      "grants": [
+        {
+          "sid": "S-1-5-18",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "maxMask": 1179817
+        }
+      ]
+    },
+    {
+      "id": "LAB-UNKNOWN-OWNER",
+      "path": "X:\\LAB\\LAB-UNKNOWN-OWNER",
+      "department": "Finance",
+      "sensitive": true,
+      "inheritanceRequired": true,
+      "allowedOwners": [
+        "S-1-5-32-544",
+        "S-1-5-18"
+      ],
+      "grants": [
+        {
+          "sid": "S-1-5-18",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "maxMask": 1179817
+        }
+      ]
+    },
+    {
+      "id": "LAB-UNREADABLE",
+      "path": "X:\\LAB\\LAB-UNREADABLE",
+      "department": "Finance",
+      "sensitive": true,
+      "inheritanceRequired": true,
+      "allowedOwners": [
+        "S-1-5-32-544",
+        "S-1-5-18"
+      ],
+      "grants": [
+        {
+          "sid": "S-1-5-18",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "maxMask": 1179817
+        }
+      ]
+    },
+    {
+      "id": "LAB-MISSING",
+      "path": "X:\\LAB\\LAB-MISSING",
+      "department": "Finance",
+      "sensitive": true,
+      "inheritanceRequired": true,
+      "allowedOwners": [
+        "S-1-5-32-544",
+        "S-1-5-18"
+      ],
+      "grants": [
+        {
+          "sid": "S-1-5-18",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "maxMask": 1179817
+        }
+      ]
+    },
+    {
+      "id": "LAB-LAB-MASK",
+      "path": "X:\\LAB\\LAB-LAB-MASK",
+      "department": "Finance",
+      "sensitive": true,
+      "inheritanceRequired": true,
+      "allowedOwners": [
+        "S-1-5-32-544",
+        "S-1-5-18"
+      ],
+      "grants": [
+        {
+          "sid": "S-1-5-18",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-32-544",
+          "maxMask": 2032127
+        },
+        {
+          "sid": "S-1-5-21-100-200-300-2001",
+          "maxMask": 1179817
+        }
+      ]
+    }
+  ]
+}

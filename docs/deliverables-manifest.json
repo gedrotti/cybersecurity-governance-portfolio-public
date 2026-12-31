@@ -1,0 +1,3569 @@
+{
+  "schema_version": 2,
+  "source_edition": "sanitized public-edition candidate",
+  "validation_date": "2026-12-31",
+  "historical_validation": {
+    "python_unit_tests": {
+      "passed": 118,
+      "failed": 0,
+      "suites": 7
+    },
+    "independent_ad_reference_tests": {
+      "passed": 10,
+      "failed": 0,
+      "native_powershell": false
+    },
+    "commands_passed": 20,
+    "commands_failed": 0,
+    "output_byte_comparisons_matched": 24,
+    "iam_json_semantic_match": true,
+    "ad_source_modules": 21,
+    "ad_synthetic_observations": 1158,
+    "ad_status": {
+      "pass": 493,
+      "fail": 302,
+      "unknown": 295,
+      "not_applicable": 68
+    },
+    "recorded_native_pester": {
+      "passed": 1988,
+      "failed": 0,
+      "suites": 30,
+      "rerun": false
+    },
+    "relative_markdown_links": 431,
+    "missing_relative_links": 0,
+    "github_links": 37,
+    "missing_github_links": 0,
+    "browser_rerun": false,
+    "archive_payload_hash_matches": {
+      "full": 43,
+      "partial": 3
+    }
+  },
+  "files": [
+    {
+      "path": ".github/workflows/validate.yml",
+      "sha": "8716ef80e0e98514c5bf5f38b696c012d1f01da2",
+      "size": 2258,
+      "mode": "100644"
+    },
+    {
+      "path": ".gitignore",
+      "sha": "a12cf51894586b8b7c44749afcca110b2113b74d",
+      "size": 289,
+      "mode": "100644"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha": "db98ec7ba8c16e2cec2c0de3e6d413952eb25715",
+      "size": 1522,
+      "mode": "100644"
+    },
+    {
+      "path": "CONTRIBUTING.pt-BR.md",
+      "sha": "fa9ac693c37098d0661dba7a43456113a33ce5a9",
+      "size": 1492,
+      "mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "sha": "af508b042744b8588a68c1eba9ee227351961f1d",
+      "size": 6457,
+      "mode": "100644"
+    },
+    {
+      "path": "README.pt-BR.md",
+      "sha": "16f13bad4cef1b4ee47ab04a858d1ccb4047c347",
+      "size": 7091,
+      "mode": "100644"
+    },
+    {
+      "path": "ROADMAP.md",
+      "sha": "fc45fe24eaccf1f9d163968e1d9afe42a9a46d6c",
+      "size": 3879,
+      "mode": "100644"
+    },
+    {
+      "path": "ROADMAP.pt-BR.md",
+      "sha": "4686399d64e53c03b91d958141e39b488e40a7ea",
+      "size": 3561,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/.gitignore",
+      "sha": "692ee13c4179310e9bd5baf6403bda0df073ce4d",
+      "size": 54,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Compare-ADAuditSnapshots.ps1",
+      "sha": "f8dab1b7018e2aebf2d30db2c3fff62b1150da4b",
+      "size": 806,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Export-ADAuditEvidence.ps1",
+      "sha": "337d72f1a3ef301245d83d59731e7bbd00b29e9d",
+      "size": 1077,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADAccessReview.ps1",
+      "sha": "a2dedbdc068936852cb1139448ecec715a352221",
+      "size": 1484,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADAdminSDHolderAudit.ps1",
+      "sha": "4fd35cf65c979516986f4bb1d65efd623a80899a",
+      "size": 1314,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADComplianceMapping.ps1",
+      "sha": "74476c7f7e602e598130173f38f3b134f3c29e1d",
+      "size": 795,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADComputerCompliance.ps1",
+      "sha": "5a723a08891a76e1754bce7cddcd1c84e144e59f",
+      "size": 1126,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADCrossDepartmentAccess.ps1",
+      "sha": "d179484a78f5127b71c5fb833243c4a0c3082660",
+      "size": 1203,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADDelegationAudit.ps1",
+      "sha": "d94d2b34a419b87a440115084c85224aec4b5b38",
+      "size": 1231,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADDisabledAccountAccess.ps1",
+      "sha": "eca585bdc481c2ac137d710327f6e82e40cfe7dd",
+      "size": 1385,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADDomainControllerHealthAudit.ps1",
+      "sha": "3aef67b14988bb1a0bf1254c6edd8522f8fbdaa4",
+      "size": 1149,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADEmptyGroups.ps1",
+      "sha": "41a0c0eb152a7b5a8cfca8bb2a50e1a9a124b54d",
+      "size": 1336,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADExecutiveReport.ps1",
+      "sha": "041d75cd826bdce8eb81405ea496e2694827bfd6",
+      "size": 822,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADGPOAudit.ps1",
+      "sha": "4b569c017f517096f9a2cb9aba7c52740de82c17",
+      "size": 1106,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADGovernanceDashboard.ps1",
+      "sha": "056339a3cff993c4ad50e92d8d23fff92696d0f2",
+      "size": 848,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADGroupOwnership.ps1",
+      "sha": "f4fb75e99f0ec40cef9a5197aab3a1a6667ff3e6",
+      "size": 1330,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADIdentityLifecycleAudit.ps1",
+      "sha": "ac7a5ba399ac433bf92977290e39fdcd5865005c",
+      "size": 1206,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADInactiveAccounts.ps1",
+      "sha": "4f320acf3002a3ef8770f0f8199ece202396562c",
+      "size": 1227,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADNTFSAudit.ps1",
+      "sha": "f934cd0896dab520468da5718d139b1048d5792b",
+      "size": 996,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADNestedGroupAudit.ps1",
+      "sha": "c31f96723bf5d85aaf0ab2585a2e2e82fccca18e",
+      "size": 1436,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADOUCompliance.ps1",
+      "sha": "4ee5ce91ac4ae1c3d79710d294e8db1a9fab0ee8",
+      "size": 1195,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADOrphanAccounts.ps1",
+      "sha": "7efb9bda6f4ea22375aa4c0ae1076cfcbffcdf67",
+      "size": 1219,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADPasswordCompliance.ps1",
+      "sha": "8304ace8d52de21966239490b8906698bc9bc349",
+      "size": 1219,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADPrivilegeAudit.ps1",
+      "sha": "75e6985057aae07be9ece00522b0460c296617cc",
+      "size": 1430,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADRemediationPlan.ps1",
+      "sha": "1ec4d219172af2ee3d93c21e4082ce8f6421a01c",
+      "size": 820,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADRiskScore.ps1",
+      "sha": "b1e4fef469966dfbf1ac41f726ba8044fe5da478",
+      "size": 1632,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADServiceAccountAudit.ps1",
+      "sha": "73d58bbb6247922b4e020c2cdf93ab3b4ba2f40a",
+      "size": 1224,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADSharePermissions.ps1",
+      "sha": "de2468e9135610c944c4e5e466913b12eb30b105",
+      "size": 1513,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Get-ADSoDViolations.ps1",
+      "sha": "9fd865ecff6288dc8a453af2df87a6a5ebd8f2e1",
+      "size": 1157,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Invoke-ADGovernanceAudit.ps1",
+      "sha": "466dcde05e367cf78ef8fa064c8a6f61fec9ccb2",
+      "size": 629,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/Invoke-FoundationDemo.ps1",
+      "sha": "1ce8ac328c1758b661151161ed8ec0ff89329461",
+      "size": 545,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/README.md",
+      "sha": "88664d94533151f3f1853d2f6d52a08c4826f5f9",
+      "size": 6602,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/README.pt-BR.md",
+      "sha": "e0de035601c9a6760c8b6490af98295b5b5434e5",
+      "size": 7610,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/ROADMAP.md",
+      "sha": "c8a227091a651092913fb3185d3e105b01f77c0e",
+      "size": 8477,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/access-review.lab.json",
+      "sha": "de881a1bec956f34ee3cf2cd459effc339b5d1a4",
+      "size": 5921,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/adminsdholder.lab.json",
+      "sha": "a7d3fbb2b3837fd3c14ef0d4f40811751be862bc",
+      "size": 486,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/compliance-mapping.json",
+      "sha": "6a43889b3ad92e6d659766eb168f53888ac3c2a8",
+      "size": 11766,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/computer-compliance.lab.json",
+      "sha": "a2f9c6c45d3fd8249be664e6204ea5627fa03e15",
+      "size": 2778,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/cross-department.lab.json",
+      "sha": "b491f5053e3df898009abb5cd867dd45588c5975",
+      "size": 5987,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/dc-health.lab.json",
+      "sha": "e60c39cabb27621b31e5da5c479e9cd6826d5a04",
+      "size": 14960,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/delegation.lab.json",
+      "sha": "032281c997b87707c358b4e65c44fa4f7304e761",
+      "size": 4757,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/disabled-access.lab.json",
+      "sha": "db4b59c6efb181ba3affd8d517595e55668fa7c1",
+      "size": 2839,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/empty-groups.lab.json",
+      "sha": "987cc4a66318b1c0338c67c1c6f01e1c37e0def4",
+      "size": 302,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/gpo-audit.lab.json",
+      "sha": "9ced37859ef52cb756ea149336e36a2326674c7d",
+      "size": 6009,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/group-ownership.lab.json",
+      "sha": "96a121c140820e656d51b6e4b647c51a40a6fd4c",
+      "size": 280,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/inactive.lab.json",
+      "sha": "fc00af579e8c7e558758a9570148479255bc698a",
+      "size": 1020,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/lab.json",
+      "sha": "44eb78cbcef2edad8a0994b57427fd43a4d2b606",
+      "size": 170,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/lifecycle.lab.json",
+      "sha": "1ed78c64451fb32536207486b958ad2ca9f0db40",
+      "size": 18890,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/ntfs.lab.json",
+      "sha": "10269328e8fa83f049019d0c45ef223ec19e64e3",
+      "size": 7623,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/orphan.lab.json",
+      "sha": "fedd5d9d7f13e323aaf8af3d5db857d69802ef8d",
+      "size": 7542,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/ou-compliance.lab.json",
+      "sha": "5f961d652c1f3b11ab986c54d25a8dbdb0ffe9cb",
+      "size": 1506,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/password-compliance.lab.json",
+      "sha": "be57ac6e8906f8f07b77afdac74df91859bd38a7",
+      "size": 564,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/privilege.lab.json",
+      "sha": "81c7e2b8554be7a9d6d6dd43d8b59ef37fddfd52",
+      "size": 390,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/risk-score.json",
+      "sha": "c603fea988f4e97a2b5bde5847eed3d3e95bf7ff",
+      "size": 1598,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/service-accounts.lab.json",
+      "sha": "73e4533aa77deb0b713a78f68d656676d6e5e497",
+      "size": 5670,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/share-permissions.lab.json",
+      "sha": "b9518e67dee9dbc572649ccafe990bbf80648c5b",
+      "size": 4745,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/config/sod.lab.json",
+      "sha": "01e9da4790b48222fe6616c4989815f39b54a248",
+      "size": 7836,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/access-review.md",
+      "sha": "672bf5357412ee44c7319a33941da7f5c0be868c",
+      "size": 4521,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/access-review.pt-BR.md",
+      "sha": "7c329f038bd32c281960b7f0e3b7b6aa0f57e8b8",
+      "size": 4492,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/adminsdholder.md",
+      "sha": "12b0d9c73e6e7042e2772f3eae4b8ea6bfa09519",
+      "size": 4571,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/adminsdholder.pt-BR.md",
+      "sha": "9ed9972c5d1e0aa23529f6a0dca04e1f8ebfa6e7",
+      "size": 4779,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/compliance-mapping.md",
+      "sha": "732bb77b0bf4af5f09f06ed2eb091e98f390101a",
+      "size": 5952,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/compliance-mapping.pt-BR.md",
+      "sha": "b31fa2106b72aca8e058bb3e5c62acc17e5956ba",
+      "size": 6172,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/computer-compliance.md",
+      "sha": "795827a6ef629ebe0eeed7822922fa4c29d34ea5",
+      "size": 3410,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/computer-compliance.pt-BR.md",
+      "sha": "9d6ef243b2dac4a3c7103ef125e5a12116cd4571",
+      "size": 3234,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/cross-department.md",
+      "sha": "28c035a21ebb7016a96fc003307cf6f9e954b0ee",
+      "size": 4244,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/cross-department.pt-BR.md",
+      "sha": "23a6cf93a57071257f6bb02bc417247d1d9f8a39",
+      "size": 4180,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/dc-health.md",
+      "sha": "e460050e093d3e1a5682ef15284275537e8d28ac",
+      "size": 4874,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/dc-health.pt-BR.md",
+      "sha": "fab9654d34efeb526e65f4b39c6a369efa60ec76",
+      "size": 4908,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/delegation.md",
+      "sha": "6beecb72217c62a4cac0f574cc1a852eaf4d9f4e",
+      "size": 4730,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/delegation.pt-BR.md",
+      "sha": "63835c886e744d2490eadde06aa6b8f9e9eaaa9f",
+      "size": 4633,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/disabled-access.md",
+      "sha": "ef0530f11b61d3fc8d019265f687efb03543eda1",
+      "size": 3670,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/disabled-access.pt-BR.md",
+      "sha": "25b58c8417f05ae2ec6929a37a4a3b5bd589b7e7",
+      "size": 3457,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/empty-groups.md",
+      "sha": "4951ac2fa65a102070a1e2a566e1e2ab9a052048",
+      "size": 4491,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/empty-groups.pt-BR.md",
+      "sha": "a4666524813974e2f2b70754b356e5ed4ca9c28e",
+      "size": 4602,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/evidence-export.md",
+      "sha": "942d4ff907f875efa56221c308576b8af8e249e3",
+      "size": 2699,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/evidence-export.pt-BR.md",
+      "sha": "64763430b5d7beb8ded6cb8400a442e12a428fa6",
+      "size": 2831,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/executive-report.md",
+      "sha": "885f29de85d87fa51306b8bbc2d466c0c2dad172",
+      "size": 3052,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/executive-report.pt-BR.md",
+      "sha": "bad2e2fb916eb6abf4778f02f6ea9705a00679ad",
+      "size": 3176,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/governance-dashboard.md",
+      "sha": "817156e644dc45a3f3896fffc1c2a61824fa2825",
+      "size": 2092,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/governance-dashboard.pt-BR.md",
+      "sha": "6a6688e854c7ead87d83987d00e23ec4732e8d3c",
+      "size": 2214,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/gpo-audit.md",
+      "sha": "6567109730451d3f658af36d1abb7d973d93cd6f",
+      "size": 3211,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/gpo-audit.pt-BR.md",
+      "sha": "18010a3c7242dea55b35c6cc8e93604f38a38934",
+      "size": 3157,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/group-ownership.md",
+      "sha": "d71d9ab34f286b752217340d8b1da21435cb638e",
+      "size": 3943,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/group-ownership.pt-BR.md",
+      "sha": "5f22ffad40aefe38476a25eb5d908a9fb2952d6e",
+      "size": 4008,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/inactive.md",
+      "sha": "78e666768b9b4be5f27ba56e23ea9e02032bd3ba",
+      "size": 3984,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/inactive.pt-BR.md",
+      "sha": "fe5034654e91e905916cfde724e2bd46e4dd1f0f",
+      "size": 3978,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/lifecycle.md",
+      "sha": "e19b766ce0058d76c92c7a3b7fae91964527c474",
+      "size": 4716,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/lifecycle.pt-BR.md",
+      "sha": "44e82311b4952509946f48c3b683a9f908a4f6c1",
+      "size": 4620,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/nested.md",
+      "sha": "5ab7f1967bb2cb412f91a6358560e8ccc444651c",
+      "size": 4353,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/nested.pt-BR.md",
+      "sha": "c76706b3ab3630c68437eb47d011a9e5aa5bb03c",
+      "size": 4434,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/ntfs.md",
+      "sha": "7066402ce611558911a6fe3649a2e7a76b3540fc",
+      "size": 4527,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/ntfs.pt-BR.md",
+      "sha": "070f3764601a481868f265699ec1c7c7909578d0",
+      "size": 4588,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/orchestrator.md",
+      "sha": "830ae87bfbd198df80002560858ffe0f3973e99c",
+      "size": 2927,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/orchestrator.pt-BR.md",
+      "sha": "72dcf232c0971524ab5213801e868efb72fcba33",
+      "size": 2942,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/orphan.md",
+      "sha": "83d234aba6ab6cf74bc92a091d975598e01c2709",
+      "size": 4185,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/orphan.pt-BR.md",
+      "sha": "a25d0a29e1bd37f1c3edcd53b2d28af317afd8e1",
+      "size": 4231,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/ou-compliance.md",
+      "sha": "b3e80f4312dbb8d706b2566d5b2bd1911e3b8b99",
+      "size": 4596,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/ou-compliance.pt-BR.md",
+      "sha": "32ecf6ffcc0000077f963e25928f09e7610f7537",
+      "size": 4617,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/password-compliance.md",
+      "sha": "3ef09f1715ba215b9a0af11d003fb7089f8d4f82",
+      "size": 5150,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/password-compliance.pt-BR.md",
+      "sha": "0072bfd88261846ba6e337d5c46e21068e072602",
+      "size": 5085,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/privilege.md",
+      "sha": "a871442b77e1addb330d814b60d8e7ad1a67d084",
+      "size": 4026,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/privilege.pt-BR.md",
+      "sha": "7ccee4168027f22cbd2b3f7f5503777c5ab2ab2c",
+      "size": 4275,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/remediation-plan.md",
+      "sha": "3b2031f3a0c79b13a2759f24f97908be44f00cc2",
+      "size": 5148,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/remediation-plan.pt-BR.md",
+      "sha": "016205755fb8189fa4800e60f639c302923098d1",
+      "size": 4424,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/risk-score.md",
+      "sha": "78ba098343a1455aad0744108224e82d0f76d957",
+      "size": 5969,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/risk-score.pt-BR.md",
+      "sha": "c778e42377e8df1a8f7afd818554af86f4b5da87",
+      "size": 6079,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/service-accounts.md",
+      "sha": "6867a27f1a2a17c8e3461bfac4bb0a8e6fbd5ff7",
+      "size": 4285,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/service-accounts.pt-BR.md",
+      "sha": "8bd125c7406ce5f0fc180a4ba1f9e8b6ea24810c",
+      "size": 4022,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/share-permissions.md",
+      "sha": "f2d8e066fb8878b3249f9b09f94d3b638bb73222",
+      "size": 3873,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/share-permissions.pt-BR.md",
+      "sha": "c4bbb467c5228f435bb89dbf7e9d198a39bcbbdb",
+      "size": 3599,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/snapshot-comparison.md",
+      "sha": "28cbed16bb0ae68239f73a85149e29761b91fe62",
+      "size": 2550,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/snapshot-comparison.pt-BR.md",
+      "sha": "4e568531bfa05baa34eec681dcc5c95ffb1654fd",
+      "size": 2723,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/sod.md",
+      "sha": "4484b949bd6f39841449c0e40b8571b1df617f49",
+      "size": 4739,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/docs/sod.pt-BR.md",
+      "sha": "e47ca8945ccebe0553629d91e114b5c6f6723502",
+      "size": 4644,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/access-review/demo/audit.jsonl",
+      "sha": "6ff7a2eeb035e1a92f4629a4133603f7ecc7405f",
+      "size": 120,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/access-review/demo/evidence.json",
+      "sha": "6f70bd9aad59bea02f4373f5c296ca1f85d04f5b",
+      "size": 50642,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/access-review/demo/findings.csv",
+      "sha": "7476033e3b779f4d42d3ba32047ae7eb9a82ee07",
+      "size": 37970,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/access-review/demo/report.en.html",
+      "sha": "6c37f80ee5bb3b2efd2f3608ce8523cc9e8621c9",
+      "size": 21415,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/access-review/demo/report.pt-BR.html",
+      "sha": "19bccec7765c5cf5f7fd1e6713e3714c705b6102",
+      "size": 22920,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/access-review/parser.log",
+      "sha": "a862577fe3d207b4e9760d517db207f728657268",
+      "size": 190,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/access-review/pester.log",
+      "sha": "46a4623367c6ac20ade072e81ecd0dad6be9ea0a",
+      "size": 41115,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/access-review/validation.txt",
+      "sha": "5e9af9f2c8b368d3caa644e4ff6727409ef50e20",
+      "size": 952,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/adminsdholder/demo/audit.jsonl",
+      "sha": "989a3207df88f5f9cdbe57f31df72d1a0d07f295",
+      "size": 120,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/adminsdholder/demo/evidence.json",
+      "sha": "ec21afbc5d87c7bbcca17177aec6c609c378d0f4",
+      "size": 17835,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/adminsdholder/demo/findings.csv",
+      "sha": "6e64ecb2748051d72ec8e1f33f9499df14cded1f",
+      "size": 14483,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/adminsdholder/demo/report.en.html",
+      "sha": "11ff8ceb75dd4bc7863034c70d07a287bb424c9c",
+      "size": 11210,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/adminsdholder/demo/report.pt-BR.html",
+      "sha": "210744916dfe2e3c7e23aced3295764f4401ccbc",
+      "size": 11922,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/adminsdholder/parser.log",
+      "sha": "50e92e7ada260019e7bbc86b91e1f892aefea3dc",
+      "size": 252,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/adminsdholder/pester.log",
+      "sha": "7eaa6e39253c18ebee2668d8bc13534744b92f73",
+      "size": 10594,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/adminsdholder/validation.txt",
+      "sha": "6084b10d702e52f0b330f875ebd94e389a823040",
+      "size": 518,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/compliance-mapping/parser.log",
+      "sha": "8aab805719630f584436d19b9c0ed66ab85df1fc",
+      "size": 24,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/compliance-mapping/pester.log",
+      "sha": "42e5ccb9f888db8d9ebc6067fd847837d87f9409",
+      "size": 2161,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/compliance-mapping/summary.json",
+      "sha": "b2218c1775112c0d107230f02656c7fd598857b3",
+      "size": 38814,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/compliance-mapping/validation.txt",
+      "sha": "57c2bbc74b404097caafeafc0faa819d5d3f8726",
+      "size": 1899,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/computer-compliance/demo/audit.jsonl",
+      "sha": "482f5785bf28c91e575a67bf9b39bb37e97eb4d3",
+      "size": 121,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/computer-compliance/demo/evidence.json",
+      "sha": "39e4bbb7485d2c417e49b0034ed654f797fbf0e6",
+      "size": 120045,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/computer-compliance/demo/findings.csv",
+      "sha": "b2c9e28e8c2803ce82257ee50067e449ce46ec9a",
+      "size": 76285,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/computer-compliance/demo/report.en.html",
+      "sha": "78a87a5ce56186844bc23c9076ef095bfe98bf49",
+      "size": 41511,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/computer-compliance/demo/report.pt-BR.html",
+      "sha": "a27060d8ac02b0462453e81bf1edfc41f3ede920",
+      "size": 44378,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/computer-compliance/parser.log",
+      "sha": "fbb70b5d0ac7751e88b864ecb5f9b2d01736c305",
+      "size": 28,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/computer-compliance/pester.log",
+      "sha": "55301a459068ca7a45eafd8a342277aeff2d2f7e",
+      "size": 101051,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/computer-compliance/validation.txt",
+      "sha": "0ed793c25411061ca00113cc7470e17bbd3ca71e",
+      "size": 564,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/cross-department/demo/audit.jsonl",
+      "sha": "b3d72cf64043fdb66275ab1cc72ae7bd0a07c3ba",
+      "size": 120,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/cross-department/demo/evidence.json",
+      "sha": "6940d1e44e9441b4428f16ebed4798725dca8964",
+      "size": 40818,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/cross-department/demo/findings.csv",
+      "sha": "be8f1ef08bbb687ff29f29400fcc92782d4f6372",
+      "size": 28313,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/cross-department/demo/report.en.html",
+      "sha": "afd5dcfb09253ef6068e4575c3e6fa1f26f0424f",
+      "size": 16664,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/cross-department/demo/report.pt-BR.html",
+      "sha": "82348ce31cece26efe56e7c92c8dd7725b420e7b",
+      "size": 17692,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/cross-department/parser.log",
+      "sha": "0c8681018b0ff4c7f57cd859eeceb1bbbfedbfe1",
+      "size": 69,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/cross-department/pester.log",
+      "sha": "b317f09bbbe0005efa1df841cf0dde7c4467667f",
+      "size": 46091,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/cross-department/validation.txt",
+      "sha": "e388d5ece7a083972fd973453248f3e3008532ce",
+      "size": 364,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/dc-health/demo/audit.jsonl",
+      "sha": "80ad24b923d15fc664b8f9a028cc778f67d58d4b",
+      "size": 121,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/dc-health/demo/evidence.json",
+      "sha": "c8b4303b64c47a7331bc75a1a55de2dc493c1ecf",
+      "size": 151576,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/dc-health/demo/findings.csv",
+      "sha": "3655c94a55315989f1759a988af47419b7b3ac2f",
+      "size": 96113,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/dc-health/demo/health.en.html",
+      "sha": "c2ded3ed196cfade4e1ce5f1ca524a32f77bdd83",
+      "size": 42884,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/dc-health/demo/health.pt-BR.html",
+      "sha": "9db9c9eee1a19b115fe75c43957369b3a82f9186",
+      "size": 48363,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/dc-health/demo/report.en.html",
+      "sha": "86bbcab917ddfb7a7b826e4e5231b716fbda1fe7",
+      "size": 54232,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/dc-health/demo/report.pt-BR.html",
+      "sha": "6495ab50cfd6e32dcd26a461b1a5487b0b8306f8",
+      "size": 58074,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/dc-health/parser.log",
+      "sha": "361d7dba755db408ca3fa8e57ce5e4c643ec5b23",
+      "size": 28,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/dc-health/pester.log",
+      "sha": "90e4b5614365d01375f37e1eb1cb03ac23368c51",
+      "size": 110239,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/dc-health/validation.txt",
+      "sha": "1f5642f6d274a5766f00e8174234653d49b7610f",
+      "size": 858,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/delegation/demo/audit.jsonl",
+      "sha": "5266a3d9815904682e9f4a04573b634a5f61545f",
+      "size": 120,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/delegation/demo/evidence.json",
+      "sha": "74d7f807201fbb3144df0ffc8c6f9523273f83da",
+      "size": 25665,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/delegation/demo/findings.csv",
+      "sha": "0ea9eb2f34b88a68b81d86cb437ecd5172d29f0c",
+      "size": 20809,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/delegation/demo/report.en.html",
+      "sha": "6089e44a3241157a1e28b204712f2cde084a0b7e",
+      "size": 15019,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/delegation/demo/report.pt-BR.html",
+      "sha": "aaf36030628257b19bf648211011885cfa46b6bc",
+      "size": 15882,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/delegation/parser.log",
+      "sha": "2eab8178dc79200a9519fcc465ad8d9ed81b67f7",
+      "size": 179,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/delegation/pester.log",
+      "sha": "df378326062693f3d3347771722791d2086a398a",
+      "size": 14671,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/delegation/validation.txt",
+      "sha": "8ccb5eb964a337f9892378502705600173d792ae",
+      "size": 716,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/demo/audit.jsonl",
+      "sha": "4a37c18d953af605160d7469f7d212777e232be7",
+      "size": 119,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/demo/evidence.json",
+      "sha": "0584ba212e13ac4505ea2a9cf5769271a09006ca",
+      "size": 1756,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/demo/findings.csv",
+      "sha": "878d23e7f4293e2f12c68867dd7631de13dbc4ac",
+      "size": 850,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/demo/report.en.html",
+      "sha": "db23e8ac30d6ccef2cf9548537404c54edf952c5",
+      "size": 3300,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/demo/report.pt-BR.html",
+      "sha": "dd483d5708eb7beb1409c320d2512ff5b81b4a96",
+      "size": 3515,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/disabled-access/demo/audit.jsonl",
+      "sha": "e1e713e4917d39f8c0c5cf23fb57c2b960a4c67b",
+      "size": 120,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/disabled-access/demo/evidence.json",
+      "sha": "0b50ac17bb05a9eb675cf966e38be6a46f8f3205",
+      "size": 37195,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/disabled-access/demo/findings.csv",
+      "sha": "c35c2eb0c2f3eb6750f0f44e7182cde3aa8e9310",
+      "size": 32151,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/disabled-access/demo/report.en.html",
+      "sha": "f9dc964b7b2a881dc310b2abebea950e91981da2",
+      "size": 20753,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/disabled-access/demo/report.pt-BR.html",
+      "sha": "75a664324887a26b669abbdd2d138c8bb278997e",
+      "size": 21914,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/disabled-access/parser.log",
+      "sha": "b0ab231819f1daf17c9cf20fb73440642797ed1f",
+      "size": 203,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/disabled-access/pester.log",
+      "sha": "41ead0e325b9dc74ec5c07661b7802d64d6038c5",
+      "size": 26275,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/disabled-access/validation.txt",
+      "sha": "e263cc21ba699860e3e8867f0684b99978e5522f",
+      "size": 716,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/empty-groups/demo/audit.jsonl",
+      "sha": "ec6d907ed49bef65cab264e0fb6f5adedc5d0569",
+      "size": 120,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/empty-groups/demo/evidence.json",
+      "sha": "72a8232869f1b2e05f3f81d09072baedfaa00854",
+      "size": 54655,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/empty-groups/demo/findings.csv",
+      "sha": "93dbf08773daf617fb9b01b131455c0b36989693",
+      "size": 35270,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/empty-groups/demo/report.en.html",
+      "sha": "977cc54181b11a3817ba5b10739857f476e18a98",
+      "size": 18510,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/empty-groups/demo/report.pt-BR.html",
+      "sha": "2e8769c9b81818ed42173df050c3982facbb3004",
+      "size": 19467,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/empty-groups/parser.log",
+      "sha": "3ff6cbe6a17667f2a308d252e20049398277c8da",
+      "size": 68,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/empty-groups/pester.log",
+      "sha": "bd46e7469ebd6905ef253a1c8e007c890d935cc2",
+      "size": 56478,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/empty-groups/validation.txt",
+      "sha": "5b6c71b9ae1a6d5d581a86f0606c58c602d5ecb6",
+      "size": 749,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/evidence-export/full-manifest.json",
+      "sha": "d7ea6970c752a9942f6896cef72aa0268b9e9cf7",
+      "size": 11414,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/evidence-export/independent.log",
+      "sha": "5cdb90bdec271f6a3190a9eef534755f09dcfa51",
+      "size": 287,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/evidence-export/partial-manifest.json",
+      "sha": "e7da015afa6e6a032fb48fdb73e0f05caa100d3e",
+      "size": 3817,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/evidence-export/regression.log",
+      "sha": "915558d3f62b1ffb065584093672357fb22657ed",
+      "size": 2570,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/evidence-export/summary.json",
+      "sha": "fb549885b1e9bb09d47846e886ed89f18081ae1a",
+      "size": 1527,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/evidence-export/tampered.log",
+      "sha": "eec120a58b189097f618f4d614adf671139760aa",
+      "size": 569,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/evidence-export/targeted.log",
+      "sha": "5da84dc4ec93df5e13cbaad556a3624023fd7117",
+      "size": 1961,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/evidence-export/validation.txt",
+      "sha": "069019feed069e301151c2e2cecede54b7178263",
+      "size": 1308,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/evidence-export/verify-full.log",
+      "sha": "9812031f3a1efe0d83d0dbe0b01d287cb6993416",
+      "size": 452,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/evidence-export/verify-partial.log",
+      "sha": "2c11cac60680a0bf2dafa8dc64e48145d3252d26",
+      "size": 438,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/executive-report/demo/audit.jsonl",
+      "sha": "aa00e985d1719c9321a1662e575e2e500956c608",
+      "size": 174,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/executive-report/demo/executive.en.html",
+      "sha": "aab88791d66784a6eb87e301054469237c449cc8",
+      "size": 10316,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/executive-report/demo/executive.json",
+      "sha": "5ecb5f00909f9d72e3523d16fc6eb812e33824db",
+      "size": 14682,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/executive-report/demo/executive.pt-BR.html",
+      "sha": "7f045c304b517045340e7f487db47394ba351abd",
+      "size": 11027,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/executive-report/demo/modules.csv",
+      "sha": "e42c9809f337003b71dabec30b90964d7a078ea2",
+      "size": 4804,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/executive-report/independent.log",
+      "sha": "b02086869338806ca831a04fc1440eed7089a10b",
+      "size": 335,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/executive-report/regression.log",
+      "sha": "b18cb576abb66c7f423c8ba5a7959a147acde607",
+      "size": 2330,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/executive-report/summary.json",
+      "sha": "aabb954b1caa899a4aee1aa0d46a3b659a6a94e4",
+      "size": 1951,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/executive-report/validation.txt",
+      "sha": "9a3dbe9efe8a9ff0d947f78b6d173e9490064ee0",
+      "size": 1368,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/executive-report/visual.log",
+      "sha": "d5a78fcacd38cd131e889c775586b786a1c8e1d0",
+      "size": 740,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/governance-dashboard/demo/audit.jsonl",
+      "sha": "d4c68865e7fb2d7b3f9560adb700aa9ac572a9ba",
+      "size": 178,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/governance-dashboard/demo/dashboard.en.html",
+      "sha": "6471a704fbbd11da22dfa5428e5d04f8f179ebbc",
+      "size": 16258,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/governance-dashboard/demo/dashboard.json",
+      "sha": "933f7ae8135524ca93033fc1423873fd6d07443c",
+      "size": 14729,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/governance-dashboard/demo/dashboard.pt-BR.html",
+      "sha": "b0d519f300894ee4004e7e47df1adf6a4f3f89f7",
+      "size": 17036,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/governance-dashboard/demo/modules.csv",
+      "sha": "e42c9809f337003b71dabec30b90964d7a078ea2",
+      "size": 4804,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/governance-dashboard/independent.log",
+      "sha": "f82f1956ce6368da9b9a6629fdea663741cd7aa5",
+      "size": 337,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/governance-dashboard/regression.log",
+      "sha": "5ba96dd86fb6cba223a6d8d47e607ec1444e782e",
+      "size": 2405,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/governance-dashboard/summary.json",
+      "sha": "92ae5ba3ff059f2ced4522b717397f985b4f622e",
+      "size": 2402,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/governance-dashboard/validation.txt",
+      "sha": "8ed91eca70e5f72418e019b14cf7f40f70bc0d10",
+      "size": 1367,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/governance-dashboard/visual.log",
+      "sha": "352dab56b90192ac92e6643005ae179994635903",
+      "size": 1028,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/gpo-audit/demo/audit.jsonl",
+      "sha": "7d59c0224045ff8641b3784bdb296edee9d68b49",
+      "size": 121,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/gpo-audit/demo/evidence.json",
+      "sha": "8bcf9538aa3d0ef755a3fd482207f16d97be00d1",
+      "size": 180105,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/gpo-audit/demo/findings.csv",
+      "sha": "8a3d08072a16cb89fef7ccade26a0219ca837466",
+      "size": 115729,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/gpo-audit/demo/report.en.html",
+      "sha": "749c212c463ef121101ae88ae86df2a5bad24725",
+      "size": 59627,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/gpo-audit/demo/report.pt-BR.html",
+      "sha": "d6228680464f3ab4e65be1f8604ca490b8853422",
+      "size": 64308,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/gpo-audit/parser.log",
+      "sha": "bd25e5b1acec725e4adf872e25c457c4fd275354",
+      "size": 28,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/gpo-audit/pester.log",
+      "sha": "d7a6f22778fddec5cc94997e1c2aa80987d62bf6",
+      "size": 95231,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/gpo-audit/validation.txt",
+      "sha": "7ba8bdd6ba544456ef09c26b2f729b99a0402fbf",
+      "size": 449,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/group-ownership/demo/audit.jsonl",
+      "sha": "f010fa7d0bd9c13abfd3859c58a4b94fbd720bd7",
+      "size": 120,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/group-ownership/demo/evidence.json",
+      "sha": "6cbfbbf9b3211d9055bd55bfb12a9e660570650b",
+      "size": 52838,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/group-ownership/demo/findings.csv",
+      "sha": "8d6d52706b1c91a4714837d61ce37991984b383e",
+      "size": 35317,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/group-ownership/demo/report.en.html",
+      "sha": "81ae1a4e45c36eed5ff45e4f9df998dca680b090",
+      "size": 17332,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/group-ownership/demo/report.pt-BR.html",
+      "sha": "4552a854d8b69fe1b1d45ece158cc82ef4ce27ba",
+      "size": 18305,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/group-ownership/parser.log",
+      "sha": "feb0eda74634993fb962c73191450f8acc3efd6a",
+      "size": 38,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/group-ownership/pester.log",
+      "sha": "8e92260c908c9f1816bb2f819e4d3ff74442b560",
+      "size": 60956,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/group-ownership/validation.txt",
+      "sha": "56a0d1d45d1016be89b6f626eb1342f673657aee",
+      "size": 914,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/inactive/demo/audit.jsonl",
+      "sha": "17c2089aa49d0163491a69d36adad5cc3bde8e46",
+      "size": 120,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/inactive/demo/evidence.json",
+      "sha": "8e4a6f3f9c526a5f1a51f67a16a4ba10f61b5967",
+      "size": 25268,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/inactive/demo/findings.csv",
+      "sha": "c347105271039aca193715ad7dbf3ca1fe00d518",
+      "size": 20975,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/inactive/demo/report.en.html",
+      "sha": "ae5e8719089da0cf5f2dc97dbecee28b5a429918",
+      "size": 14950,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/inactive/demo/report.pt-BR.html",
+      "sha": "cb8527388ee090457a84760516b86047ac6360b0",
+      "size": 15370,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/inactive/parser.log",
+      "sha": "bc2f86d0eeb70aa24154096ae8690e92fd7800a5",
+      "size": 174,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/inactive/pester.log",
+      "sha": "f3413881eef98ba7bad2606acf999693ba97e24c",
+      "size": 18263,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/inactive/validation.txt",
+      "sha": "3720ac3d69360b48ad1c4b3cebbf0e27b8c49399",
+      "size": 652,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/lifecycle/demo/audit.jsonl",
+      "sha": "db40aff46ba681f7f9b5465cb27ed482638b9ac7",
+      "size": 120,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/lifecycle/demo/evidence.json",
+      "sha": "d348eab9fbed4430b41f79e57c7d952f607eace0",
+      "size": 45848,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/lifecycle/demo/findings.csv",
+      "sha": "ec1ba3f50d5cd642d983a1843a855174b83317c8",
+      "size": 38922,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/lifecycle/demo/report.en.html",
+      "sha": "2f645c620dc56de30e37be4c121c5f101d228741",
+      "size": 24730,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/lifecycle/demo/report.pt-BR.html",
+      "sha": "2a57d586a955c09f73dce1655ce248a1596f6f36",
+      "size": 26332,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/lifecycle/parser.log",
+      "sha": "1766ca3cd1809da285068de2bb78b63fd7092f83",
+      "size": 182,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/lifecycle/pester.log",
+      "sha": "dcd4c6cb34dd2f59999b2d7542a45a2f91802c33",
+      "size": 35813,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/lifecycle/validation.txt",
+      "sha": "866247610e41f29956fe920475affa9085c6d3b9",
+      "size": 787,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/nested/demo/audit.jsonl",
+      "sha": "6a5a0aef7928dd0601b7b199b82c7d995a89c1eb",
+      "size": 120,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/nested/demo/evidence.json",
+      "sha": "7033e9c2e8c3e4fe64379493395a37dc73331760",
+      "size": 14678,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/nested/demo/findings.csv",
+      "sha": "6cad0b6f36440edf47760137b7c02ad8ffbdd036",
+      "size": 11703,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/nested/demo/report.en.html",
+      "sha": "c8ea1a484774d34546a52e65eb355499a3f248f1",
+      "size": 9514,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/nested/demo/report.pt-BR.html",
+      "sha": "ed5342f6f2cf0101e8063832e4d4fc67cc264045",
+      "size": 10409,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/nested/parser.log",
+      "sha": "a0a0b40267895a0302d215e116e97ab0765edc3e",
+      "size": 234,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/nested/pester.log",
+      "sha": "acb0a4a3b48464757d7672aa648886a79beee0c1",
+      "size": 7115,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/nested/validation.txt",
+      "sha": "83e7260a7209a174b3ebb8b1cc3867bff8ec5da7",
+      "size": 475,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/ntfs/demo/audit.jsonl",
+      "sha": "516d2db03c55520523f8bcf170d12a45a70c39e8",
+      "size": 120,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/ntfs/demo/evidence.json",
+      "sha": "419a0028ff4aaece72bb35020b55b88dc449e64d",
+      "size": 117633,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/ntfs/demo/findings.csv",
+      "sha": "72acfb04ef625a4b91c669429370493d4f1ba789",
+      "size": 66684,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/ntfs/demo/report.en.html",
+      "sha": "54cd0a0ce7097411499d5a8a53a5155724fe98ef",
+      "size": 31291,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/ntfs/demo/report.pt-BR.html",
+      "sha": "cbe2dad868e477bd9017b8ddd6de3ae2a95343a8",
+      "size": 33523,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/ntfs/parser.log",
+      "sha": "56fdefd18e59363f210b288114cc3d8dcefb6888",
+      "size": 38,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/ntfs/pester.log",
+      "sha": "fa804d0d4b54c3d8d32e0d03849f0aacbb2f039c",
+      "size": 72736,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/ntfs/validation.txt",
+      "sha": "5293ffadc5148df867aa2716d9e547352f6a879b",
+      "size": 1126,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/orchestrator/cli-full.log",
+      "sha": "84933cffa64b7e6820516189fb52d344aa152bb6",
+      "size": 337,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/orchestrator/cli-partial.log",
+      "sha": "897a5d2041db445de0ea04e355d6d79f98d08ba0",
+      "size": 423,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/orchestrator/independent.log",
+      "sha": "11719efb68f55ab8d697f11eb3e60db778b3c0a3",
+      "size": 296,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/orchestrator/negative-cli.log",
+      "sha": "6ba2c7d877b538fe8b6c40fbd92ec8f895fade89",
+      "size": 291,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/orchestrator/negative-verify.log",
+      "sha": "73114a2c2340194b35116a7e7cc2daa082c690ba",
+      "size": 163,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/orchestrator/parser.log",
+      "sha": "daa72375bbc561a4dfbbcc8db6f57ae764431ccd",
+      "size": 74,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/orchestrator/regression.log",
+      "sha": "89dd3e671cddcafe8b99d661783b509311d7cffc",
+      "size": 2654,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/orchestrator/summary.json",
+      "sha": "d726a9e2918d1b926acf8b7253423537434b64fd",
+      "size": 7345,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/orchestrator/targeted.log",
+      "sha": "dc319e4d9017d7a5d0f12e421944f239a170c583",
+      "size": 2145,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/orchestrator/validation.txt",
+      "sha": "d40d9e6948aecfc532340e0d26e808db08e9e347",
+      "size": 1533,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/orphan/demo/audit.jsonl",
+      "sha": "4824dbbad5828e2cad53ac112bc6305c0d83c837",
+      "size": 120,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/orphan/demo/evidence.json",
+      "sha": "35c220b35f68812d635d9418a64ede8a15eb84e9",
+      "size": 35876,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/orphan/demo/findings.csv",
+      "sha": "313940526e58bf87732400564c706f10b163aac5",
+      "size": 30456,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/orphan/demo/report.en.html",
+      "sha": "ef9d787d01a1948db0f1b190b503015bef6f1df0",
+      "size": 20082,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/orphan/demo/report.pt-BR.html",
+      "sha": "3bbb503236abe534bbec204c34276ad005ad4991",
+      "size": 20852,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/orphan/parser.log",
+      "sha": "ef71fb8e037a127113f15f8f782a253ef9872f1f",
+      "size": 168,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/orphan/pester.log",
+      "sha": "d637513fdb16524d1954ac22f5b421607fb9b37f",
+      "size": 22484,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/orphan/validation.txt",
+      "sha": "36150aac4fdef510abf889f698af9e8e0d25ead3",
+      "size": 627,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/ou-compliance/demo/audit.jsonl",
+      "sha": "7a9135b639cf348a040067c24be01db69c4b574a",
+      "size": 120,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/ou-compliance/demo/evidence.json",
+      "sha": "88eef164c0f2e9facdf5d9f69a6a0ed60a42a223",
+      "size": 78216,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/ou-compliance/demo/findings.csv",
+      "sha": "51dfdda88a306eaa3aadd66acd367d28f20caf49",
+      "size": 53577,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/ou-compliance/demo/report.en.html",
+      "sha": "149be4ce19c61fa89f6aef602b08b573d24ba0d1",
+      "size": 24817,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/ou-compliance/demo/report.pt-BR.html",
+      "sha": "6b37d43fcdd644a09c70f62cfbd43bbd6c4e1fc3",
+      "size": 26585,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/ou-compliance/parser.log",
+      "sha": "9a843f047642e7ee6b9c9498119107a7c4671da3",
+      "size": 38,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/ou-compliance/pester.log",
+      "sha": "495e96398e770310328dad73ec1b7cb6894d94d5",
+      "size": 66458,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/ou-compliance/validation.txt",
+      "sha": "629aa19069c69535c46549058a8d41a4554fdb01",
+      "size": 1022,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/parser.log",
+      "sha": "5cc576f1f8d76ec7325ab9de06dba695812475ed",
+      "size": 190,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/password-compliance/demo/audit.jsonl",
+      "sha": "0f25c3e68b76f36daf534b317d3ab563b90beb23",
+      "size": 121,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/password-compliance/demo/evidence.json",
+      "sha": "f5a811a2200e670b65ed3965a17027d847b9dfcd",
+      "size": 264059,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/password-compliance/demo/findings.csv",
+      "sha": "a43a9807f7e5284d5421c0eb5302202b68894c26",
+      "size": 172624,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/password-compliance/demo/report.en.html",
+      "sha": "ead371e7db79aa583c88a1fa670d987e42e25f19",
+      "size": 82199,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/password-compliance/demo/report.pt-BR.html",
+      "sha": "18391689754763fd3f3cf273bd2ac9e0f46fcd04",
+      "size": 88712,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/password-compliance/parser.log",
+      "sha": "f304be48f7e8f2276e34597253a200ddd9f306e6",
+      "size": 28,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/password-compliance/pester.log",
+      "sha": "66a553e6ac66c43b301e64e3efa2e169c9aea840",
+      "size": 88898,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/password-compliance/validation.txt",
+      "sha": "5ce706d3c921651fa440ae91f034b3c58268d0dc",
+      "size": 865,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/pester.log",
+      "sha": "541831e916d94c5d4b3e2bb8c29da00722ddfc4c",
+      "size": 1983,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/privilege/demo/audit.jsonl",
+      "sha": "06ca1328b6a5cd0674ad4b6403a28c986cd2d58e",
+      "size": 120,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/privilege/demo/evidence.json",
+      "sha": "fbb2416147f22b805930d23db0680fa5f9755570",
+      "size": 10585,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/privilege/demo/findings.csv",
+      "sha": "49b3c8eb7819072c45ffa6ec5cb1c4d0f3da5058",
+      "size": 8173,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/privilege/demo/report.en.html",
+      "sha": "8d36cfd078eac8fd9cd3e93f7c002fd5d052a1f3",
+      "size": 7595,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/privilege/demo/report.pt-BR.html",
+      "sha": "487b07a25268321be1d52418ad56749d85c5fcd5",
+      "size": 8123,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/privilege/parser.log",
+      "sha": "4059e6aec587fe6f88a60644efc11df12290866f",
+      "size": 247,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/privilege/pester.log",
+      "sha": "500d226cc339d5e8a1c57f4485d73b1b317e7bd2",
+      "size": 4473,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/privilege/validation.txt",
+      "sha": "0e186f708d0590c08479071e26bb8abaf12818db",
+      "size": 508,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/remediation-plan/reference-summary.json",
+      "sha": "2e2d5e9ae3049eaa67999fae1d05f95af5eaa211",
+      "size": 635,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/remediation-plan/reference-tests.log",
+      "sha": "3c15af6c8d5e905d486a1a9d8511c79a36b33c30",
+      "size": 1001,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/remediation-plan/validation.txt",
+      "sha": "c7a659baac24081f29d5d4acadf877f0bf9fb605",
+      "size": 955,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/risk-score/parser.log",
+      "sha": "35d9dafefd521b7e3249ac1e6b84de36b9f12414",
+      "size": 24,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/risk-score/pester.log",
+      "sha": "da9b52196ea79e5279534cae32151bf25618d30c",
+      "size": 1972,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/risk-score/summary.json",
+      "sha": "a05299f780fe6318250820b0c47d729d8454b5a7",
+      "size": 21273,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/risk-score/validation.txt",
+      "sha": "aa2b7bde071ce5deec56c00819f52ad69adfa01b",
+      "size": 1570,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/service-accounts/demo/audit.jsonl",
+      "sha": "a81b5649700d3f0b75abeeac267f2bffe4122413",
+      "size": 120,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/service-accounts/demo/evidence.json",
+      "sha": "8497da21756025408086bee8283c2a09244f95d9",
+      "size": 32100,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/service-accounts/demo/findings.csv",
+      "sha": "e31e6292ce84e49915952737b930a13f48a6b9eb",
+      "size": 25927,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/service-accounts/demo/report.en.html",
+      "sha": "102d39c5aa4fd8e8e34e06d32d5651b745dc90c8",
+      "size": 18232,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/service-accounts/demo/report.pt-BR.html",
+      "sha": "275a903730449e162dbdd33caaae2e0f910148aa",
+      "size": 19487,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/service-accounts/parser.log",
+      "sha": "ef8afc983a868239e20b5f23389e6af57a2695d5",
+      "size": 224,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/service-accounts/pester.log",
+      "sha": "49b5dbb8d7795352790c9f278d800c015de912dd",
+      "size": 30594,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/service-accounts/validation.txt",
+      "sha": "3a2f8ada3b649ee0c0f50a0ffae794686a72f43b",
+      "size": 758,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/share-permissions/demo/audit.jsonl",
+      "sha": "39d8216023c9dd7345361c6dcf164b9e47e23203",
+      "size": 120,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/share-permissions/demo/evidence.json",
+      "sha": "c484779033cfbefd2444089f1fd3971d087cd7ad",
+      "size": 171215,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/share-permissions/demo/findings.csv",
+      "sha": "49829c66b0b046255fef0846ce07697e043b1dba",
+      "size": 105970,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/share-permissions/demo/report.en.html",
+      "sha": "acecf9a50d352ea8b200128ba2477b3e4027e93a",
+      "size": 49726,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/share-permissions/demo/report.pt-BR.html",
+      "sha": "fd4b93d62e191fb829cc4e98c84c3f2932077b7f",
+      "size": 54090,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/share-permissions/parser.log",
+      "sha": "61b7612eb5dc2ea6538d45bfa1aea323711c0c59",
+      "size": 28,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/share-permissions/pester.log",
+      "sha": "fad63bdd36b8bb1a7f07109a01a8d2bd8520a0d6",
+      "size": 79633,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/share-permissions/validation.txt",
+      "sha": "99f32427a7402d88b7ccbdf9e32599d7e7254480",
+      "size": 835,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/snapshot-comparison/independent.log",
+      "sha": "01092ae67ea35b9053456ab09a53bd0f7dda8d46",
+      "size": 620,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/snapshot-comparison/regression.log",
+      "sha": "b75c125e91d66a78739c3f836decd56cd1ca4815",
+      "size": 2496,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/snapshot-comparison/summary.json",
+      "sha": "0362aff7137ef848067260a9cd5fa2864d4b3d52",
+      "size": 5676,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/snapshot-comparison/validation.txt",
+      "sha": "dfe349337d9feb3532e61d8b4b310799f0e43e94",
+      "size": 1642,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/snapshot-comparison/visual.log",
+      "sha": "0dc3e3aeaed227f022f59d5b9760479837088c1c",
+      "size": 940,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/sod/demo/audit.jsonl",
+      "sha": "53fc8b4247f245487273217546fed0776d20411e",
+      "size": 120,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/sod/demo/evidence.json",
+      "sha": "b1857f8010b09a4141d296095ab26436343dd3d4",
+      "size": 57389,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/sod/demo/findings.csv",
+      "sha": "437192c23766350959c63840ad6171b6e7fa861e",
+      "size": 39777,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/sod/demo/report.en.html",
+      "sha": "9edd54e5961eaf994aacbafcf541df8f21ddc595",
+      "size": 20430,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/sod/demo/report.pt-BR.html",
+      "sha": "889aae511d8aadcb1c9ba74e89a433c2624f03c6",
+      "size": 21693,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/sod/parser.log",
+      "sha": "83d3e83aca06e63dc8655b880da73ffbb5e37678",
+      "size": 69,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/sod/pester.log",
+      "sha": "3eec156b9c4327f1090482c2d57474fc9d887fcd",
+      "size": 51841,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/sod/validation.txt",
+      "sha": "199e84fd5720d4686fcc5c749991da0097748e31",
+      "size": 730,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/evidence/validation.txt",
+      "sha": "6197c68c16a258ead1a535dbe6eb4ad7cc70c6f5",
+      "size": 498,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/access-review.decisions.json",
+      "sha": "5411fdbeab3c702fd681fbfb419896178cf6b1d9",
+      "size": 11179,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/access-review.snapshot.json",
+      "sha": "e848fd653b54e1e84afdcc63d4b698d4471bcd7a",
+      "size": 5540,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/adminsdholder.snapshot.json",
+      "sha": "259a3ea37e42d39131efac1b1369688c0dab194a",
+      "size": 8759,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/computer-compliance.snapshot.json",
+      "sha": "ea0b212feb346f5c1f68f9ffbf8305a623b03382",
+      "size": 6958,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/cross-department.snapshot.json",
+      "sha": "ae9487b700a41a49b04d4905ad7acc826e7e15db",
+      "size": 7163,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/dc-health.snapshot.json",
+      "sha": "36e598c6abe9bc72823bd28536150eb5386cee59",
+      "size": 12351,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/delegation.snapshot.json",
+      "sha": "ead108e6eecd8ca7433b56d5e2f792648c0a814d",
+      "size": 7583,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/disabled-access.snapshot.json",
+      "sha": "9c9ed92741f23d9c0cff5d57adedd102d03a5e24",
+      "size": 12313,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/empty-groups.snapshot.json",
+      "sha": "766138e7bb9d8bce87f2f11dbcfc6b45cecb3de9",
+      "size": 17201,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/findings.json",
+      "sha": "1f0881c46b44682d50aee0bbb8d02acd1e81e9d7",
+      "size": 1185,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/gpo-audit.snapshot.json",
+      "sha": "eebc4fba7065c042d98fccf6b882d274c80f7487",
+      "size": 11320,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/group-ownership.snapshot.json",
+      "sha": "1a627d5077ae917dc8494b84e503a5c8ff0f2015",
+      "size": 17182,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/inactive.accounts.json",
+      "sha": "b6d4048d031129076e258e90042b5de0d81f5b47",
+      "size": 6139,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/lifecycle.snapshot.json",
+      "sha": "e970e24136a98196d4d50ad4e6af6d498c639157",
+      "size": 14529,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/nested.graph.json",
+      "sha": "fe68449befee455135e0787a580d10f09e044743",
+      "size": 6774,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/ntfs.snapshot.json",
+      "sha": "a5df283112d2d34eed83589462f36648e83d9347",
+      "size": 13443,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/orphan.accounts.json",
+      "sha": "b9824c1bd725d25bbea7022e282fa40deda0dbb4",
+      "size": 10623,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/ou-compliance.snapshot.json",
+      "sha": "78c491f80fe673b47e7fe702b8154873b8d71b70",
+      "size": 20633,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/password-compliance.snapshot.json",
+      "sha": "43222cb999ea8b7bb39df79edc0507c96e30b229",
+      "size": 10404,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/privilege.accounts.json",
+      "sha": "cafcdc2bfc435835a081f79345426fe2ddba5264",
+      "size": 2157,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/service-accounts.snapshot.json",
+      "sha": "98d7069c0bf4f1de2499b2f9082f97fdf85c6bbb",
+      "size": 12779,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/share-permissions.snapshot.json",
+      "sha": "c70985caa2141b7f5521b06180b3d6c1f2184799",
+      "size": 7757,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/snapshot-comparison/make_fixture.py",
+      "sha": "67a518d1e19da26ed0d630c7e8f383ecb1c7fad0",
+      "size": 1748,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/fixtures/sod.snapshot.json",
+      "sha": "8bde1543a8441f4025a1fe2b0342bb0af89ac670",
+      "size": 7647,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.AccessReview.psm1",
+      "sha": "7d6d52cb203377031a3df73b7440e87f56a9b10f",
+      "size": 17757,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.AdminSDHolder.psm1",
+      "sha": "059ee1f933eb2bceb59b1b5ff1ee3571957c194c",
+      "size": 17195,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.ComplianceMapping.psm1",
+      "sha": "79cf36bf30ea581b653f0127af240278ec232dba",
+      "size": 18412,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.ComputerCompliance.psm1",
+      "sha": "c1856c4bc97b1a3afcef317af6a4cd9f0cea5a26",
+      "size": 16326,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.CrossDepartment.psm1",
+      "sha": "598730069be5e3d077cf11b02eb768ed3ac3381d",
+      "size": 16229,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.DCHealth.psm1",
+      "sha": "35f4bf60ff5933c175147c07ea7306ea731c63f5",
+      "size": 40675,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.Delegation.psm1",
+      "sha": "9a12d5128e4ad5588d242c51f6e9778dfb3df190",
+      "size": 14731,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.DisabledAccess.psm1",
+      "sha": "fb6c1c3e4906bd5daa5f59d4614f1e15c96f29f8",
+      "size": 18092,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.EmptyGroups.psm1",
+      "sha": "233baea7dc73fff2e1f11280acbc42e6d9fe6577",
+      "size": 14991,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.EvidenceExport.psm1",
+      "sha": "3e0ce3f98b3457a692ca166fc519c58051812f76",
+      "size": 13175,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.ExecutiveReport.psm1",
+      "sha": "68bc66bc93316e60ac85cd0aa92a650e0e695c79",
+      "size": 19472,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.Foundation.psm1",
+      "sha": "228df589faa56fe92b28709cb7a588fa7e22e180",
+      "size": 25629,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.GPOAudit.psm1",
+      "sha": "e9035163f3b07b10c4a1e16a6460df2b4c862f62",
+      "size": 29328,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.GovernanceDashboard.psm1",
+      "sha": "7f79ee1b1bba80cc1f84773f67b4d5777a233663",
+      "size": 20339,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.GroupOwnership.psm1",
+      "sha": "8013385556a275d59fa2fc51d939cda846d49496",
+      "size": 15741,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.Inactive.psm1",
+      "sha": "592d500fc3173e083afcee0bad3e5571ed7549e4",
+      "size": 12320,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.Lifecycle.psm1",
+      "sha": "afe149d3b03ede675fbf85ce8836cc561a98844e",
+      "size": 17674,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.NTFS.psm1",
+      "sha": "0040c61f5ae3f20797accdd835b2c119862cc1e6",
+      "size": 20789,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.Nested.psm1",
+      "sha": "023824092736ff75642721f21ad4c7cabc9fdafb",
+      "size": 12578,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.OUCompliance.psm1",
+      "sha": "670bb1301ba88e1be3aaa86656bc5a55a14d0eed",
+      "size": 17092,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.Orchestrator.psm1",
+      "sha": "a43c881f2bd35f79e451923ab36b74dee2d00cde",
+      "size": 20385,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.Orphan.psm1",
+      "sha": "95c31651035ac1effac6e3720a7bf67a166d7643",
+      "size": 15432,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.PasswordCompliance.psm1",
+      "sha": "b18954950feb7f47adeefe1d7751330f7bfe9c8c",
+      "size": 23253,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.Privilege.psm1",
+      "sha": "01bbdff2e03024981339044919c79339190da5d1",
+      "size": 11275,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.RemediationPlan.psm1",
+      "sha": "ddc10ba7513e67273f4f0f3e4afd8604e3067f3b",
+      "size": 19437,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.RiskScore.psm1",
+      "sha": "ca847b81238f18a9c961398b7817f9a29c5f89ac",
+      "size": 21367,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.ServiceAccounts.psm1",
+      "sha": "ad99c30de179a72ac2fe8be30fc9e29e6fc86809",
+      "size": 15584,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.SharePermissions.psm1",
+      "sha": "7ea0bde217103e321a9598bd69e3ac24a27a0973",
+      "size": 18279,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.SnapshotComparison.psm1",
+      "sha": "e85fd63634420b6f3bce0c43dceb10bb064f67ae",
+      "size": 16279,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/src/ADIGT.SoD.psm1",
+      "sha": "081fa510962d5738b996757915c767857a39249b",
+      "size": 14424,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/AccessReview.Tests.ps1",
+      "sha": "9476d3015407842fe8abd4dc497a8cf6e2b061ac",
+      "size": 12411,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/AdminSDHolder.Tests.ps1",
+      "sha": "893310d7ed7098271d8ebb15bb7225b3aa457285",
+      "size": 12200,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/ComplianceMapping.Tests.ps1",
+      "sha": "b8d539601b89a9bd834593c1579da66ef7bd4f2f",
+      "size": 13316,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/ComputerCompliance.Tests.ps1",
+      "sha": "d2ac10be7538a9de01c5f5971382f57a06d179e9",
+      "size": 10786,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/CrossDepartment.Tests.ps1",
+      "sha": "df02c4d57dd10a10091d08fe66e8b99ada5d36e9",
+      "size": 12103,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/DCHealth.Tests.ps1",
+      "sha": "69c743fa5d403b3c0964dd3d7868cf8dc71fa931",
+      "size": 18457,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/Delegation.Tests.ps1",
+      "sha": "e51eec53037df6d28b0cb21da51e710d9078ddd5",
+      "size": 12354,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/DisabledAccess.Tests.ps1",
+      "sha": "32d4f733eb0ba916659a102cf8f0a60c7d2fef82",
+      "size": 9585,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/EmptyGroups.Tests.ps1",
+      "sha": "6cfa70aa32cea352cf3231449582c7c4fdf0924a",
+      "size": 12107,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/EvidenceExport.Tests.ps1",
+      "sha": "80d6d0754cfea9d45a75ed3a6f074f998a64f536",
+      "size": 8533,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/ExecutiveReport.Tests.ps1",
+      "sha": "e8f6b66837b9360dd379a745df0956ce7f1afb10",
+      "size": 9646,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/Foundation.Tests.ps1",
+      "sha": "9bfbe776c6425b187df75d413ad1237f6f53cd4c",
+      "size": 6242,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/GPOAudit.Tests.ps1",
+      "sha": "3110335ae2903781f46828bd8e5c46facfa104bd",
+      "size": 11183,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/GovernanceDashboard.Tests.ps1",
+      "sha": "ef196fe6065c62d0e9d6e46229fa5cf88cca217d",
+      "size": 9991,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/GroupOwnership.Tests.ps1",
+      "sha": "c19e9311912a37d456c2b68d020a70c99baea0e7",
+      "size": 10706,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/Inactive.Tests.ps1",
+      "sha": "d1816c061a925718ab7d311fe61b80cecadbddfe",
+      "size": 13276,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/Lifecycle.Tests.ps1",
+      "sha": "7008f6a8c4bf20c031395dc98d917b8ba6198657",
+      "size": 12491,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/NTFS.Tests.ps1",
+      "sha": "f050fa7e089a247ab512739f7376b19106db5abc",
+      "size": 14058,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/Nested.Tests.ps1",
+      "sha": "ec56ec0555a2eaa7038efe1228d98f1d9896f7ff",
+      "size": 10602,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/OUCompliance.Tests.ps1",
+      "sha": "02aadc8cdd8200f850fb72fcb63a26456c6e061f",
+      "size": 12602,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/Orchestrator.Tests.ps1",
+      "sha": "284a18e58013c4270894107ddb4f934cba31113b",
+      "size": 9818,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/Orphan.Tests.ps1",
+      "sha": "3eca4d802717a20d861b0c2de438e87a941e973c",
+      "size": 14375,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/PasswordCompliance.Tests.ps1",
+      "sha": "3e2bf1e429144b30aeaafdbc1d624e4da6d9537d",
+      "size": 17808,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/Privilege.Tests.ps1",
+      "sha": "24c00d38bf926a4a58b69e64959f186e1673c008",
+      "size": 9692,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/RemediationPlan.Tests.ps1",
+      "sha": "bf23ca08891cbd3e196c5c28f357827fa28eb319",
+      "size": 9711,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/RiskScore.Tests.ps1",
+      "sha": "33ebb0bd68745f29d68558ab5b13b02fd7d8f479",
+      "size": 18042,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/ServiceAccounts.Tests.ps1",
+      "sha": "a38f21827568d8c098c28bafe4218c314cb658a6",
+      "size": 10209,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/SharePermissions.Tests.ps1",
+      "sha": "bcf1353555fd611ae9e35a81df81fdfd690a5455",
+      "size": 13876,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/SnapshotComparison.Tests.ps1",
+      "sha": "cde3151daca9e6f1bf295e3a195af01c6fa4bebc",
+      "size": 8556,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/SoD.Tests.ps1",
+      "sha": "aa35bd225757f12cb54ee901332c38b1b1cdd682",
+      "size": 12904,
+      "mode": "100644"
+    },
+    {
+      "path": "ad-identity-governance/tests/verify_remediation_reference.py",
+      "sha": "3e0aa63dcc5821e263a638f379e28d22b564fcb6",
+      "size": 5685,
+      "mode": "100644"
+    },
+    {
+      "path": "career/README.md",
+      "sha": "967e88951de66f5743ca9fe6020388cf5a527db2",
+      "size": 1769,
+      "mode": "100644"
+    },
+    {
+      "path": "career/README.pt-BR.md",
+      "sha": "96ed3aee7decc21b0b24adb87eddedf7df033bde",
+      "size": 1755,
+      "mode": "100644"
+    },
+    {
+      "path": "career/evidence-index.json",
+      "sha": "cb219a20695103d55cee8533d21e9c65f3a4832f",
+      "size": 10507,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/README.md",
+      "sha": "27fc772b2e35bdbef620dffda31a0531d064bdc3",
+      "size": 1230,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/README.pt-BR.md",
+      "sha": "bfe908b61408bc958b8e224963cfa26d34322e35",
+      "size": 1188,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/case-studies/README.md",
+      "sha": "80e34a0f0831e8405916d71e8c863ab0f42b5b3d",
+      "size": 8345,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/case-studies/README.pt-BR.md",
+      "sha": "c6add3057ac951ed3545d0907f5d9fb734b55ff2",
+      "size": 9274,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/case-studies/build_visuals.py",
+      "sha": "ff50226edcacb4f2406afeea2e9d0a2248cce63a",
+      "size": 6023,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/case-studies/check_visuals.py",
+      "sha": "2fa01b107f519139c607454d25d86b966d120958",
+      "size": 2267,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/case-studies/validation.json",
+      "sha": "e772e352f4b23d27c90f2a046a1432217d25101d",
+      "size": 2852,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/case-studies/visual-manifest.json",
+      "sha": "3d0ea0d9910ea33a5dc50ee7100def2fbac70326",
+      "size": 6943,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/case-studies/visuals/access-review.svg",
+      "sha": "6e8d6bcff53700742692a79c747c0027f3f7bb7d",
+      "size": 5261,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/case-studies/visuals/ad-toolkit.svg",
+      "sha": "51c6ab24f047104e89a6e001ae00ff543c9b4981",
+      "size": 5326,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/case-studies/visuals/dora.svg",
+      "sha": "93810305b1929dca9ccf6c32ef759cf0dcb7359f",
+      "size": 5245,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/case-studies/visuals/iam.svg",
+      "sha": "6ab8fd984781e903306812b60c22528e2e9634ee",
+      "size": 4473,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/case-studies/visuals/iso27001.svg",
+      "sha": "efdf087c15ab05985243d96a84e6b7d824e19cc1",
+      "size": 4571,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/case-studies/visuals/nis2.svg",
+      "sha": "be7a6300b96adf0d12897abd88bb89e7d2862120",
+      "size": 5245,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/case-studies/visuals/risk-dashboard.svg",
+      "sha": "0c9888c4c0dea0470b6f671b5e04ebb1596656b9",
+      "size": 5184,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/case-studies/visuals/third-party.svg",
+      "sha": "6645677931c541e31968a06949a7bb521a3f756d",
+      "size": 4713,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/deliverables-inventory.md",
+      "sha": "8e7d9e75c9d0d22dbcfc9b715b02673680d2b926",
+      "size": 14094,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/deliverables-inventory.pt-BR.md",
+      "sha": "0623076dd41e40b7c42b6f48b83a164b9694b2d4",
+      "size": 14281,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/international-review/check_review.py",
+      "sha": "be85e882afca7519500e7d0dc7dee38ecd448a2e",
+      "size": 4438,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/international-review/validation.json",
+      "sha": "539ea376653529f7839e323b0cd7bcf8e13fa33a",
+      "size": 2160,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/public-release/README.md",
+      "sha": "578b43c43ca4d004d9cd5f8bae7aeb5cced17fd5",
+      "size": 1698,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/public-release/README.pt-BR.md",
+      "sha": "80197af4dce94bccc224c5b7062f95ed3c349d69",
+      "size": 1233,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/public-release/Test-SyntheticAD.ps1",
+      "sha": "9ebe09e38ba87ec43b48fbed9a8b9d7d7ab66b9e",
+      "size": 1630,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/public-release/check_public.py",
+      "sha": "08044c82e2d8b00517c672110eeecb65b468a60d",
+      "size": 2321,
+      "mode": "100644"
+    },
+    {
+      "path": "presentation/README.md",
+      "sha": "369e6ce4102e305ca376fb620f601892f040dfae",
+      "size": 7967,
+      "mode": "100644"
+    },
+    {
+      "path": "presentation/README.pt-BR.md",
+      "sha": "21c66fa9b6323a905fc233ae068924ab279ea818",
+      "size": 7325,
+      "mode": "100644"
+    },
+    {
+      "path": "presentation/validation.txt",
+      "sha": "9036a1adada66ddf0886c2657cbff53ab783cbeb",
+      "size": 843,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/access-review-automation/README.md",
+      "sha": "62bba8e065d92b890a8ca40b2482839b9e0e809b",
+      "size": 3405,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/access-review-automation/README.pt-BR.md",
+      "sha": "a868763a1114ccf823aa5f5a70a4b5a4de721f50",
+      "size": 2649,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/access-review-automation/data/README.md",
+      "sha": "529b97f60b54b7ca225de0fe8820f852c8111e37",
+      "size": 1418,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/access-review-automation/data/README.pt-BR.md",
+      "sha": "fe97653a6172ab395dd3514bce3cda2a827b7de2",
+      "size": 1001,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/access-review-automation/data/sample_closures.csv",
+      "sha": "2bb79699e47c19beb10d2e1e29c3bfa9ba83b578",
+      "size": 488,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/access-review-automation/data/sample_decisions.csv",
+      "sha": "3f8f1fa6ce27fae44bcc03d5f5344e827dec6e7e",
+      "size": 2156,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/access-review-automation/reports/README.md",
+      "sha": "0f64d4f75e7d74dc556dc65d967895b3c536f60a",
+      "size": 1678,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/access-review-automation/reports/README.pt-BR.md",
+      "sha": "eeaaeefa2f94bfde2e2e54b26aadb12663b77289",
+      "size": 1163,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/access-review-automation/reports/sample/action_register.csv",
+      "sha": "bc5b53da252fd233dc45147ee4b42e6ecb545d02",
+      "size": 3567,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/access-review-automation/reports/sample/open_actions.csv",
+      "sha": "b06efe8f272f0d2a2aea7e7881d59001697bc55a",
+      "size": 1765,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/access-review-automation/reports/sample/review_queue.csv",
+      "sha": "2183b686dfd22f74ded8e8d0779f97785c6b0759",
+      "size": 1972,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/access-review-automation/reports/sample/summary.json",
+      "sha": "6423d6f8a78190499d73b4c3b1304d2c06b60896",
+      "size": 639,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/access-review-automation/src/review.py",
+      "sha": "e9056d3a563df3d38c1b4ac5c77ffbf524c1fe7b",
+      "size": 10568,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/access-review-automation/tests/test_review.py",
+      "sha": "e49eae04ae57e76cc76056fe7373b98d9530d50c",
+      "size": 4361,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/cybersecurity-risk-dashboard/README.md",
+      "sha": "6d57a9cd936f942f48172f4b8bea98fa52619977",
+      "size": 2536,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/cybersecurity-risk-dashboard/README.pt-BR.md",
+      "sha": "fd8f560e35048ea8f64aba40dec0b7515a05e332",
+      "size": 2692,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/cybersecurity-risk-dashboard/docs/methodology.md",
+      "sha": "84b20ff10afb0a459ce003bbb245cba70424abf4",
+      "size": 3056,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/cybersecurity-risk-dashboard/docs/methodology.pt-BR.md",
+      "sha": "e795099ca755e151aae2a7a66f3c07c45e9f29a1",
+      "size": 2197,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/cybersecurity-risk-dashboard/reports/sample/dashboard.html",
+      "sha": "4f9bd55c56cfc51ccbfab710aeefb194b119d18d",
+      "size": 14013,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/cybersecurity-risk-dashboard/reports/sample/dashboard.pt-BR.html",
+      "sha": "84e6799d855ecae99e9d5fe7c4ea01fc2bb23b5a",
+      "size": 15278,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/cybersecurity-risk-dashboard/reports/sample/risk_register.csv",
+      "sha": "561c71ad82eb5855621ed5649ce7684ec1a91c44",
+      "size": 4580,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/cybersecurity-risk-dashboard/reports/sample/summary.json",
+      "sha": "635127306f2531994f4d371c8a431233d9b6b19c",
+      "size": 307,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/cybersecurity-risk-dashboard/src/build.py",
+      "sha": "5d8556527842c56894516bc7e8dbc3435c6ea5e0",
+      "size": 10518,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/cybersecurity-risk-dashboard/src/localize_dashboard_pt.py",
+      "sha": "52a5da1cd2cff9f378b7fab478abd22976e11ee0",
+      "size": 9724,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/cybersecurity-risk-dashboard/tests/browser_check.py",
+      "sha": "2f130e86d669b41a2cf6059a363ce027852eca1c",
+      "size": 1518,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/cybersecurity-risk-dashboard/tests/filter_check.js",
+      "sha": "3efc5cb2b1d50bf374f866d71bd21dedc2340948",
+      "size": 1570,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/cybersecurity-risk-dashboard/tests/filter_check_pt.js",
+      "sha": "bc30acd4c358e42914a6904f1f3d270a07f28af1",
+      "size": 1807,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/cybersecurity-risk-dashboard/tests/test_build.py",
+      "sha": "ccc1c2e0ea55a0a9e3bcb99a68a7b175d9901470",
+      "size": 3539,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/dora-compliance-framework/README.md",
+      "sha": "75d9f4777862d0019d6e39bce82552cba12c622e",
+      "size": 2227,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/dora-compliance-framework/README.pt-BR.md",
+      "sha": "986f086c0dd07990926cb76d2f2e856bc4272c4b",
+      "size": 2051,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/dora-compliance-framework/data/assessment.csv",
+      "sha": "f90fa6af1607d65196acdab234b9118e8321b693",
+      "size": 3288,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/dora-compliance-framework/data/ict_contracts.csv",
+      "sha": "47cb0a7e3d641b1e0f32f116d7418b57071ca8b5",
+      "size": 622,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/dora-compliance-framework/data/incidents.json",
+      "sha": "e953cc26090e1f6ae924ebab7238fcf5bc594941",
+      "size": 616,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/dora-compliance-framework/data/scope.json",
+      "sha": "b2d8279dbec521a1c6a731b81ed53c398f320070",
+      "size": 270,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/dora-compliance-framework/data/test_plan.csv",
+      "sha": "8d3637777634df7c4bc46795ec3cb87708290ff9",
+      "size": 496,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/dora-compliance-framework/docs/incidents.md",
+      "sha": "0a5946a454227d467155a3683bcd597167bc3ca9",
+      "size": 1955,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/dora-compliance-framework/docs/incidents.pt-BR.md",
+      "sha": "176f9d2deab3deec911ad0de702593324bf7638c",
+      "size": 1640,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/dora-compliance-framework/docs/methodology.md",
+      "sha": "51846132773f70efe50a67989ca8f9ff36c764ce",
+      "size": 3012,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/dora-compliance-framework/docs/methodology.pt-BR.md",
+      "sha": "f5e4ac5497ca02540572339677b37b0cc3ed7870",
+      "size": 2306,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/dora-compliance-framework/reports/sample/concentration_flags.csv",
+      "sha": "d75e2015b33fd3d0847bd7d3f8287a939391f265",
+      "size": 121,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/dora-compliance-framework/reports/sample/incident_timelines.json",
+      "sha": "b585fde07a87ddcebdfeadcabc9a790ea756b626",
+      "size": 914,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/dora-compliance-framework/reports/sample/remediation.csv",
+      "sha": "e8e55e8c09a1872cbaeeb5af99d96250c525580a",
+      "size": 3344,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/dora-compliance-framework/reports/sample/summary.json",
+      "sha": "8e0d976e5038c6133b239592caf2461db2aece35",
+      "size": 644,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/dora-compliance-framework/src/assess.py",
+      "sha": "7d11162cfa55cf00d1fba1c24c35e241872dd56d",
+      "size": 6714,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/dora-compliance-framework/tests/test_assess.py",
+      "sha": "46ff30ed156aa538ece2c0fd27b770d3a09743e1",
+      "size": 3832,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iam-governance-framework/README.md",
+      "sha": "a8cce371cf59e8bf6d2b6cd18c00e0fedc0e0a48",
+      "size": 3481,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iam-governance-framework/README.pt-BR.md",
+      "sha": "72f3676e12d12c9ddc6c041da089655f3f63d011",
+      "size": 2854,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iam-governance-framework/data/README.md",
+      "sha": "7d3a39c3c0a02acbe1e6fa31b978e3535993328e",
+      "size": 1649,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iam-governance-framework/data/README.pt-BR.md",
+      "sha": "c07774afab1a4bfdda33931e200d3b05c902d18c",
+      "size": 1463,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iam-governance-framework/data/assignments.csv",
+      "sha": "45947138912ae1a87dddd5b62a6f86651cc521fe",
+      "size": 923,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iam-governance-framework/data/identities.csv",
+      "sha": "20143288f2164e516d297c1d520dd78d4cdedc21",
+      "size": 555,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iam-governance-framework/data/roles.csv",
+      "sha": "73c8910216f062622b560e27d9a09153993adc1c",
+      "size": 1003,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iam-governance-framework/data/sod_rules.csv",
+      "sha": "7eb01d0b8f141574043ec6b6401dfbef4dd4cc77",
+      "size": 221,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iam-governance-framework/docs/access-review.md",
+      "sha": "7f20e48c3f2d69fef0836ef84f2f0220ee19adbb",
+      "size": 3129,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iam-governance-framework/docs/access-review.pt-BR.md",
+      "sha": "33933ab09eec4507fc8b022ac4875a43df64fe42",
+      "size": 2394,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iam-governance-framework/docs/control-design.md",
+      "sha": "e9b4a48f0faac2429b9a8592ba7d86749364b90b",
+      "size": 4683,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iam-governance-framework/docs/control-design.pt-BR.md",
+      "sha": "32d6dbe7c8b866b28ca300bc831eafceec9c2c12",
+      "size": 4067,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iam-governance-framework/reports/evidence-register.md",
+      "sha": "4b5b76c038e5fe64c6e6e012736524832c4d682f",
+      "size": 3203,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iam-governance-framework/reports/evidence-register.pt-BR.md",
+      "sha": "6459be3795fcdaf9a800e7dee79c173f4014f536",
+      "size": 2359,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iam-governance-framework/reports/validation.json",
+      "sha": "9ff928cc50da54503f45f725e21e72308a1da910",
+      "size": 1320,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iam-governance-framework/src/validate_framework.py",
+      "sha": "cb61ec6798647c9a24cd42b71ca5265ac8ffbb1f",
+      "size": 4471,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iam-governance-framework/tests/test_framework.py",
+      "sha": "a725402930f63bb5484bb389fc1d4959f7b79096",
+      "size": 2978,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iso27001-gap-assessment/README.md",
+      "sha": "ecc9d22da403de6536eddd4fea9956bf06485655",
+      "size": 3376,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iso27001-gap-assessment/README.pt-BR.md",
+      "sha": "051f63a735b2a5fabad429917d22e5a37a3bcbf3",
+      "size": 2479,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iso27001-gap-assessment/data/README.md",
+      "sha": "fd89121cab787bcc9da40234f918a4be744e7ae9",
+      "size": 1076,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iso27001-gap-assessment/data/README.pt-BR.md",
+      "sha": "8649503d0a432ecc28a1b5b748a6a080b53e5feb",
+      "size": 929,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iso27001-gap-assessment/data/assessment.csv",
+      "sha": "fb99f0e9cccd1ad4f2ea28d4b052da32563d9bd9",
+      "size": 5517,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iso27001-gap-assessment/data/evidence.csv",
+      "sha": "7a3ae0559cdf9d4f892ef37f204063eeecf270ec",
+      "size": 1975,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iso27001-gap-assessment/docs/methodology.md",
+      "sha": "02c2eaeb093a9606cd7b21c84fcc8c6cd5067e9a",
+      "size": 3686,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iso27001-gap-assessment/docs/methodology.pt-BR.md",
+      "sha": "8913e1d6d021546d67a2fe7b78fe9575c904fd6f",
+      "size": 2612,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iso27001-gap-assessment/reports/README.md",
+      "sha": "d591e55be320816b239b7692a59fa7b4836bc140",
+      "size": 1069,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iso27001-gap-assessment/reports/README.pt-BR.md",
+      "sha": "d1a64df7e3bc136dc1014cda866e313e60b02bae",
+      "size": 864,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iso27001-gap-assessment/reports/sample/annex_applicability_sample.csv",
+      "sha": "8ede5bf6ef8bbc8b0618bb0474c9532b6893d9c3",
+      "size": 1775,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iso27001-gap-assessment/reports/sample/remediation.csv",
+      "sha": "c69216076aa4a2865e2e2cd03991c1dd4ef78419",
+      "size": 3607,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iso27001-gap-assessment/reports/sample/risk_seeds.csv",
+      "sha": "17a4c2d21275db4d23cc0cdd67f8c132e1f15c28",
+      "size": 3433,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iso27001-gap-assessment/reports/sample/summary.json",
+      "sha": "c18b4f5c00281d8ce1cbf1e88de3bb05dcaa8aa4",
+      "size": 568,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iso27001-gap-assessment/src/assess.py",
+      "sha": "aadd3d1f7271e989f079f365b958f8435801a6c0",
+      "size": 7368,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/iso27001-gap-assessment/tests/test_assess.py",
+      "sha": "186d78ea6ac998fee5d1218e5b15c54460ad28bd",
+      "size": 3534,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/nis2-compliance-assessment/README.md",
+      "sha": "96f3200f80a6246590eac135780ff310558c426d",
+      "size": 2078,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/nis2-compliance-assessment/README.pt-BR.md",
+      "sha": "0a04db6a74b228afa02be0576d46e8e599bd8e04",
+      "size": 1753,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/nis2-compliance-assessment/data/assessment.csv",
+      "sha": "2688b9b2f1845c56a29a72913b4ee32db9324b2c",
+      "size": 3606,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/nis2-compliance-assessment/data/incidents.json",
+      "sha": "5b62c2375254a00b459c15dda586011ffcfeec98",
+      "size": 519,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/nis2-compliance-assessment/data/scope.json",
+      "sha": "dd6a8bfc06c2f2680d0520e1831521dbbfa09793",
+      "size": 699,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/nis2-compliance-assessment/docs/incident-workflow.md",
+      "sha": "1f3be5e51c0785a909f93e845d4ccdb3021bb7fe",
+      "size": 2278,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/nis2-compliance-assessment/docs/incident-workflow.pt-BR.md",
+      "sha": "14ce094c424f0e5435541a5c7678e46c4c6be355",
+      "size": 1757,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/nis2-compliance-assessment/docs/methodology.md",
+      "sha": "6b936b85a0850ce991d4783412f40286d8d050f3",
+      "size": 3096,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/nis2-compliance-assessment/docs/methodology.pt-BR.md",
+      "sha": "cd86ecf912fd2a446ab8a38a4ef64cfdd5cbc32a",
+      "size": 2279,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/nis2-compliance-assessment/reports/sample/incident_timelines.json",
+      "sha": "0fd40072d03e073e3bb0ec8ba491b0d394f21ee9",
+      "size": 1110,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/nis2-compliance-assessment/reports/sample/readiness_matrix.csv",
+      "sha": "2688b9b2f1845c56a29a72913b4ee32db9324b2c",
+      "size": 3606,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/nis2-compliance-assessment/reports/sample/remediation.csv",
+      "sha": "637677d882af585de5d6a0600c070ea36228b259",
+      "size": 3390,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/nis2-compliance-assessment/reports/sample/summary.json",
+      "sha": "70e1988bbb2dfdfd0571baaf838a7481950867c1",
+      "size": 601,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/nis2-compliance-assessment/src/assess.py",
+      "sha": "30b9e183939ac24354b0d149c7673f9ce50d53af",
+      "size": 5843,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/nis2-compliance-assessment/tests/test_assess.py",
+      "sha": "07a79c351d8ebcffa11a4331040cfe68a05d46a7",
+      "size": 3560,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/third-party-risk-assessment/README.md",
+      "sha": "3ea67c06c15b482806b1e6013bf985aa23fc45fc",
+      "size": 2131,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/third-party-risk-assessment/README.pt-BR.md",
+      "sha": "1f68e33237884e091494d0f8526410d32d71e1ea",
+      "size": 1803,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/third-party-risk-assessment/data/questionnaire.csv",
+      "sha": "9e6bcd20ddba688741b0b62444b947ef9f9a0328",
+      "size": 1831,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/third-party-risk-assessment/data/responses.csv",
+      "sha": "879bd94e0d27e8cc2f394f8739fc038b24ef55ab",
+      "size": 3875,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/third-party-risk-assessment/data/suppliers.csv",
+      "sha": "9b3effdd432824cfacd00d25dd3a9d45d7ec3bf7",
+      "size": 625,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/third-party-risk-assessment/docs/contract-review.md",
+      "sha": "46b7570a19a8fdb224307cec4ce7df7c6692b9b4",
+      "size": 2362,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/third-party-risk-assessment/docs/contract-review.pt-BR.md",
+      "sha": "5385bed8f83ebcc59170807594796ee6d634664c",
+      "size": 1770,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/third-party-risk-assessment/docs/methodology.md",
+      "sha": "dc7ccdca0077e551a8f554587e8f3bc68b2c5e91",
+      "size": 2825,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/third-party-risk-assessment/docs/methodology.pt-BR.md",
+      "sha": "9fcd51212631e9487b9689f3c5715c80f929fc74",
+      "size": 2116,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/third-party-risk-assessment/reports/sample/summary.json",
+      "sha": "3fea5e4548515a0e37cd4f79bc1805bc1fa1cb13",
+      "size": 384,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/third-party-risk-assessment/reports/sample/supplier_assessments.csv",
+      "sha": "92700d2dfda56eace3ed53a86d92676497ad070e",
+      "size": 1083,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/third-party-risk-assessment/reports/sample/treatment_actions.csv",
+      "sha": "e24b5b2d8ec6b8110fc54d9bebc8a8aae8bf2ff1",
+      "size": 3118,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/third-party-risk-assessment/src/assess.py",
+      "sha": "5f1648afd2f37a1cf32b5eb177fb0b10dd089818",
+      "size": 6558,
+      "mode": "100644"
+    },
+    {
+      "path": "projects/third-party-risk-assessment/tests/test_assess.py",
+      "sha": "524f569a2ac1f6797350bb760ffe1d8144e61864",
+      "size": 4280,
+      "mode": "100644"
+    },
+    {
+      "path": "website/README.md",
+      "sha": "2e6d622ce04a4ecafa58c337ba2df77090ca6a58",
+      "size": 1794,
+      "mode": "100644"
+    },
+    {
+      "path": "website/README.pt-BR.md",
+      "sha": "000786cb0ecdac14da78dbb26e0ebed109f4bd0e",
+      "size": 1891,
+      "mode": "100644"
+    },
+    {
+      "path": "website/index.html",
+      "sha": "b1cc1e5e9ef1c6fd49ef954c7133b1dae7e4df9f",
+      "size": 31683,
+      "mode": "100644"
+    },
+    {
+      "path": "website/showcase-validation.json",
+      "sha": "5ef28a6d18293e8e48b4e53d00c65d5e7f069bcc",
+      "size": 2271,
+      "mode": "100644"
+    },
+    {
+      "path": "website/tests/browser_check.py",
+      "sha": "22858f3360f47a912baea72ba6dd632cd9d1e9cf",
+      "size": 3754,
+      "mode": "100644"
+    },
+    {
+      "path": "website/tests/check.js",
+      "sha": "6d5c96a4c0c91c8e485d99009035b49bb3ed787d",
+      "size": 4758,
+      "mode": "100644"
+    },
+    {
+      "path": "website/tests/showcase_check.py",
+      "sha": "4aa523d65c962d97f0008808d66f31b2db38f57a",
+      "size": 7946,
+      "mode": "100644"
+    },
+    {
+      "path": "website/validation.txt",
+      "sha": "bd84ade1dc595525354652b45d271a9d02062adc",
+      "size": 587,
+      "mode": "100644"
+    }
+  ],
+  "manifest_excludes_itself": true
+}
