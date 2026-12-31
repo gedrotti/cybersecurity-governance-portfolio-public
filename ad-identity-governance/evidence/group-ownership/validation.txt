@@ -1,6 +1,0 @@
-PowerShell 7.6.0; Pester 5.7.1. 979 passed, 0 failures (77 new, 902 regression); 45 PowerShell files parsed, 0 errors.
-Synthetic report: {'total': 28, 'pass': 4, 'fail': 17, 'unknown': 7, 'notApplicable': 0, 'coverage': 75.0, 'passAmongDecided': 19.05}
-Failure risks: {'Medium': 13, 'High': 4}
-Codes: {'OWNER_ATTESTED': 4, 'OWNER_MISSING': 5, 'OWNER_NOT_FOUND': 1, 'OWNER_DISABLED': 2, 'OWNER_TYPE_REVIEW': 4, 'OWNER_MISMATCH': 1, 'REGISTRY_OWNER_MISSING': 1, 'ATTESTATION_MISSING': 1, 'ATTESTATION_EXPIRED': 1, 'MANAGEDBY_UNVERIFIED': 1, 'OWNER_LOOKUP_UNVERIFIED': 1, 'OWNER_STATE_UNVERIFIED': 1, 'REGISTRY_UNVERIFIED': 1, 'ATTESTATION_FUTURE': 1, 'PRIVILEGE_UNVERIFIED': 2, 'SELF_REFERENCE': 1}
-CSV/JSON IDs, codes and statuses match; both HTML reports contain 28 rows, CSP and no scripts; log count matches.
-Lab collector mocked only; no real AD, no live registry, no delegated permissions test and no changes.

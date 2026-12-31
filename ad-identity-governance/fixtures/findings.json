@@ -1,6 +1,0 @@
-[
-  {"id":"DEMO-001","module":"foundation-demo","subject":"LAB-DC01","status":"Pass","severity":"Low","detailEn":"Sample evidence available","detailPt":"Evidência de exemplo disponível","recommendationEn":"Retain sample evidence","recommendationPt":"Manter evidencia de exemplo"},
-  {"id":"DEMO-002","module":"foundation-demo","subject":"LAB-DC02","status":"Fail","severity":"High","detailEn":"Synthetic configuration discrepancy","detailPt":"Divergência fictícia de configuração","recommendationEn":"Review against the approved baseline","recommendationPt":"Revisar conforme a linha de base aprovada"},
-  {"id":"DEMO-003","module":"foundation-demo","subject":"LAB-DC03","status":"Unknown","severity":"Medium","detailEn":"No evidence supplied","detailPt":"Nenhuma evidência fornecida","recommendationEn":"Collect evidence before deciding","recommendationPt":"Coletar evidências antes de decidir"},
-  {"id":"DEMO-004","module":"foundation-demo","subject":"LAB-DC04","status":"NotApplicable","severity":"Low","detailEn":"Sample check out of scope","detailPt":"Verificação de exemplo fora do escopo","recommendationEn":"Document scope","recommendationPt":"Documentar escopo"}
-]

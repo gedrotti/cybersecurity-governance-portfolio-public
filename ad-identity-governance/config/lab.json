@@ -1,7 +1,0 @@
-{
-  "schemaVersion": 1,
-  "mode": "Fixture",
-  "domain": "corp.example.com",
-  "language": "en",
-  "severityWeights": {"Critical": 4, "High": 3, "Medium": 2, "Low": 1}
-}

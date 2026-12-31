@@ -1,3 +1,0 @@
-PowerShell 7.6.11; Pester 5.7.1; Debian 13 x64; tests executed in isolated local environment; source fixture only.
-31 passed, 0 failed, 0 skipped. CLI completed and all five output files generated. Python HTML parser checked languages, rows, no external assets or scripts; visual browser review not performed. No Windows AD/RSAT/DC execution.
-CLI output round-trip OK: four data rows; 66.67% coverage; 50% pass among decided. HTML EN/PT-BR structural checks: 4 data rows, no remote assets/scripts.

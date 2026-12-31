@@ -1,5 +1,0 @@
-contract_id,provider_id,provider_name,service,function_id,function_name,critical_or_important,owner,exit_plan_evidence,legal_review
-C01,P01,Asterlab Finance Cloud (fictional),Payment hosting,F01,Payment execution,yes,Payments Lead,missing,pending
-C02,P01,Asterlab Finance Cloud (fictional),Account platform hosting,F02,Account services,yes,Core Banking Lead,partial,pending
-C03,P02,Keystone Identity Services (fictional),Managed IAM,F03,Identity platform,yes,IAM Lead,partial,pending
-C04,P03,Juniper Office Support (fictional),Office collaboration,F04,Administrative productivity,no,Workplace Lead,present_fixture,pending

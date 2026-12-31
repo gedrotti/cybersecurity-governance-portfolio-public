@@ -1,8 +1,0 @@
-Phase 11.6.7 | 2026-12-31 | Executable evidence
-Phase 11.6.6 owner accepted; base be30d568a8558ca8831ad9185aed571a44c1b200.
-PowerShell 7.6.11, Pester 5.7.1; IPv4/IPv6 socket creation blocked and tested.
-87 parser files, zero errors; 22 targeted tests passed; 1968/1968 regression in 29 suites, zero failed/skipped/inconclusive/not run.
-219 working-file hashes unchanged during tests. All prior code and evidence preserved; five previous docs updated for owner acceptance and roadmap.
-Full archive: 44 entries, including manifest; 43 byte-identical payloads, 21 sources, 1158 observations. Partial: 4 entries, 3 byte-identical payloads, 1 source, 164 observations. Independent Python verification: CRC, SHA-256, original bytes, scope, counts and receipt. Both CLI verifications passed with receipt digest (not an independent trusted channel).
-Four separate tampered CLI archives rejected, exit 1: evidence changed, manifest changed, missing marker, path traversal. Additional Pester negative tests cover duplicate names, orphan file, oversized manifest, symlink, repeated modules, and non-fixture input.
-No real AD, orchestration, remediation, signature, encryption, trusted timestamp or authenticity assertion. Originals only; derived reports remain separate. Owner acceptance pending; no merge/publication.

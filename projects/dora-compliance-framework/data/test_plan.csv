@@ -1,5 +1,0 @@
-test_id,function_id,test_type,owner,acceptance_criterion,status
-T01,F01,Recovery tabletop,Payments Lead,Validate assumed 2h RTO and 15min RPO with restore evidence,Planned
-T02,F02,Continuity scenario,Core Banking Lead,Validate assumed 4h RTO and 30min RPO with failover evidence,Planned
-T03,F03,Access control review,IAM Lead,Verify privileged roles and MFA exceptions with evidence,Planned
-T04,F04,Communications tabletop,Workplace Lead,Verify fallback channels and contact availability,Planned

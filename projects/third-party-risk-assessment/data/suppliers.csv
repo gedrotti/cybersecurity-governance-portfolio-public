@@ -1,7 +1,0 @@
-supplier_id,name,service,owner,critical_service,privileged_access,personal_data,processor_assumed,source_risk
-V01,Asterlab Cloud (fictional),Managed cloud platform,Infrastructure Lead,yes,yes,yes,yes,R-G15
-V02,Northwind Keyworks (fictional),Managed identity support,IAM Lead,yes,yes,no,no,R-G15
-V03,Blue Finch Payroll (fictional),Payroll processing,HR Lead,no,no,yes,yes,R-G15
-V04,Juniper Desk (fictional),HR ticketing,SaaS Owner,no,no,yes,yes,R-G15
-V05,Silver Brook Media (fictional),Public website design,Marketing Lead,no,no,no,no,R-G15
-V06,Orchid Stationery (fictional),Office supplies,Procurement Lead,no,no,no,no,R-G15

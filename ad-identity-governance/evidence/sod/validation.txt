@@ -1,6 +1,0 @@
-Verified synthetic output: 31 items; 6 Pass, 12 Fail, 13 Unknown; coverage 58.06%; pass among decided 33.33%.
-CSV and JSON codes/order/count match; HTML EN/PT parsed, 31 data rows each, no scripts, CSP present. Audit log count matches.
-Cross-account conflict evidence independently checked.
-Failures by risk: {'Critical': 9, 'High': 3}
-Codes: {'SOD_CONFLICT': 5, 'NO_OBSERVED_CONFLICT': 3, 'EXCEPTION_RECORDED': 3, 'EXCEPTION_EXPIRED': 1, 'EXCEPTION_INVALID_APPROVER': 4, 'EXCEPTION_NOT_YET_APPROVED': 1, 'SOD_RESIDUAL_CONFLICT': 1, 'EVIDENCE_INCOMPLETE': 12, 'EXCEPTION_WITHOUT_OBSERVED_CONFLICT': 1}
-No real AD, RSAT, application authorization, ACL, ticket or control testing. Lab adapter mocked; invalid-scope guards executed.

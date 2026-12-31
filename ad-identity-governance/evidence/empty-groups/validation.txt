@@ -1,6 +1,0 @@
-Verified synthetic output: 30 groups; 4 Pass, 9 Fail, 9 Unknown, 8 NotApplicable; coverage 59.09%; pass among decided 30.77%.
-CSV and JSON codes/order/count match; HTML EN/PT parsed, 30 data rows each, no scripts, CSP present. Audit log count matches.
-Primary-only group verified as nonempty. No deletion proposal.
-Failures by risk: {'Medium': 3, 'High': 6}
-Codes: {'NONEMPTY_OBSERVED': 4, 'EMPTY_REVIEW_CANDIDATE': 3, 'EMPTY_WITH_DEPENDENCY': 6, 'PROTECTED_GROUP_HOLD': 6, 'RECENT_GROUP_HOLD': 2, 'MEMBERSHIP_UNVERIFIED': 2, 'DEPENDENCIES_UNVERIFIED': 2, 'PROTECTION_UNVERIFIED': 2, 'AGE_UNVERIFIED': 3}
-No real AD, RSAT, ACL, GPO, mail, application or dependency inventory tested. Lab collector mocked only; live counts are lower bounds/presence.

@@ -1,8 +1,0 @@
-snapshot_id,assignment_id,identity_id,role_id,reviewer_id,decision,status,decision_due,priority,flags,rationale,decision_date,operator_id,verifier_id,completed_date,verified_date,evidence_ref
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A002,U001,ERP-AP-CREATE,R-FIN,INVESTIGATE,INVESTIGATION_OPEN,2027-01-12,High,SOD_CONFLICT:SOD-01,Investigate residual invoice preparation after conflict removal,2026-12-30,,,,,
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A004,U002,ERP-AP-APPROVE,R-FIN,INVESTIGATE,INVESTIGATION_OPEN,2027-01-12,Medium,OVERDUE_REVIEW:A004,Obtain business need decision for overdue review,2026-12-30,,,,,
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A005,U003,SUP-VENDOR-EDIT,R-PROC,INVESTIGATE,INVESTIGATION_OPEN,2027-01-12,High,SOD_CONFLICT:SOD-02,Re-evaluate supplier maintenance after payment role removal,2026-12-30,,,,,
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A006,U003,ERP-PAY-RELEASE,R-FIN,REVOKE,REVOKE_PENDING,2027-01-12,High,INELIGIBLE_ROLE:A006;SOD_CONFLICT:SOD-02,Remove cross-department payment release and SoD conflict,2026-12-30,,,,,
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A009,U005,ITSM-ADMIN,R-ITSM,REVOKE,REVOKE_PENDING,2027-01-12,High,INELIGIBLE_ROLE:A009,Contractor not eligible for administration,2026-12-30,,,,,
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A014,U010,DIR-BASE,R-DIR,PENDING,PENDING_REVIEW,2027-01-12,Routine,,,,,,,,
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A015,U999,DIR-BASE,R-DIR,INVESTIGATE,INVESTIGATION_OPEN,2027-01-12,High,ORPHAN_IDENTITY:A015,Reconcile missing authoritative identity and contain unauthorized access if confirmed,2026-12-30,,,,,
