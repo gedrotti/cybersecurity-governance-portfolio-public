@@ -1,8 +1,8 @@
-# Fase 11.6.2 | Mapeamento de evidências e controles
+# Mapeamento de evidências e controles
 
 [English](compliance-mapping.md)
 
-O módulo offline AD-IGT encaminha observações fictícias dos 21 módulos de auditoria homologados a controles candidatos de três frameworks. Reutiliza o leitor de riscos homologado para validar evidências originais, marcadores de conclusão e hashes; não aceita resumo de riscos não verificado como entrada. Sem AD, consultas de rede, alterações, remediação ou orquestração.
+O módulo offline AD-IGT encaminha observações fictícias dos 21 módulos de auditoria homologados a controles candidatos de três frameworks. Reutiliza o leitor de riscos validado para validar evidências originais, marcadores de conclusão e hashes; não aceita resumo de riscos não verificado como entrada. Sem AD, consultas de rede, alterações, remediação ou orquestração.
 
 ## Reproduzir
 
@@ -18,7 +18,7 @@ Subconjunto explícito (as outras 20 fontes permanecem ausentes):
 ./Get-ADComplianceMapping.ps1 -EvidencePath ./evidence/dc-health/demo/evidence.json -OutputDirectory ./mapping-dc-only
 ```
 
-Utilizar apenas evidências realmente fictícias; rótulo Fixture não comprova anonimização. Não aceita modo real ou AuthorizedLab. Arquivo padrão ausente interrompe execução; subconjunto fornecido deliberadamente aparece como PartialSources. Não exige RSAT. Entradas exigem audit.jsonl adjacente com conclusão válida, como na Fase 11.6.1.
+Utilizar apenas evidências realmente fictícias; rótulo Fixture não comprova anonimização. Não aceita modo real ou AuthorizedLab. Arquivo padrão ausente interrompe execução; subconjunto fornecido deliberadamente aparece como PartialSources. Não exige RSAT. Entradas exigem audit.jsonl adjacente com conclusão válida, como na módulo de riscos.
 
 ## Escopo e desenho
 
@@ -49,4 +49,4 @@ Seis saídas: mapping.json, finding-mapping.csv, control-summary.csv, mapping.en
 
 ## Validação
 
-[Evidências](../evidence/compliance-mapping/validation.txt), [resumo](../evidence/compliance-mapping/summary.json), [Pester](../evidence/compliance-mapping/pester.log), [parser](../evidence/compliance-mapping/parser.log). Fase 11.6.1 homologada pelo proprietário; Fase 11.6.2 aguarda aceite individual. Sem acesso produtivo, merge, publicação ou tarefa recorrente.
+[Evidências](../evidence/compliance-mapping/validation.txt), [resumo](../evidence/compliance-mapping/summary.json), [Pester](../evidence/compliance-mapping/pester.log), [parser](../evidence/compliance-mapping/parser.log). Sem acesso produtivo ou tarefa recorrente.

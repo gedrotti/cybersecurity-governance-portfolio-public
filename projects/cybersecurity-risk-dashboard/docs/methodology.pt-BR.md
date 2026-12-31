@@ -4,7 +4,7 @@
 
 ## Escopo e proveniência
 
-risk_seeds.csv e remediation.csv da Fase 04 unidos 1:1 por ID; divergências de IDs, donos, notas, status ou tratamentos reprovam validação. Somente ações abertas; mudança de status demanda revisão intencional do modelo. Hipóteses, não incidentes; donos e prazos herdados sem aprovação. Probabilidade e impacto 1–5 ordinais assumidos; multiplicação para priorização, não probabilidade ou estimativa financeira.
+risk_seeds.csv e remediation.csv da Avaliação ISO 27001 unidos 1:1 por ID; divergências de IDs, donos, notas, status ou tratamentos reprovam validação. Somente ações abertas; mudança de status demanda revisão intencional do modelo. Hipóteses, não incidentes; donos e prazos herdados sem aprovação. Probabilidade e impacto 1–5 ordinais assumidos; multiplicação para priorização, não probabilidade ou estimativa financeira.
 
 | Nota | Prioridade | Decisão proposta |
 | --- | --- | --- |

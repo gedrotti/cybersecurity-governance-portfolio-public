@@ -1,6 +1,6 @@
 # 11.4.1 — Auditoria de associações entre departamentos
 
-Status: testado com dados fictícios e coletor somente leitura simulado; aceite pendente. Versão 0.12.0.
+Status: testado com dados fictícios e coletor somente leitura simulado. Versão 0.12.0.
 
 ## Objetivo
 Identificar associações a grupos de segurança restritos incompatíveis com um cadastro independente de identidades. Uma conta do Financeiro em grupo confidencial de RH ou administrativo de TI é um possível desvio de política, não prova de acesso a uma pasta. Grupos compartilhados podem permitir várias áreas. O catálogo vincula SID a recurso, departamento proprietário, departamentos permitidos, risco e GUID do aprovador responsável. A OU não é autorização: cadastro por GUID, atributo department e OU pai exata precisam concordar.

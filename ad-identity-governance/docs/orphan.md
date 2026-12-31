@@ -1,4 +1,4 @@
-# Orphan account audit v0.7.0 — Phase 11.3.2
+# Orphan account audit v0.7.0
 [Português](orphan.pt-BR.md)
 
 ## Purpose and evidence
@@ -32,4 +32,3 @@ if($r.FailedCount -or $r.TotalCount -eq 0){throw 'Test gate failed'}
 ## Optional authorized lab collector
 Separate approval, least-privileged read-only Windows RSAT identity, private AuthorizedLab policy and independent registry, DC FQDN and explicit simple OU DN required. Reads a single DC and scoped user objects (20,000 limit; overflow rejected), maps nonempty manager DNs only within captured objects. No cross-domain lookup or external HR lookup. Empty/unreadable AD attributes are unknown in lab; all enabled lab observations remain Unknown owing to unverified completeness, disabled observations N/A. Collection failure stops. Never commit real data. Windows RSAT and live AD not tested, no production readiness assertion.
 
-Owner accepted 11.3.1 and 11.3.2 (2026-12-30).

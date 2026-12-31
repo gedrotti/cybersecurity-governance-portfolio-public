@@ -1,6 +1,6 @@
-# Auditoria de políticas de senha do Active Directory (Fase 11.5.1)
+# Auditoria de políticas de senha do Active Directory
 
-**Status:** testes com dados fictícios; homologação pendente. Sem validação Windows/AD real, sem merge.
+**Status:** testes com dados fictícios. Sem validação Windows/AD real.
 
 ## Reproduzir
 PowerShell 7.5+ nesta pasta, saída nova:

@@ -29,7 +29,7 @@ The reduced register is not a complete or valid regulatory Register of Informati
 
 ## Reproduce
 
-Python 3.10+, with Phase 06 and Phase 07 present. Run from this directory with a new output path:
+Python 3.10+, with Third-Party Risk Assessment and NIS2 Readiness Assessment present. Run from this directory with a new output path:
 
 ```sh
 python3 src/assess.py --out work-results

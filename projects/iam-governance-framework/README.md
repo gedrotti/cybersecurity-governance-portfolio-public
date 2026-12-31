@@ -44,4 +44,4 @@ The checker detects deliberately seeded deviations in static sample data as of 2
 
 ## Success criteria
 
-Every role has an accountable owner and eligible population; JML events have clear deadlines and evidence; conflicting duties have documented treatment; reviews specify owners, cadence and closure criteria; sample findings are reproducible. Owner approval and merge are still pending.
+Every role has an accountable owner and eligible population; JML events have clear deadlines and evidence; conflicting duties have documented treatment; reviews specify owners, cadence and closure criteria; sample findings are reproducible. 

@@ -1,12 +1,12 @@
-# Phase 11.6.3 | Remediation proposal
+# Remediation proposal
 
 [Português brasileiro](remediation-plan.pt-BR.md)
 
-**Development status:** owner accepted on 2026-12-31 following isolated executable and visual validation (28/28 targeted and 1,888/1,888 regression tests). Synthetic evidence only.
+**Validation:** isolated executable and visual validation (28/28 targeted and 1,888/1,888 regression tests). Synthetic evidence only.
 
 ## Purpose
 
-Read the accepted Phase 11.6.2 mapping from original fixture evidence and completion markers, rather than trusting an editable summary. Generate one proposal per unique failing observation, one evidence investigation per Unknown observation, and one source-collection proposal per missing expected module. Pass and NotApplicable observations produce no treatment task. Three contextual framework references do not become three tasks. Coverage and compliance conclusions are not inferred.
+Read the accepted compliance mapping module mapping from original fixture evidence and completion markers, rather than trusting an editable summary. Generate one proposal per unique failing observation, one evidence investigation per Unknown observation, and one source-collection proposal per missing expected module. Pass and NotApplicable observations produce no treatment task. Three contextual framework references do not become three tasks. Coverage and compliance conclusions are not inferred.
 
 | Source state | Queue | Critical | High | Medium | Low |
 |---|---|---:|---:|---:|---:|
@@ -51,4 +51,4 @@ $r=Invoke-Pester -Path ./tests -PassThru -Output Normal
 if($r.FailedCount -or $r.TotalCount -eq 0){throw 'Regression gate failed'}
 ```
 
-Also run the PowerShell AST parser over all scripts/modules, reproduce full and partial CLI exports, reconcile JSON/CSV with reference counts, verify rendered HTML and no network/AD access. Use an isolated environment and disable PowerShell telemetry. [Reference test output](../evidence/remediation-plan/reference-tests.log), [summary](../evidence/remediation-plan/reference-summary.json), [validation status](../evidence/remediation-plan/validation.txt). Phases 11.6.2 and 11.6.3 are owner accepted; the earlier partial validation record is historical. Later execution confirmed the reference counts and the HTML visual correction.
+Also run the PowerShell AST parser over all scripts/modules, reproduce full and partial CLI exports, reconcile JSON/CSV with reference counts, verify rendered HTML and no network/AD access. Use an isolated environment and disable PowerShell telemetry. [Reference test output](../evidence/remediation-plan/reference-tests.log), [summary](../evidence/remediation-plan/reference-summary.json), [validation status](../evidence/remediation-plan/validation.txt). The earlier partial validation record is historical. Later execution confirmed the reference counts and the HTML visual correction.

@@ -1,6 +1,6 @@
 # 11.4.5 — OU placement compliance audit
 
-Version 0.16.0. Synthetic and mocked validation; owner acceptance pending.
+Version 0.16.0. Synthetic and mocked validation.
 
 ## Purpose
 Compare an object's immediate directory parent with independently classified and approved placement. The illustrative policy separates Finance, HR, IT, privileged tiers ADM0/1/2, service identities (including MSA/gMSA), disabled users, workstations, servers, domain controllers, security groups and distribution groups. In AD DS, OUs support administrative delegation. Microsoft distinguishes the default Users and Computers containers from OUs that can receive direct Group Policy links. The portfolio's OU layout and ADM names are examples, not mandatory Microsoft conventions.

@@ -114,7 +114,7 @@ Eight independent security governance demonstrations based solely on fictional r
 
 ![21 sources, 1,158 observations (493 pass, 302 fail, 295 unknown, 68 not applicable) and 597 treatment proposals.](visuals/ad-toolkit.svg)
 
-**Limitation:** Observations are not unique people or incidents. No real AD access; prior Pester results are historical, not rerun in this phase.
+**Limitation:** Observations are not unique people or incidents. No real AD access; native Pester results are verified in the public-edition workflow.
 
 [Technical documentation](../../ad-identity-governance/README.md) · [Data source](../../ad-identity-governance/evidence/orchestrator/summary.json) · [Deliverable](../../ad-identity-governance/evidence/executive-report/demo/executive.en.html)
 

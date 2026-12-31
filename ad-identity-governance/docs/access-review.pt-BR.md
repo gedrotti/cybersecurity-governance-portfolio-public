@@ -1,4 +1,4 @@
-# Fase 11.3.6 | Revisão e recertificação de acessos
+# Revisão e recertificação de acessos
 
 Versão 0.11.0. Revisão de associações diretas a grupos de segurança AD delimitados, com cadastro independente de identidades e revisores e arquivo separado de decisões fictícias. O modelo conceitual usa orientação Microsoft Entra, sem APIs Entra nem decisões automáticas.
 
@@ -26,4 +26,3 @@ if($r.FailedCount -or $r.TotalCount -eq 0 -or $r.SkippedCount -or $r.Inconclusiv
 Autorização separada, Windows RSAT, identidade de leitura com privilégio mínimo, política privada AuthorizedLab e arquivo explícito privado de decisões (pode estar vazio), FQDN de DC e DN de OU simples. Consulta um DC e usuários delimitados; resolve SIDs exatos de grupos de segurança no domínio verificado, possivelmente fora da OU. Compara DNs de memberOf direto, sem expansão, SIDHistory, grupo primário, NTFS, ACL, apps ou sessões. Cada coleta real gera novo ID: laboratório demonstra inventário e propostas, não processamento persistente de decisões anteriores. Ciclo operacional de decisões, autenticação/assinatura, validação de responsáveis/tickets e evidência imutável ainda não implementados. Não publicar dados reais. Sem alterações AD ou certificação de produção.
 
 Microsoft: [Revisão de acesso](https://learn.microsoft.com/en-us/entra/id-governance/perform-access-review), [recomendações](https://learn.microsoft.com/en-us/entra/id-governance/review-recommendations-access-reviews).
-11.3.5 homologada; 11.3.6 aguarda aceite.

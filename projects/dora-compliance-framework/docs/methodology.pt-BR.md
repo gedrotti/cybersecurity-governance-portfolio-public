@@ -2,7 +2,7 @@
 
 # Escopo, evidência e garantia DORA
 
-Regulamento (UE) 2022/2554 inclui instituições de crédito (art. 2(1)(a)). Presume entidade da UE não microempresa sem regime simplificado art. 16; confirmar licença, proporcionalidade art. 4, autoridade e atos complementares. Art. 1(2) é setorial para fins pertinentes da NIS2; não aplicar automaticamente ambos os relógios de notificação. Caso automotivo da Fase 07 distinto.
+Regulamento (UE) 2022/2554 inclui instituições de crédito (art. 2(1)(a)). Presume entidade da UE não microempresa sem regime simplificado art. 16; confirmar licença, proporcionalidade art. 4, autoridade e atos complementares. Art. 1(2) é setorial para fins pertinentes da NIS2; não aplicar automaticamente ambos os relógios de notificação. Caso automotivo da Avaliação NIS2 distinto.
 
 ## Verificações selecionadas
 

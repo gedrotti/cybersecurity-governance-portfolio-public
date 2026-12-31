@@ -1,4 +1,4 @@
-# Privileged account audit v0.2.0 — Phase 11.2.1
+# Privileged account audit v0.2.0
 [Português](privilege.pt-BR.md)
 
 ## Purpose and policy

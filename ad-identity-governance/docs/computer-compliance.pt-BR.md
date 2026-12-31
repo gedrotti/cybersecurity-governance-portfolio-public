@@ -1,4 +1,4 @@
-# Fase 11.5.3 | Auditoria de conformidade de computadores AD
+# Auditoria de conformidade de computadores AD
 
 Compara objetos de computadores no diretório com inventário aprovado por GUID e linha de base por função. Somente leitura; não mede conformidade efetiva dos endpoints.
 

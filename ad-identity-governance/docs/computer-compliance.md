@@ -1,4 +1,4 @@
-# Phase 11.5.3 | AD computer compliance audit
+# AD computer compliance audit
 
 The module compares directory computer objects with an independently approved, GUID-based asset register and role baseline. It is read-only and does not measure actual endpoint compliance.
 

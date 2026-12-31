@@ -8,7 +8,7 @@ Fabricante fictícia de componentes automotivos na UE (NACE Rev. 2 divisão 29, 
 
 ## Mapeamento
 
-Aprovação/treinamento gestão, dez famílias art. 21(2), tópicos de incidentes art. 23. Critérios originais selecionados, não inventário legal integral. Art. 21 prevê medidas proporcionais; não avalia todo alcance. Fases ISO/riscos/fornecedores fornecem rastreabilidade, não eficácia. OT da Fase 04 limitado; sistemas operacionais/produção demandam avaliação separada.
+Aprovação/treinamento gestão, dez famílias art. 21(2), tópicos de incidentes art. 23. Critérios originais selecionados, não inventário legal integral. Art. 21 prevê medidas proporcionais; não avalia todo alcance. Fases ISO/riscos/fornecedores fornecem rastreabilidade, não eficácia. OT da Avaliação ISO 27001 limitado; sistemas operacionais/produção demandam avaliação separada.
 
 Supported=2 (artefato sintético limitado, não conformidade); Partial=1 (incompleto); Gap=0 (deficiência conhecida); Unknown sem nota. Cobertura=avaliados/selecionados, índice=pontos/(2 × avaliados). Lacuna avaliada; desconhecido não. Nota não substitui requisitos. Saídas prévias não bastam para Supported. Todo item não suportado vira ação; prioridade qualitativa, não limiar legal. Encerramento exige evidência do dono e revisão independente. Críticas: continuidade, autenticação/comunicações, notificação. Nada implementado.
 
@@ -19,4 +19,4 @@ Supported=2 (artefato sintético limitado, não conformidade); Partial=1 (incomp
 * [Orientação art. 4](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52023XC0918%2801%29), equivalência setorial.
 * [Orientação art. 3(4)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52023XC0914%2801%29), informações.
 
-Caso educacional, sem parecer/certificação. Fase 08 usa entidade financeira distinta e interação setorial avaliada separadamente.
+Caso educacional, sem parecer/certificação. Avaliação DORA usa entidade financeira distinta e interação setorial avaliada separadamente.

@@ -1,4 +1,4 @@
-# Fase 11.5.2 | Auditoria de governança de GPOs
+# Auditoria de governança de GPOs
 O `Get-ADGPOAudit.ps1` compara metadados observados com linha de base aprovada por GUID. Auditoria somente leitura; não calcula política efetiva nem conformidade do endpoint.
 
 ## Executar cenário fictício

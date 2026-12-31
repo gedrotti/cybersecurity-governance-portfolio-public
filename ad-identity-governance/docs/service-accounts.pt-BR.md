@@ -1,4 +1,4 @@
-# Fase 11.3.4 | Auditoria de contas de serviço
+# Auditoria de contas de serviço
 
 Versão 0.9.0. Revisão de governança de identidades de serviço no AD, sem descobrir serviços em execução, testar autenticação ou inspecionar credenciais.
 
@@ -25,4 +25,3 @@ if($r.FailedCount -or $r.TotalCount -eq 0 -or $r.SkippedCount -or $r.Inconclusiv
 
 Autorização separada, Windows RSAT, identidade de leitura com privilégio mínimo, política privada AuthorizedLab, FQDN de um DC e DN explícito de OU. Enumera usuários e contas gerenciadas delimitados (20.000 combinados; excedente rejeitado). Consulta exatamente os SIDs Domain Admins e Administrators do domínio verificado, possivelmente fora da OU. Observa memberOf direto e grupo primário Domain Admins apenas. Não conclui ausência de privilégio, não inspeciona grupos aninhados, SIDHistory, privilégios locais, serviços em execução, ACL real de recuperação gMSA, senhas ou cofre. Não solicita segredos nem altera AD. Cobertura não comprovada, dMSA depende de suporte RSAT/servidor. Não publicar dados reais. Validar com responsável e testar dependências antes de propor mudanças. Sem certificação de produção.
 Referências: [Microsoft, contas gerenciadas](https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/group-managed-service-accounts-overview), [Gerenciar gMSA](https://learn.microsoft.com/en-us/windows-server/security/group-managed-service-accounts/getting-started-with-group-managed-service-accounts).
-11.3.3 e 11.3.4 homologadas (30/12/2026).

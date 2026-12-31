@@ -1,4 +1,4 @@
-# Phase 11.3.6 | Access review and recertification
+# Access review and recertification
 
 Version 0.11.0. Review scoped direct AD security group memberships, using an independent principal and reviewer registry and separately provided fictional decision records. Microsoft Entra access review guidance inspires the decision model; this does not use Entra APIs or automate review decisions.
 
@@ -26,4 +26,3 @@ if($r.FailedCount -or $r.TotalCount -eq 0 -or $r.SkippedCount -or $r.Inconclusiv
 Separate approval, Windows RSAT, least-privileged read-only identity, private AuthorizedLab policy and explicit private decision file (empty decisions allowed), DC FQDN and simple OU DN. Read one DC and scoped users; resolve exact configured security group SIDs in verified domain (may be outside OU). Compare direct memberOf DNs; no group expansion, SIDHistory, primary groups, NTFS, ACL, app or session review. Every fresh lab acquisition creates a new snapshot ID; lab is an inventory/proposal demonstration, not a persistent live decision replay engine. Actual decision lifecycle, authentication/signature verification, owner/ticket validation and immutable evidence storage remain unimplemented. Do not publish real records. No AD changes or operational certification.
 
 Microsoft: [Review access](https://learn.microsoft.com/en-us/entra/id-governance/perform-access-review), [Review recommendations](https://learn.microsoft.com/en-us/entra/id-governance/review-recommendations-access-reviews).
-11.3.5 owner accepted; 11.3.6 acceptance pending.

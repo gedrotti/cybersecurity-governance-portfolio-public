@@ -22,7 +22,7 @@ I am seeking international opportunities where I can contribute to security gove
 | Third parties | Vendor tiers and mandatory gates | Even a high overall score cannot compensate for a mandatory failed or unknown gate. |
 | European readiness | NIS2 and DORA cases | I document applicability assumptions and escalation, not a formal compliance conclusion. |
 | AD governance toolkit | Executive report and dashboard; 21 synthetic sources | I explain evidence coverage, risk and treatment priorities without making claims about live AD. |
-| Quality and next steps | 118 Python tests, bilingual site, documented limitations | Offline tests verify fixture behavior, not operating effectiveness. Browser visual validation remains pending. |
+| Quality and next steps | 118 Python tests, bilingual site, documented limitations | Offline tests verify fixture behavior, not operating effectiveness. The portfolio browser checks passed; this does not certify accessibility or operational effectiveness. |
 | Career fit | Governance, IAM/IGA, GRC, risk and assurance | I aim to apply this disciplined approach to authorized real environments. |
 
 ## Evidence snapshot
@@ -36,7 +36,7 @@ I am seeking international opportunities where I can contribute to security gove
 | [Third-party risk](../projects/third-party-risk-assessment/README.md) | 6 suppliers; 3 hold/escalate, 2 conditional, 1 eligible for approval review; none approved | 19 tests |
 | [NIS2](../projects/nis2-compliance-assessment/README.md) | 15 selected checks; 86.67% coverage; 46.15% sample readiness; no actual notifications | 21 tests |
 | [DORA](../projects/dora-compliance-framework/README.md) | 16 checks; 81.25% coverage; 42.31% sample readiness; 4 planned/0 executed resilience tests | 24 tests |
-| [AD toolkit](../ad-identity-governance/evidence/orchestrator/summary.json) | 21 synthetic sources; 1,158 observations; 597 proposals | 1,988 Pester tests recorded historically; not rerun |
+| [AD toolkit](../ad-identity-governance/evidence/orchestrator/summary.json) | 21 synthetic sources; 1,158 observations; 597 proposals | 1,988 native Pester tests passed; [release evidence](../docs/public-release/README.md) |
 | Python total | 7 governance cases (not independent risk populations) | 118 tests |
 
 The ISO, NIS2 and DORA scores are distinct educational measures, not directly comparable legal compliance ratings. Findings and actions across projects must not be added as enterprise-level results. No real access was revoked, supplier approved, incident reported or resilience exercise completed.

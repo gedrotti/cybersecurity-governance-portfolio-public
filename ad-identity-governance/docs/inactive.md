@@ -1,4 +1,4 @@
-# Inactive account audit v0.6.0 — Phase 11.3.1
+# Inactive account audit v0.6.0
 [Português](inactive.pt-BR.md)
 
 ## Scope and method
@@ -21,4 +21,3 @@ Fixture date fixed to 2026-12-30 UTC; 22 fictional accounts. HTML EN/PT, CSV, JS
 ## Authorized lab adapter (not tested on Windows)
 Requires distinct authorization, read-only Windows RSAT, private AuthorizedLab policy with fixtureAsOfDate null, explicit DC FQDN and simple OU DN. Domain confirmed; Get-ADUser reads scoped user accounts only, at most 20,000 (reject overflow), no cross-domain query. One DC, no lastLogon per-DC aggregation, no replication-health or sync-interval verification; positive lastLogonTimestamp is an indicator, missing/zero is unreadable for assessment, unspecified creation timezone is unknown. Inventory always marked incomplete with a separate scope row; no real Pass/Fail or exemption for unverified enabled accounts. Query failures stop rather than publishing partial results. Disabled observed accounts are out of scope. Actual service-account usage, cloud authentication, cached logons, application logs and business context not measured; no claim of production readiness. Do not commit actual identity evidence.
 
-Owner accepted 11.2.4 and 11.3.1 (2026-12-30).

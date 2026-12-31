@@ -2,7 +2,7 @@
 
 # Cybersecurity Risk Dashboard
 
-An offline, reproducible executive dashboard for the fictional Aster Vale Industries. It joins all 17 unvalidated risk hypotheses and corresponding open treatment/evidence actions from Phase 04 by source check. This is a read-only educational snapshot, not an approved enterprise risk register.
+An offline, reproducible executive dashboard for the fictional Aster Vale Industries. It joins all 17 unvalidated risk hypotheses and corresponding open treatment/evidence actions from ISO 27001 Gap Assessment by source check. This is a read-only educational snapshot, not an approved enterprise risk register.
 
 ## Quick start
 
@@ -37,4 +37,4 @@ Critical hypotheses: risk planning, privileged access isolation and backup recov
 
 16 Python unit tests passed; two independent generations were byte-identical. Node.js exercised the actual generated filter script using a minimal DOM contract, including combined filters and reset. A full browser test is supplied but could not run locally because the Chromium executable was unavailable. No claim of browser-rendering certification or live operational use is made.
 
-The supplier-assurance hypothesis R-G15 is a starting input for Phase 06; not a concluded supplier risk rating. Phase 11 privileged AD work remains deferred.
+The supplier-assurance hypothesis R-G15 is a starting input for Third-Party Risk Assessment; not a concluded supplier risk rating. See the separate AD governance toolkit for synthetic identity audits.

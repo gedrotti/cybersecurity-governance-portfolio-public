@@ -1,4 +1,4 @@
-# Phase 11.5.2 | Group Policy governance audit
+# Group Policy governance audit
 `Get-ADGPOAudit.ps1` compares observed GPO metadata with an independently approved GUID-based baseline. It is a read-only governance assessment, not an endpoint compliance or effective policy engine.
 
 ## Run the synthetic case

@@ -4,7 +4,7 @@
 
 These files contain simulated reviewer judgments and evidence labels only. They are NOT actual review approvals or verified removal of real permissions.
 
-The queue is generated from the sibling Phase 02 inventory: 15 active records, including the orphan, and one revoked record excluded. Phase 02 has 8 source findings; cross-role SoD findings map onto both affected grants, so the number of flagged grants differs from the number of findings.
+The queue is generated from the sibling IAM Governance Framework inventory: 15 active records, including the orphan, and one revoked record excluded. IAM Governance Framework has 8 source findings; cross-role SoD findings map onto both affected grants, so the number of flagged grants differs from the number of findings.
 
 Decision fields: snapshot ID (exact queue digest), assignment ID, expected reviewer code, decision (RETAIN / REVOKE / INVESTIGATE), ISO date, manager confirmation (yes for retention), rationale. Leave unreviewed template decisions blank or omit them; they remain pending. The owner mappings are synthetic labels declared in code.
 

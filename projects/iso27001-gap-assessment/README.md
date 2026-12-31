@@ -4,7 +4,7 @@
 
 ## Executive summary
 
-Aster Vale Industries (AVI), the fictional multinational introduced in Phase 02, needs a prioritised information security management system (ISMS) improvement plan. This original educational assessment covers a selected set of 20 thematic checks linked to ISO/IEC 27001:2022, its 2024 climate amendment and Annex A control themes. It is not a full clause-by-clause audit, reproduces no licensed control text, and does not establish ISO conformity or certification.
+Aster Vale Industries (AVI), the fictional multinational introduced in IAM Governance Framework, needs a prioritised information security management system (ISMS) improvement plan. This original educational assessment covers a selected set of 20 thematic checks linked to ISO/IEC 27001:2022, its 2024 climate amendment and Annex A control themes. It is not a full clause-by-clause audit, reproduces no licensed control text, and does not establish ISO conformity or certification.
 
 ## Scope and references
 
@@ -17,7 +17,7 @@ Official primary references: [ISO/IEC 27001:2022](https://www.iso.org/standard/2
 * [Assessment matrix](data/assessment.csv): 20 original criteria, applicability reasons, evidence, owner, severity estimate, treatment and closure criterion.
 * [Evidence register](data/evidence.csv): explicitly synthetic scenarios or existing offline artifacts, never real employer records.
 * [Methodology and scope](docs/methodology.md): scoring, priority, applicability and validation rules.
-* [Generated results](reports/README.md): sample summary, remediation plan, limited Annex A applicability register and Phase 05 risk seed.
+* [Generated results](reports/README.md): sample summary, remediation plan, limited Annex A applicability register and Cybersecurity Risk Dashboard risk seed.
 * [Scoring engine](src/assess.py) and [tests](tests/test_assess.py): standard-library Python, deterministic output.
 
 ## Reproduce
@@ -29,8 +29,8 @@ python3 src/assess.py --out work-results
 python3 -m unittest discover -s tests -v
 ```
 
-Use a new output directory per run. The model computes a sample maturity index and evidence coverage separately. Unassessed controls are unknown, not zero; exclusions are not counted as successful controls. Priority is based on explicitly assumed likelihood and impact, not maturity or a measured incident probability. Risk seeds are hypotheses for Phase 05, not approved residual risks.
+Use a new output directory per run. The model computes a sample maturity index and evidence coverage separately. Unassessed controls are unknown, not zero; exclusions are not counted as successful controls. Priority is based on explicitly assumed likelihood and impact, not maturity or a measured incident probability. Risk seeds are hypotheses for Cybersecurity Risk Dashboard, not approved residual risks.
 
 ## Acceptance boundaries
 
-An item rated 3 has repeated operating evidence within the invented scenario only. Scores reflect the supplied case facts, not verified AVI operations. Previous Phase 02 and 03 artefacts support design and offline sample testing, not live control operation. Formal ISMS audit, complete SoA, climate determination, approvals and operational remediation remain out of scope or pending. Owner review and merge are pending.
+An item rated 3 has repeated operating evidence within the invented scenario only. Scores reflect the supplied case facts, not verified AVI operations. Previous IAM Governance Framework and Access Review Automation artefacts support design and offline sample testing, not live control operation. Formal ISMS audit, complete SoA, climate determination, approvals and operational remediation remain out of scope or pending.

@@ -1,4 +1,4 @@
-# Phase 11.3.5 | Identity lifecycle audit
+# Identity lifecycle audit
 
 Version 0.10.0. Reconcile independent authorized HR lifecycle records and AD user inventory. This is an audit, not a provisioning workflow. Microsoft Entra lifecycle guidance describes Joiner, Mover and Leaver stages; this project uses that conceptual model for on-premises AD, not the Entra product or its APIs.
 
@@ -26,4 +26,3 @@ if($r.FailedCount -or $r.TotalCount -eq 0 -or $r.SkippedCount -or $r.Inconclusiv
 Separate approval, Windows RSAT, least-privileged read-only identity, independent private AuthorizedLab registry, explicit DC FQDN and simple OU DN. Read a single DC and scoped users only (20,000 cap); validate domain/SID/OU, inspect employeeID, department, immediate OU and direct memberOf DNs in verified domain; limit group evidence to 500 and always mark incomplete. No actual HR/IGA API, automated joining/binding, group expansion, account state change, ticket/session revocation, replication or timing history. The latest approved event is represented, not an event log; no multi-event processing and no evidence of when changes happened. Real data must not be committed; review with HR and access owner before approved treatment. No production readiness assertion.
 
 Microsoft: [Lifecycle workflows](https://learn.microsoft.com/en-us/entra/id-governance/what-are-lifecycle-workflows), [employee lifecycle deployment](https://learn.microsoft.com/en-us/entra/architecture/governance-deployment-employee-lifecycle).
-11.3.4 and 11.3.5 owner accepted (2026-12-30).

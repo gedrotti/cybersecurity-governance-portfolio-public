@@ -20,7 +20,7 @@ Estudo da subsidiária automotiva europeia fictícia da AVI, NACE Rev. 2 divisã
 | Críticas / altas / médias | 3 / 9 / 1 |
 | Cenários / notificações reais | 3 / 0 |
 
-Fases 04–06 fornecem referências fictícias, não eficácia real; suportado é evidência limitada da amostra. Nota não é percentual de conformidade legal.
+Avaliações ISO 27001, riscos e terceiros fornecem referências fictícias, não eficácia real; suportado é evidência limitada da amostra. Nota não é percentual de conformidade legal.
 
 ## Reprodução
 

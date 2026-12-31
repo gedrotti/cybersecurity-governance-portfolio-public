@@ -1,4 +1,4 @@
-# Auditoria de contas órfãs v0.7.0 — Fase 11.3.2
+# Auditoria de contas órfãs v0.7.0
 [English](orphan.md)
 
 ## Objetivo e evidência
@@ -32,4 +32,3 @@ if($r.FailedCount -or $r.TotalCount -eq 0){throw 'Test gate failed'}
 ## Coletor autorizado de laboratório
 Autorização separada, identidade Windows RSAT somente leitura, política privada AuthorizedLab com cadastro independente, FQDN do DC e DN simples de OU explícita. Um único DC, objetos de usuário no escopo (limite 20.000, excesso rejeitado), DNs de gestores não vazios resolvidos apenas entre objetos capturados. Sem consulta externa ao RH ou outros domínios. Atributos vazios/ilegíveis ficam desconhecidos; contas habilitadas de laboratório ficam Unknown pela completude não verificada; desabilitadas N/A. Falhas de coleta interrompem. Não gravar dados reais no portfólio. Sem teste real Windows/RSAT/AD ou garantia operacional.
 
-11.3.1 e 11.3.2 homologadas (30/12/2026).

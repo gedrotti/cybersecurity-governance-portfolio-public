@@ -1,6 +1,6 @@
 # 11.4.4 — Group ownership audit
 
-Version 0.15.0. Synthetic and mocked validation; owner acceptance pending.
+Version 0.15.0. Synthetic and mocked validation.
 
 ## Purpose
 Identify missing, disabled, unresolved or inconsistent group owners in security and distribution groups. Microsoft documents managedBy as a DN referring to the managing object; users or groups may be assigned. This portfolio's illustrative policy requires an enabled individual with independently recorded ownership. Group and nonhuman owners are review findings, not inherently invalid Microsoft configurations. managedBy does not establish delegated membership modification rights or business accountability.

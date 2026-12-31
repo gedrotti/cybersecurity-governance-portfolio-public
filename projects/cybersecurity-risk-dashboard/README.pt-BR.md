@@ -2,7 +2,7 @@
 
 # Painel de Riscos de Cibersegurança
 
-Painel executivo offline reproduzível da AVI fictícia. Consolida as 17 hipóteses não validadas e respectivas ações abertas da Fase 04 pelo identificador da verificação. Não é registro empresarial aprovado.
+Painel executivo offline reproduzível da AVI fictícia. Consolida as 17 hipóteses não validadas e respectivas ações abertas da Avaliação ISO 27001 pelo identificador da verificação. Não é registro empresarial aprovado.
 
 ## Uso
 
@@ -33,7 +33,7 @@ Hipóteses críticas: planejamento de riscos, isolamento de privilégios e garan
 
 [Metodologia](docs/methodology.pt-BR.md), [registro CSV](reports/sample/risk_register.csv), [métricas JSON](reports/sample/summary.json).
 
-16 testes Python aprovados, duas gerações idênticas byte a byte; Node.js testou filtros, combinações e reset com contrato mínimo DOM. Chromium indisponível para teste real. Sem certificação visual ou uso operacional. R-G15 alimenta Fase 06 como hipótese; Fase 11 de AD permanece futura.
+16 testes Python aprovados, duas gerações idênticas byte a byte; Node.js testou filtros, combinações e reset com contrato mínimo DOM. Chromium indisponível para teste real. Sem certificação visual ou uso operacional. R-G15 alimenta Avaliação de Terceiros como hipótese; O toolkit AD separado demonstra auditorias fictícias de identidade.
 
 ## Reprodução da localização
 

@@ -14,4 +14,4 @@ Dez questões originais: governança, IAM, incidentes, continuidade, vulnerabili
 
 Limites sobre valores não arredondados, flags desconhecidas e falhas separadas. Toda resposta não Pass gera ação, dono, evidência de encerramento. Revisão crítica 90 dias, alta 180, padrão 365 e após mudanças materiais, incidentes, subcontratados ou dados. Sem agendamento.
 
-R-G15 da Fase 05 é hipótese não validada, permanece aberta. NIS2/DORA podem reutilizar metodologia/evidências com avaliação legal separada. [NIST SP 800-161 Rev. 1 Update 1](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final), [NIST SP 1326](https://csrc.nist.gov/pubs/sp/1326/final); pesos, limites e perguntas são próprios.
+R-G15 da Painel de Riscos é hipótese não validada, permanece aberta. NIS2/DORA podem reutilizar metodologia/evidências com avaliação legal separada. [NIST SP 800-161 Rev. 1 Update 1](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final), [NIST SP 1326](https://csrc.nist.gov/pubs/sp/1326/final); pesos, limites e perguntas são próprios.

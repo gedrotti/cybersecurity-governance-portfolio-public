@@ -1,6 +1,6 @@
 # 11.4.6 — NTFS permissions audit
 
-Version 0.17.0. Synthetic and mocked validation; owner acceptance pending.
+Version 0.17.0. Synthetic and mocked validation.
 
 ## Purpose
 Compare observed folder DACL (discretionary ACL) structure and individual ACEs (access control entries) with an independently approved folder-to-department policy. Report potential cross-department grants (e.g., HR group on Finance folder), overly broad principals, user-direct grants, disabled identities, verified missing SIDs, unresolved SIDs, rights above the allowed bitmask, unexpected owners, inheritance protection and noncanonical ordering. A null DACL is treated as critical; an empty DACL is a separate availability review. Deny is a review item, not proof of effective denial. References: [Microsoft null vs empty DACL](https://learn.microsoft.com/en-us/windows/win32/secauthz/null-dacls-and-empty-dacls), [ACE order](https://learn.microsoft.com/en-us/windows/win32/secauthz/order-of-aces-in-a-dacl), [FileSystemRights](https://learn.microsoft.com/dotnet/api/system.security.accesscontrol.filesystemrights).

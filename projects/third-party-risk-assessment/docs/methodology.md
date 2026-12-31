@@ -18,6 +18,6 @@ Evaluate unrounded values for decisions. Unknown and failed gates are separate f
 
 ## Source and next phases
 
-Parent R-G15 is an unvalidated supply-chain hypothesis from Phase 05. No update to its status is made. Future NIS2 and DORA projects may reuse supplier evidence, but must separately determine legal scope and applicability.
+Parent R-G15 is an unvalidated supply-chain hypothesis from Cybersecurity Risk Dashboard. No update to its status is made. The NIS2 and DORA projects can reuse supplier evidence, but must separately determine legal scope and applicability.
 
 References: [NIST SP 800-161 Rev. 1 Update 1](https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final) for supply-chain risk management; [NIST SP 1326](https://csrc.nist.gov/pubs/sp/1326/final) for due diligence. Thresholds, weights, questionnaire and tier labels are original project choices rather than mandated scoring.

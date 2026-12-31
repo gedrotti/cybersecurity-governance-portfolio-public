@@ -1,4 +1,4 @@
-# Auditoria de contas privilegiadas v0.2.0 — Fase 11.2.1
+# Auditoria de contas privilegiadas v0.2.0
 [English](privilege.md)
 
 ## Objetivo e política

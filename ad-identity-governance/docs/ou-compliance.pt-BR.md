@@ -1,6 +1,6 @@
 # 11.4.5 — Auditoria de classificação em OUs
 
-Versão 0.16.0. Validação fictícia e simulada; aceite pendente.
+Versão 0.16.0. Validação fictícia e simulada.
 
 ## Objetivo
 Comparar o local imediato de um objeto com classificação independente e posicionamento aprovado. A política ilustrativa separa Financeiro, RH, TI, contas ADM0/1/2, contas de serviço (incluindo MSA/gMSA), usuários desativados, estações, servidores, controladores de domínio e grupos de segurança/distribuição. No AD DS as OUs permitem delegação administrativa. A Microsoft distingue os contêineres padrão Users e Computers das OUs, que podem receber vínculos diretos de GPO. O desenho de OUs e os nomes ADM são exemplos, não convenções obrigatórias da Microsoft.

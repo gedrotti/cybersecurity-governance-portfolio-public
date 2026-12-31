@@ -78,6 +78,8 @@ The 21 evidence/marker pairs, module fingerprints and derived aggregates were in
 | Markdown relative links | 431 checked, zero missing |
 | Website and evidence index GitHub links | 37 checked, zero missing; 35 pinned file hashes match current source versions |
 | Offline JavaScript | Website 13/13; EN and PT-BR risk-dashboard filter checks passed |
-| Visual browser testing | Not rerun; Chromium executable unavailable |
+| Visual browser testing (historical snapshot) | Not rerun at that time; Chromium executable unavailable |
+
+See [public-edition verification](public-release/README.md) for subsequent successful native Chromium and Pester execution.
 
 Historical validations preserved source artifacts. This public edition has redacted internal log prefixes and updated navigation; original evidence is retained separately. Report files are HTML/CSV/JSON or Markdown as listed; full ZIP outputs and reports generated only at runtime are not represented as checked-in deliverables.

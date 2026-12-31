@@ -1,6 +1,6 @@
 # 11.4.6 — Auditoria de permissões NTFS
 
-Versão 0.17.0. Validação fictícia e simulada; aceite pendente.
+Versão 0.17.0. Validação fictícia e simulada.
 
 ## Objetivo
 Comparar a estrutura observada de DACL (ACL discricionária) e ACEs (entradas de controle de acesso) com política independente aprovada para cada pasta e departamento. Sinalizar concessões entre departamentos (ex.: grupo do RH na pasta Financeiro), identidades abrangentes, atribuições diretas a usuários, contas desativadas, SIDs comprovadamente ausentes, SIDs não resolvidos, direitos acima da máscara permitida, proprietário inesperado, proteção de herança e ordem não canônica. DACL nula é crítica; DACL vazia é revisão distinta de disponibilidade. Deny exige revisão, não comprova negação efetiva. Referências: [Microsoft, DACL nula e vazia](https://learn.microsoft.com/pt-br/windows/win32/secauthz/null-dacls-and-empty-dacls), [ordem de ACEs](https://learn.microsoft.com/pt-br/windows/win32/secauthz/order-of-aces-in-a-dacl), [FileSystemRights](https://learn.microsoft.com/dotnet/api/system.security.accesscontrol.filesystemrights).

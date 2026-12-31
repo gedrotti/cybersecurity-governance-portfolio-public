@@ -4,9 +4,9 @@
 
 ## Business problem
 
-Aster Vale Industries, the fictional company defined in Phase 02, needs an auditable review process for application entitlements. A risk finding helps prioritize a review but does not replace a business decision or prove that remediation was completed.
+Aster Vale Industries, the fictional company defined in IAM Governance Framework, needs an auditable review process for application entitlements. A risk finding helps prioritize a review but does not replace a business decision or prove that remediation was completed.
 
-This offline Python 3.10+ tool reuses the Phase 02 synthetic role catalog, identity inventory, grants, SoD rules and validator directly. No production connectors, credentials, employer data, external access changes or dependencies are required.
+This offline Python 3.10+ tool reuses the IAM Governance Framework synthetic role catalog, identity inventory, grants, SoD rules and validator directly. No production connectors, credentials, employer data, external access changes or dependencies are required.
 
 ## Workflow
 
@@ -20,7 +20,7 @@ This offline Python 3.10+ tool reuses the Phase 02 synthetic role catalog, ident
 
 ## Run the demonstration
 
-From this project directory (Phase 02 must exist alongside it):
+From this project directory (IAM Governance Framework must exist alongside it):
 
 ```sh
 python3 src/review.py queue --out work-queue
@@ -32,8 +32,8 @@ Choose new output directories for each run. The queue command writes a blank dec
 
 ## Control boundaries
 
-Fixed reference date 2026-12-29; simulated evaluation 2027-01-05. Review deadline is 10 weekdays from snapshot (illustrative, no holiday calendar). It is only the reviewer response target; critical access issues must be escalated immediately per Phase 02. Remediation SLAs and actual completion timestamps are not calculated by this demonstration. Decisions and closure records are fictional; reviewer identity labels and attestations cannot prove actual authentication, authorization, business need, revocation or independence. The tool creates instructions and records, never executes a change. It does not implement exception approval, PAM activation, live IdP integrations, or production-grade storage.
+Fixed reference date 2026-12-29; simulated evaluation 2027-01-05. Review deadline is 10 weekdays from snapshot (illustrative, no holiday calendar). It is only the reviewer response target; critical access issues must be escalated immediately per IAM Governance Framework. Remediation SLAs and actual completion timestamps are not calculated by this demonstration. Decisions and closure records are fictional; reviewer identity labels and attestations cannot prove actual authentication, authorization, business need, revocation or independence. The tool creates instructions and records, never executes a change. It does not implement exception approval, PAM activation, live IdP integrations, or production-grade storage.
 
 ## Acceptance
 
-Reproducible queue and review evaluation, explicit decisions, fail-closed validation of invalid records, actionable exception register, metrics separating decision coverage from verified simulated remediation, tests, and owner review before merge/public release.
+Reproducible queue and review evaluation, explicit decisions, fail-closed validation of invalid records, actionable exception register, metrics separating decision coverage from verified simulated remediation, tests,.

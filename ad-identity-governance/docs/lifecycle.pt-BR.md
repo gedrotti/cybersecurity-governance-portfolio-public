@@ -1,4 +1,4 @@
-# Fase 11.3.5 | Auditoria do ciclo de vida de identidades
+# Auditoria do ciclo de vida de identidades
 
 Versão 0.10.0. Reconcilia registros independentes de RH autorizados com usuários AD. Trata-se de auditoria, não fluxo de provisionamento. A orientação sobre Joiner, Mover e Leaver da Microsoft Entra inspira o modelo conceitual; não usa produto nem APIs Entra.
 
@@ -26,4 +26,3 @@ if($r.FailedCount -or $r.TotalCount -eq 0 -or $r.SkippedCount -or $r.Inconclusiv
 Autorização separada, Windows RSAT, identidade de leitura com privilégio mínimo, cadastro independente privado AuthorizedLab, FQDN de um DC e DN de OU simples explícito. Consulta um DC e usuários delimitados (20.000 no máximo), valida domínio/SID/OU, lê employeeID, departamento, OU imediata e memberOf direto no domínio verificado; limita evidência a 500 grupos e marca sempre incompleta. Sem API real de RH/IGA, vínculo automático, expansão de grupos, alteração de contas, revogação de sessões/tickets, replicação ou histórico de mudanças. Representa o último evento aprovado, não trilha histórica ou eventos múltiplos. Não publicar dados reais; confirmar com RH e responsáveis antes de tratamento aprovado. Sem homologação de produção.
 
 Microsoft: [Lifecycle workflows](https://learn.microsoft.com/en-us/entra/id-governance/what-are-lifecycle-workflows), [implantação do ciclo de vida](https://learn.microsoft.com/en-us/entra/architecture/governance-deployment-employee-lifecycle).
-11.3.4 e 11.3.5 homologadas (30/12/2026).

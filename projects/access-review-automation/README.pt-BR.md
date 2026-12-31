@@ -4,7 +4,7 @@
 
 ## Problema
 
-AVI necessita de revisão auditável de acessos a aplicações. Achados priorizam, mas não substituem decisão de negócio nem comprovam tratamento. Ferramenta offline Python 3.10+ reutiliza catálogo, inventário, concessões, SoD e verificador da Fase 02; sem conectores reais, credenciais, dados de empresas, alterações externas ou dependências.
+AVI necessita de revisão auditável de acessos a aplicações. Achados priorizam, mas não substituem decisão de negócio nem comprovam tratamento. Ferramenta offline Python 3.10+ reutiliza catálogo, inventário, concessões, SoD e verificador da Governança IAM; sem conectores reais, credenciais, dados de empresas, alterações externas ou dependências.
 
 ## Fluxo
 
@@ -18,7 +18,7 @@ AVI necessita de revisão auditável de acessos a aplicações. Achados prioriza
 
 ## Reprodução
 
-Da pasta do projeto, com Fase 02 ao lado:
+Da pasta do projeto, com Governança IAM ao lado:
 
 ```sh
 python3 src/review.py queue --out work-queue
@@ -30,8 +30,8 @@ Use diretórios novos. A fila gera modelo de decisão vazio; preencha explicitam
 
 ## Limites
 
-Snapshot 29/12/2026, avaliação simulada 05/01/2027; prazo de resposta 10 dias úteis (sem feriados). Questões críticas exigem escalação imediata conforme Fase 02. SLAs de tratamento e conclusão real não são calculados. Identificadores e atestações fictícios não comprovam autenticação, autorização, necessidade, remoção ou independência. Não há exceções aprovadas, ativação PAM, integração IdP ou armazenamento de produção.
+Snapshot 29/12/2026, avaliação simulada 05/01/2027; prazo de resposta 10 dias úteis (sem feriados). Questões críticas exigem escalação imediata conforme Governança IAM. SLAs de tratamento e conclusão real não são calculados. Identificadores e atestações fictícios não comprovam autenticação, autorização, necessidade, remoção ou independência. Não há exceções aprovadas, ativação PAM, integração IdP ou armazenamento de produção.
 
 ## Aceitação
 
-Fila e avaliação reproduzíveis, decisões explícitas, rejeição segura de registros inválidos, ações e métricas separando decisão de tratamento simulado verificado, testes e aprovação antes do merge/publicação.
+Fila e avaliação reproduzíveis, decisões explícitas, rejeição segura de registros inválidos, ações e métricas separando decisão de tratamento simulado verificado, com testes.

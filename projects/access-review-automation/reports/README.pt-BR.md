@@ -2,7 +2,7 @@
 
 # Evidências de revisão
 
-Artefatos gerados offline com dados Fase 02 e decisões inventadas; rastreabilidade do processo, não acessos ou tratamento reais.
+Artefatos gerados offline com dados Governança IAM e decisões inventadas; rastreabilidade do processo, não acessos ou tratamento reais.
 
 * review_queue.csv: uma linha por ativo, revisor, prioridade, prazo e flags.
 * action_register.csv: decisão e status de verificação sintética por concessão.

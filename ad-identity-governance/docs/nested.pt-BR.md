@@ -1,4 +1,4 @@
-# Auditoria de grupos aninhados v0.3.0 — Fase 11.2.2
+# Auditoria de grupos aninhados v0.3.0
 [English](nested.md)
 
 ## Escopo
@@ -30,4 +30,4 @@ Violações observadas prevalecem sobre evidências inconclusivas. Limites padr�
 ## Adaptador de laboratório, não validado em Windows
 Autorização separada obrigatória antes de executar o adaptador opcional somente leitura. Usar política privada aprovada (AuthorizedLab), DC FQDN no domínio, OU explícita, Windows RSAT, identidade de leitura com menor privilégio e AuthorizeLabRead. Verifica domínio retornado, inventaria grupos e usuários da subárvore OU e consulta adicionalmente somente SIDs explícitos mapeados. Traduz associações diretas e primaryGroupID dentro do inventário capturado, sem consulta recursiva entre domínios. Vínculos fora do escopo ou não legíveis não comprovam completude; todas as contas e grupos coletados em laboratório permanecem marcados incompletos. Erro de leitura interrompe execução. Limites de 5.000 grupos e 20.000 contas. O parâmetro confirma intenção do operador, não comprova autorização organizacional. Sem produção, credenciais, escrita no AD ou tarefas recorrentes.
 
-Coleta simulada validada; Windows/RSAT e diretório reais não testados. HTML verificado estruturalmente, sem revisão visual no navegador. Testes de regressão da fundação e contas privilegiadas executados. Homologado pelo proprietário em 29/12/2026.
+Coleta simulada validada; Windows/RSAT e diretório reais não testados. HTML verificado estruturalmente, sem revisão visual no navegador. Testes de regressão da fundação e contas privilegiadas executados.
