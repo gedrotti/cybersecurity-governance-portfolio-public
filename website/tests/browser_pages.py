@@ -18,6 +18,10 @@ with TemporaryDirectory() as d, sync_playwright() as pw:
     home = (root / "index.html").as_uri()
     page.goto(home)
     assert page.locator(".project:visible").count() == 7
+    assert page.locator(".highlight:visible").count() == 3
+    preview=page.locator(".hero-preview img")
+    assert preview.evaluate("(i)=>i.complete && i.naturalWidth>0")
+    preview_src=preview.get_attribute("src")
     page.locator("#lang").click()
     assert page.locator("html").get_attribute("lang") == "pt-BR"
     page.locator('[data-filter="identity"]').click()
@@ -33,6 +37,6 @@ with TemporaryDirectory() as d, sync_playwright() as pw:
         assert page.url == (root / path).as_uri() and len(page.locator("body").inner_text()) > 100, path
         print("PASS direct report navigation:", path)
     assert not errors, errors
-    assert all(x.startswith("file:") for x in requests), requests
+    assert all(x.startswith("file:") or x==preview_src for x in requests), requests
     print("PASS homepage language, filters, responsive layout, six report links and no external runtime requests")
     browser.close()

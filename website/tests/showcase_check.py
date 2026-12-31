@@ -1,5 +1,5 @@
 """Offline evidence contract for the recruiter entry point; no network or AD required."""
-import json, re
+import base64, json, re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -89,7 +89,11 @@ check('Seven bilingual sample result claims match committed JSON',
 check('IDs unique and in-page links resolve',len(site.ids)==len(set(site.ids)) and all(d['href'][1:] in site.ids for _,d in site.anchors if d.get('href','').startswith('#')))
 check('First primary CTA reaches featured deliverables directly',re.search(r'class="cta" href="#deliverables"',source) is not None)
 check('HTML download and access limitations stated in both languages','Download raw file' in source and 'public edition on GitHub' in source and 'edição pública no GitHub' in source)
-check('Noindex retained and no automatic external resources',any(d.get('name')=='robots' and d.get('content')=='noindex,nofollow,noarchive' for d in site.meta) and not re.search(r'<(?:script|img|iframe|link)\b[^>]*(?:src|href)=|<form\b|\b(?:fetch|XMLHttpRequest|sendBeacon|localStorage)\s*[.(]',source,re.I))
+preview='data:image/svg+xml;base64,'+base64.b64encode((ROOT/'docs/case-studies/visuals/risk-dashboard.svg').read_bytes()).decode()
+images=re.findall(r'<img\b[^>]*>',source)
+check('Single verified dashboard image; three bilingual highlights',(len(images)==1 and f'src="{preview}"' in images[0] and source.count('class="highlight"')==3 and all(x in source for x in ('11 of 17 hypotheses','11 das 17 hipóteses','3 of 6 suppliers','3 dos 6 fornecedores'))))
+no_image=source.replace(images[0],'')
+check('Noindex retained and no automatic external resources',any(d.get('name')=='robots' and d.get('content')=='noindex,nofollow,noarchive' for d in site.meta) and not re.search(r'<(?:script|img|iframe|link)\b[^>]*(?:src|href)=|<form\b|\b(?:fetch|XMLHttpRequest|sendBeacon|localStorage)\s*[.(]',no_image,re.I))
 docs=[ROOT/'README.md',ROOT/'README.pt-BR.md',ROOT/'website/README.md',ROOT/'website/README.pt-BR.md']
 count=0
 for md in docs:
@@ -101,6 +105,15 @@ for md in docs[:2]:
     assert {'website/index.html','docs/deliverables-manifest.json',AD+'executive-report/demo/executive.en.html',AD+'executive-report/demo/executive.pt-BR.html',AD+'governance-dashboard/demo/dashboard.en.html',AD+'governance-dashboard/demo/dashboard.pt-BR.html'}<=links
     for slug in PROJECTS:
         assert len([u for u in links if u.startswith('projects/'+slug+'/')])>=3,slug
+risk=json.loads((ROOT/'projects/cybersecurity-risk-dashboard/reports/sample/summary.json').read_text())
+supplier=json.loads((ROOT/'projects/third-party-risk-assessment/reports/sample/summary.json').read_text())
+assert risk['synthetic'] and risk['high_critical']==11 and risk['total']==17 and risk['approved_risks']==0
+assert supplier['synthetic'] and supplier['recommendations']['Hold / escalate']==3 and supplier['suppliers']==6 and supplier['approved_suppliers']==0
+for md,heading in zip(docs[:2],('## Three highlights','## Três destaques')):
+    content=md.read_text()
+    assert heading in content and content.index(heading)<content.index('docs/case-studies/visuals/risk-dashboard.svg')
+    assert 'https://gedrotti.github.io/cybersecurity-governance-portfolio-public/projects/cybersecurity-risk-dashboard/reports/sample/dashboard' in content
+check('Opening decisions match risk and supplier JSON and both READMEs link the live dashboard',True)
 check('Both root READMEs expose eight project areas and direct outputs',True)
 check('Standalone presentation keeps valid prior links and new showcase footer',sum('data-pt-href' in d for _,d in site.anchors)==8 and any(d.get('href')==REPO+BRANCH+'README.md' and d.get('data-pt-href')==REPO+BRANCH+'README.pt-BR.md' for _,d in site.anchors))
 print(f'{passed} showcase checks passed; offline static/evidence contract, not browser certification.')

@@ -44,8 +44,8 @@
   "files": [
     {
       "path": ".github/workflows/validate.yml",
-      "sha": "a8acff72884c6b255412a7a945fc723b96ab0f40",
-      "size": 2883,
+      "sha": "37a18b8682de9b8fdf645f38ef09e5c764759d63",
+      "size": 2913,
       "mode": "100644"
     },
     {
@@ -74,14 +74,14 @@
     },
     {
       "path": "README.md",
-      "sha": "4a10292d0ea7774426011580b01ff2eafb646898",
-      "size": 7017,
+      "sha": "79fd455457d34cf92dd0abbc683cbf540185c2d8",
+      "size": 7590,
       "mode": "100644"
     },
     {
       "path": "README.pt-BR.md",
-      "sha": "c89bbade1c728ccaaeaa66876bd42dd7ccf1345b",
-      "size": 7699,
+      "sha": "888759e79f4ff24e6560919ccc413a63df9c275e",
+      "size": 8324,
       "mode": "100644"
     },
     {
@@ -2858,14 +2858,14 @@
     },
     {
       "path": "website/README.md",
-      "sha": "9873e829757b6d951cf05cfce80ffbc04dc5d371",
-      "size": 2495,
+      "sha": "0515651de373ab1d7d3776d754f33ca1b3252f67",
+      "size": 2447,
       "mode": "100644"
     },
     {
       "path": "website/README.pt-BR.md",
-      "sha": "3492e6ec6b71b92ed7d7327f15958f0b1213285a",
-      "size": 2547,
+      "sha": "3ec120b08f9eb121c2711527c890dd43cd3f265f",
+      "size": 2522,
       "mode": "100644"
     },
     {
@@ -2876,8 +2876,8 @@
     },
     {
       "path": "website/index.html",
-      "sha": "b1cc1e5e9ef1c6fd49ef954c7133b1dae7e4df9f",
-      "size": 31683,
+      "sha": "fa7ee529e94c54f7e499007a9da700f50c3cd20c",
+      "size": 39958,
       "mode": "100644"
     },
     {
@@ -2888,32 +2888,32 @@
     },
     {
       "path": "website/tests/browser_check.py",
-      "sha": "22858f3360f47a912baea72ba6dd632cd9d1e9cf",
-      "size": 3754,
+      "sha": "1bf17494f832a2bcfb817fb1094af09841615b30",
+      "size": 4266,
       "mode": "100644"
     },
     {
       "path": "website/tests/browser_pages.py",
-      "sha": "da4dd2a0962902761173229c14318d143202776d",
-      "size": 1870,
+      "sha": "2df1f8d0d28e2617b67322d623f4d7acc66d5ec6",
+      "size": 2105,
       "mode": "100644"
     },
     {
       "path": "website/tests/check.js",
-      "sha": "6d5c96a4c0c91c8e485d99009035b49bb3ed787d",
-      "size": 4758,
+      "sha": "e1c213d25a2d46e2bbcaa3fdedab55f2bfee6101",
+      "size": 5431,
       "mode": "100644"
     },
     {
       "path": "website/tests/check_pages.py",
-      "sha": "3cca47501ab768196fa2c2c47129537d84bc668e",
-      "size": 3110,
+      "sha": "ea540b619c179458828648788cdc2e1b22d0182c",
+      "size": 3511,
       "mode": "100644"
     },
     {
       "path": "website/tests/showcase_check.py",
-      "sha": "4aa523d65c962d97f0008808d66f31b2db38f57a",
-      "size": 7946,
+      "sha": "7ff59acc05870eb018d0135a72328d5abe3a617b",
+      "size": 9399,
       "mode": "100644"
     },
     {
