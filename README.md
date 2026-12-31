@@ -48,7 +48,7 @@ PowerShell toolkit for identity and access governance, audit evidence, risk rank
 
 ## Reproduce and verify
 
-Each project README contains execution and test instructions. The [deliverables validation](docs/deliverables-inventory.md) recorded 118 Python tests, 13 website JavaScript checks and 10 tests of the independent AD Python reference. Historical logs record 1,988 Pester tests; they were not rerun during that validation. The Python reference does not replace Pester.
+Each project README contains execution and test instructions. The [deliverables validation](docs/deliverables-inventory.md) recorded 118 Python tests, 13 website JavaScript checks and 10 tests of the independent AD Python reference. In the [public-edition GitHub Actions run](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53010998129) on 2026-12-31, **1,988 native Pester tests passed (zero failures), 90 PowerShell files passed parsing, 189 portable checks passed and 19 native Chromium checks passed**. Pester ran on a hosted Linux runner with an isolated network namespace. No real AD was accessed.
 
 [Evidence index](career/README.md) · [Integrity manifest](docs/deliverables-manifest.json) · [Technical documentation](docs/README.md) · [Roadmap](ROADMAP.md) · [Contribution guide](CONTRIBUTING.md)
 

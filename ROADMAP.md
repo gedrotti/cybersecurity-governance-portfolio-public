@@ -23,7 +23,7 @@ Projects advance only after their acceptance criteria are evidenced. No dates or
 | 11.10 | Project showcase | Bilingual navigation and direct evidence | Showcase accepted; browser review pending |
 | 11.11 | Case studies and visual evidence | Reproducible charts and source traceability | [Case studies](docs/case-studies/README.md) accepted |
 | 11.12 | International review | Consistent English/Portuguese positioning and evidence | International review accepted |
-| 11.13 | Release readiness | Consolidated release candidate, security/history and access review, owner authorization | Owner accepted preparation and authorized separate public edition; native and external access verification pending |
+| 11.13 | Release readiness | Consolidated release candidate, security/history and access review, owner authorization | Owner accepted preparation and authorized separate public edition; native tests passed. Anonymous access is checked separately when the edition is released |
 
 ## Release gates
 

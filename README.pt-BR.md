@@ -48,7 +48,7 @@ Toolkit PowerShell para auditoria e governança de identidades, controles de ace
 
 ## Como reproduzir e verificar
 
-Consulte as instruções de execução e os testes nos READMEs de cada projeto. A [validação dos entregáveis](docs/deliverables-inventory.pt-BR.md) registrou 118 testes Python, 13 verificações JavaScript do site e 10 testes da referência Python independente do AD. Os 1.988 testes Pester constam em registros históricos; não foram reexecutados nessa fase. A verificação da referência Python não substitui Pester.
+Consulte as instruções de execução e os testes nos READMEs de cada projeto. A [validação dos entregáveis](docs/deliverables-inventory.pt-BR.md) registrou 118 testes Python, 13 verificações JavaScript do site e 10 testes da referência Python independente do AD. Na [execução do GitHub Actions da edição pública](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53010998129) em 31/12/2026, **1.988 testes Pester nativos passaram (zero falhas), 90 arquivos PowerShell passaram na análise sintática, 189 verificações portáveis e 19 verificações em Chromium real passaram**. O Pester foi executado em Linux hospedado, com rede isolada. Nenhum AD real foi acessado.
 
 [Índice de evidências](career/README.pt-BR.md) · [Manifesto de integridade](docs/deliverables-manifest.json) · [Documentação técnica](docs/README.pt-BR.md) · [Roadmap](ROADMAP.pt-BR.md) · [Contribuição](CONTRIBUTING.pt-BR.md)
 

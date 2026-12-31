@@ -68,26 +68,26 @@
     },
     {
       "path": "README.md",
-      "sha": "af508b042744b8588a68c1eba9ee227351961f1d",
-      "size": 6457,
+      "sha": "43215e5a43cbf573e82abc605fda3453fabf0baf",
+      "size": 6730,
       "mode": "100644"
     },
     {
       "path": "README.pt-BR.md",
-      "sha": "16f13bad4cef1b4ee47ab04a858d1ccb4047c347",
-      "size": 7091,
+      "sha": "272fe83ad5db57d38696c71aada2524a77ed9437",
+      "size": 7382,
       "mode": "100644"
     },
     {
       "path": "ROADMAP.md",
-      "sha": "fc45fe24eaccf1f9d163968e1d9afe42a9a46d6c",
-      "size": 3879,
+      "sha": "75bf8419296b27c2765641f811a753b79bc77c0c",
+      "size": 3920,
       "mode": "100644"
     },
     {
       "path": "ROADMAP.pt-BR.md",
-      "sha": "4686399d64e53c03b91d958141e39b488e40a7ea",
-      "size": 3561,
+      "sha": "7f6e0bdd4c74336255d45f2bc6054e6d6f4398b4",
+      "size": 3601,
       "mode": "100644"
     },
     {
@@ -2834,14 +2834,14 @@
     },
     {
       "path": "docs/public-release/README.md",
-      "sha": "578b43c43ca4d004d9cd5f8bae7aeb5cced17fd5",
-      "size": 1698,
+      "sha": "394241f3414cdd515cd457b6862a4ebd795891a8",
+      "size": 2208,
       "mode": "100644"
     },
     {
       "path": "docs/public-release/README.pt-BR.md",
-      "sha": "80197af4dce94bccc224c5b7062f95ed3c349d69",
-      "size": 1233,
+      "sha": "88f12ab4be518d8244a1db49f518bd32b950044c",
+      "size": 1865,
       "mode": "100644"
     },
     {
@@ -2854,6 +2854,12 @@
       "path": "docs/public-release/check_public.py",
       "sha": "08044c82e2d8b00517c672110eeecb65b468a60d",
       "size": 2321,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/public-release/validation.json",
+      "sha": "32f21a73c200ec012fe8f8daedcaae204671585c",
+      "size": 726,
       "mode": "100644"
     },
     {

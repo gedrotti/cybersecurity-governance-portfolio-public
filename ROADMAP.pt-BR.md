@@ -23,7 +23,7 @@ A evolução depende de evidências dos critérios de aceitação, sem compromis
 | 11.10 | Apresentação dos projetos | Navegação bilíngue e acesso às evidências | Entrega aceita; revisão visual pendente |
 | 11.11 | Estudos de caso e evidências visuais | Gráficos reproduzíveis e rastreabilidade | [Estudos de caso](docs/case-studies/README.pt-BR.md) aceitos |
 | 11.12 | Revisão internacional | Consistência de posicionamento EN/PT-BR e evidências | Revisão internacional aceita |
-| 11.13 | Preparação para liberação | Versão candidata consolidada, revisão de segurança/histórico e acesso, autorização do proprietário | Preparação aceita e edição pública separada autorizada; testes nativos e acesso externo pendentes |
+| 11.13 | Preparação para liberação | Versão candidata consolidada, revisão de segurança/histórico e acesso, autorização do proprietário | Preparação aceita e edição pública separada autorizada; testes nativos aprovados. Acesso anônimo verificado separadamente na liberação |
 
 ## Critérios de liberação
 
