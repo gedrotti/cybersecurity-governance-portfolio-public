@@ -121,11 +121,31 @@ function Get-NestedFinding {
         $bad=@($paths|Where-Object incompatible);$critical=@($bad|Where-Object tier -eq 'ADM0')
         $status='Unknown';$sev='Medium';$rule='INCOMPLETE_PATH';$en='Review missing, distribution or incomplete membership evidence.';$pt='Revisar evidências ausentes, de distribuição ou incompletas.'
         if($bad.Count){
-            $status='Fail';$sev=if($critical.Count){'Critical'}else{'High'};$rule='INDIRECT_TIER_MISMATCH';$en='Validate the membership chain with its owner; remove or redesign incompatible memberships only via approved change.';$pt='Validar a cadeia com o responsável; remover ou redesenhar associações incompatíveis somente mediante mudança aprovada.'
+            $status='Fail';
+            $sev=if($critical.Count){
+                'Critical'
+            }else{
+                'High'
+            };
+            $rule='INDIRECT_TIER_MISMATCH';
+            $en='Validate the membership chain with its owner; remove or redesign incompatible memberships only via approved change.';
+            $pt='Validar a cadeia com o responsável; remover ou redesenhar associações incompatíveis somente mediante mudança aprovada.'
         }elseif($cycle){$status='Fail';$sev='Medium';$rule='MEMBERSHIP_CYCLE';$en='Review circular group design and remove redundant links after authorization.';$pt='Revisar o desenho circular e remover vínculos redundantes após autorização.'}
         elseif($bounded -or $incomplete){$status='Unknown';$rule='INCOMPLETE_PATH';$en='Review graph scope and traversal limits before deciding.';$pt='Revisar escopo do grafo e limites de percurso antes de decidir.'}
-        elseif($paths.Count){$status='Pass';$sev='Low';$rule='OBSERVED_TIER_MATCH';$en='Observed shortest paths match the configured tier; review other access mechanisms separately.';$pt='Caminhos mínimos observados coincidem com a camada configurada; avaliar outros mecanismos de acesso separadamente.'}
-        else{$status='NotApplicable';$sev='Low';$rule='NO_NESTED_TARGET';$en='No configured nested security target found in this complete fixture; direct rights are evaluated separately.';$pt='Nenhum destino de segurança aninhado configurado encontrado nesta amostra completa; direitos diretos são avaliados separadamente.'}
+        elseif($paths.Count){
+            $status='Pass';
+            $sev='Low';
+            $rule='OBSERVED_TIER_MATCH';
+            $en='Observed shortest paths match the configured tier; review other access mechanisms separately.';
+            $pt='Caminhos mínimos observados coincidem com a camada configurada; avaliar outros mecanismos de acesso separadamente.'
+        }
+        else{
+            $status='NotApplicable';
+            $sev='Low';
+            $rule='NO_NESTED_TARGET';
+            $en='No configured nested security target found in this complete fixture; direct rights are evaluated separately.';
+            $pt='Nenhum destino de segurança aninhado configurado encontrado nesta amostra completa; direitos diretos são avaliados separadamente.'
+        }
         # Keep the first eight paths, prioritizing observed violations and critical destinations.
         $chosen=@($paths|Sort-Object @{Expression={if($_.incompatible){0}else{1}}},@{Expression={$_.tier}},@{Expression={$_.path -join '>'}}|Select-Object -First 8)
         $evidence=if($chosen.Count){(@($chosen|ForEach-Object {

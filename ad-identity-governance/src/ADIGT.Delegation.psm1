@@ -14,7 +14,17 @@ function Test-DelGuid($v){$v -is [string] -and $v -match '^[0-9a-f]{8}-[0-9a-f]{
 function Get-DelAceKey($a){join-String -InputObject @($a.sid,$a.type,$a.mask,$a.objectGuid,$a.inheritedObjectGuid,$a.inheritanceFlags,$a.propagationFlags,$a.inherited) -Separator '|'}
 function Assert-DelAce($a){
     Assert-DelKeys $a @('sid','type','mask','objectGuid','inheritedObjectGuid','inheritanceFlags','propagationFlags','inherited')
-    if(-not(Test-DelSid $a.sid) -or $a.type -cnotin @('Allow','Deny') -or -not(Test-DelInt $a.mask 1 4294967295) -or -not(Test-DelGuid $a.objectGuid) -or -not(Test-DelGuid $a.inheritedObjectGuid) -or -not(Test-DelInt $a.inheritanceFlags 0 3) -or -not(Test-DelInt $a.propagationFlags 0 3) -or $a.inherited -isnot [bool]){throw 'Invalid ACE.'}
+    if(-not(Test-DelSid $a.sid) -or
+        $a.type -cnotin @('Allow',
+        'Deny') -or
+        -not(Test-DelInt $a.mask 1 4294967295) -or
+        -not(Test-DelGuid $a.objectGuid) -or
+        -not(Test-DelGuid $a.inheritedObjectGuid) -or
+        -not(Test-DelInt $a.inheritanceFlags 0 3) -or
+        -not(Test-DelInt $a.propagationFlags 0 3) -or
+        $a.inherited -isnot [bool]){
+        throw 'Invalid ACE.'
+    }
 }
 function Read-DelPolicy {
     [CmdletBinding()]param([Parameter(Mandatory)][string]$Path)
@@ -27,7 +37,20 @@ function Read-DelPolicy {
     $ids=@{};$dns=@{}
     foreach($t in $p.targets){
         Assert-DelKeys $t @('id','dn','tier','owners','inheritanceProtected','allowedAces')
-        if($t.id -isnot [string] -or $t.id -cnotmatch '^LAB-[A-Z0-9-]+$' -or $ids.ContainsKey($t.id) -or $t.dn -isnot [string] -or $t.dn -notmatch '^(?:OU|CN)=[A-Za-z0-9 _-]+(?:,(?:OU|CN)=[A-Za-z0-9 _-]+)*,' -or -not $t.dn.EndsWith(','+$suffix,[StringComparison]::OrdinalIgnoreCase) -or $dns.ContainsKey($t.dn) -or $t.tier -cnotin @('Tier0','Tier1','Tier2') -or $t.inheritanceProtected -isnot [bool]){throw 'Invalid target.'}
+        if($t.id -isnot [string] -or
+            $t.id -cnotmatch '^LAB-[A-Z0-9-]+$' -or
+            $ids.ContainsKey($t.id) -or
+            $t.dn -isnot [string] -or
+            $t.dn -notmatch '^(?:OU|CN)=[A-Za-z0-9 _-]+(?:,(?:OU|CN)=[A-Za-z0-9 _-]+)*,' -or
+            -not $t.dn.EndsWith(','+$suffix,
+            [StringComparison]::OrdinalIgnoreCase) -or
+            $dns.ContainsKey($t.dn) -or
+            $t.tier -cnotin @('Tier0',
+            'Tier1',
+            'Tier2') -or
+            $t.inheritanceProtected -isnot [bool]){
+            throw 'Invalid target.'
+        }
         # Reject ambiguous escaped/multivalued DNs; only simple lab paths supported.
         $prefix=$t.dn.Substring(0,$t.dn.Length-$suffix.Length-1)
         if($prefix -notmatch '^(?:OU|CN)=[A-Za-z0-9 _-]+(?:,(?:OU|CN)=[A-Za-z0-9 _-]+)*$'){throw 'Unsupported DN.'}
@@ -49,7 +72,21 @@ function Read-DelFixture {
     $ids=@{}
     foreach($t in $x.targets){
         Assert-DelKeys $t @('id','ownerSid','inheritanceProtected','daclState','complete','aces')
-        if($t.id -isnot [string] -or $t.id -cnotmatch '^LAB-[A-Z0-9-]+$' -or $ids.ContainsKey($t.id) -or ($null -ne $t.ownerSid -and -not(Test-DelSid $t.ownerSid)) -or ($null -ne $t.inheritanceProtected -and $t.inheritanceProtected -isnot [bool]) -or $t.daclState -cnotin @('Present','Null','Unreadable') -or $t.complete -isnot [bool] -or $t.aces -isnot [array] -or $t.aces.Count -gt 1000){throw 'Invalid target evidence.'}
+        if($t.id -isnot [string] -or
+            $t.id -cnotmatch '^LAB-[A-Z0-9-]+$' -or
+            $ids.ContainsKey($t.id) -or
+            ($null -ne $t.ownerSid -and
+            -not(Test-DelSid $t.ownerSid)) -or
+            ($null -ne $t.inheritanceProtected -and
+            $t.inheritanceProtected -isnot [bool]) -or
+            $t.daclState -cnotin @('Present',
+            'Null',
+            'Unreadable') -or
+            $t.complete -isnot [bool] -or
+            $t.aces -isnot [array] -or
+            $t.aces.Count -gt 1000){
+            throw 'Invalid target evidence.'
+        }
         if($t.daclState -ne 'Present' -and ($t.aces.Count -or $t.complete)){throw 'Inconsistent descriptor evidence.'}
         $ids[$t.id]=1
         foreach($a in $t.aces){Assert-DelAce $a}
@@ -100,13 +137,47 @@ function Get-DelAuditFinding {
             }
             elseif($complete){$status='NotApplicable';$severity='Low';$code='NON_MUTATING_ALLOW'}
             else{$code='NON_MUTATING_INCOMPLETE';$unknown=$true}
-            $rights=@(foreach($pair in @(@(1,'CreateChild'),@(2,'DeleteChild'),@(4,'ListChildren'),@(8,'Self'),@(16,'ReadProperty'),@(32,'WriteProperty'),@(64,'DeleteTree'),@(128,'ListObject'),@(256,'ExtendedRight'),@(65536,'Delete'),@(131072,'ReadControl'),@(262144,'WriteDacl'),@(524288,'WriteOwner'),@(1048576,'Synchronize'))){if(($mask -band $pair[0]) -ne 0){$pair[1]}})
+            $rights=@(foreach($pair in @(@(1,
+                'CreateChild'),
+                @(2,
+                'DeleteChild'),
+                @(4,
+                'ListChildren'),
+                @(8,
+                'Self'),
+                @(16,
+                'ReadProperty'),
+                @(32,
+                'WriteProperty'),
+                @(64,
+                'DeleteTree'),
+                @(128,
+                'ListObject'),
+                @(256,
+                'ExtendedRight'),
+                @(65536,
+                'Delete'),
+                @(131072,
+                'ReadControl'),
+                @(262144,
+                'WriteDacl'),
+                @(524288,
+                'WriteOwner'),
+                @(1048576,
+                'Synchronize'))){
+                if(($mask -band $pair[0]) -ne 0){
+                    $pair[1]
+                }
+            })
             $details="SID=$($a.sid); rights=$($rights -join '+'); type=$($a.type); mask=$mask; objectGuid=$($a.objectGuid); inheritedObjectGuid=$($a.inheritedObjectGuid); inheritanceFlags=$($a.inheritanceFlags); propagationFlags=$($a.propagationFlags); inherited=$($a.inherited); tier=$($t.tier)"
             $aceRecEn=$reviewEn;$aceRecPt=$reviewPt
             if($status -eq 'Fail'){
                 $aceRecEn=if($a.inherited){'Trace the originating parent delegation; validate scope and replace only through approved change.'}else{'Validate the business need; narrow the ACE to the approved trustee, right and object scope through change control.'}
                 $aceRecPt=if($a.inherited){'Rastrear a delegação de origem no contêiner pai; validar escopo e substituir somente por mudança aprovada.'}else{'Validar necessidade de negócio; restringir a ACE ao titular, direito e escopo aprovados mediante controle de mudanças.'}
-            }elseif($code -eq 'UNAPPROVED_DENY_REVIEW'){$aceRecEn='Review deny precedence, group membership and actual authorization separately; do not remove the deny automatically.';$aceRecPt='Revisar precedência de negação, grupos e autorização efetiva separadamente; não remover a negação automaticamente.'}
+            }elseif($code -eq 'UNAPPROVED_DENY_REVIEW'){
+                $aceRecEn='Review deny precedence, group membership and actual authorization separately; do not remove the deny automatically.';
+                $aceRecPt='Revisar precedência de negação, grupos e autorização efetiva separadamente; não remover a negação automaticamente.'
+            }
             New-DelFinding ("$prefix-A{0:D4}" -f $n) $subject $status $severity "[$code] $details" "[$code] $details" $aceRecEn $aceRecPt
         }
         $missing=@($allowed.Keys|Where-Object {-not $seen.ContainsKey($_)}|Sort-Object)
@@ -136,7 +207,16 @@ function Convert-DelDescriptor($Descriptor){
         $rules=@($Descriptor.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier]))
         if($rules.Count -gt 1000){throw 'ACL limit exceeded.'}
         $r.aces=@(foreach($a in $rules){
-            $ace=@{sid=[string]$a.IdentityReference;type=[string]$a.AccessControlType;mask=[long]$a.ActiveDirectoryRights;objectGuid=$a.ObjectType.ToString();inheritedObjectGuid=$a.InheritedObjectType.ToString();inheritanceFlags=[int]$a.InheritanceFlags;propagationFlags=[int]$a.PropagationFlags;inherited=[bool]$a.IsInherited}
+            $ace=@{
+                sid=[string]$a.IdentityReference;
+                type=[string]$a.AccessControlType;
+                mask=[long]$a.ActiveDirectoryRights;
+                objectGuid=$a.ObjectType.ToString();
+                inheritedObjectGuid=$a.InheritedObjectType.ToString();
+                inheritanceFlags=[int]$a.InheritanceFlags;
+                propagationFlags=[int]$a.PropagationFlags;
+                inherited=[bool]$a.IsInherited
+            }
             Assert-DelAce $ace;$ace
         })
         $r.daclState='Present'

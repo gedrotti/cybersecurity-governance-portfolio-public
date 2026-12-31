@@ -31,26 +31,73 @@ function Read-GPAuditPolicy {
  [CmdletBinding()]param([Parameter(Mandatory)][string]$Path)
  $p=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable -DateKind String
  Assert-GPKeys $p @('schemaVersion','mode','domain','server','fixtureAsOfUtc','maxSnapshotAgeHours','reviewMaxDays','targets','gpos')
- if(-not(Test-GPInt $p.schemaVersion 1 1) -or $p.mode -cnotin @('Fixture','AuthorizedLab') -or $p.domain -isnot [string] -or $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or ($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com') -or $p.server -isnot [string] -or $p.server -notmatch '^lab-[a-z0-9-]+(?:\.[a-z0-9-]+)+$' -or -not $p.server.EndsWith('.'+$p.domain,[StringComparison]::OrdinalIgnoreCase)){throw 'Invalid scope.'}
+ if(-not(Test-GPInt $p.schemaVersion 1 1) -or
+     $p.mode -cnotin @('Fixture',
+     'AuthorizedLab') -or
+     $p.domain -isnot [string] -or
+     $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or
+     ($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com') -or
+     $p.server -isnot [string] -or
+     $p.server -notmatch '^lab-[a-z0-9-]+(?:\.[a-z0-9-]+)+$' -or
+     -not $p.server.EndsWith('.'+$p.domain,
+     [StringComparison]::OrdinalIgnoreCase)){
+     throw 'Invalid scope.'
+ }
  if($p.mode -eq 'Fixture'){$null=Convert-GPDate $p.fixtureAsOfUtc}elseif($null -ne $p.fixtureAsOfUtc){throw 'Lab requires current UTC.'}
  if(-not(Test-GPInt $p.maxSnapshotAgeHours 1 720) -or -not(Test-GPInt $p.reviewMaxDays 1 3650) -or $p.gpos -isnot [array] -or $p.gpos.Count -lt 1 -or $p.gpos.Count -gt 200 -or $p.targets -isnot [array] -or $p.targets.Count -lt 1 -or $p.targets.Count -gt 200){throw 'Invalid limits.'}
  $gids=@{}
  foreach($g in $p.gpos){
   Assert-GPKeys $g @('id','requireActive','allowEmpty','allowWmi','editors','apply','settings')
-  if(-not(Test-GPGuid $g.id) -or $gids.ContainsKey($g.id) -or $g.requireActive -isnot [bool] -or $g.allowEmpty -isnot [bool] -or $g.allowWmi -isnot [bool] -or -not(Test-GPApprovedSidList $g.editors $p.mode $true) -or -not(Test-GPApprovedSidList $g.apply $p.mode $false) -or $g.settings -isnot [System.Collections.IDictionary] -or $g.settings.Count -gt $script:registry.Count){throw 'Invalid GPO policy.'}
+  if(-not(Test-GPGuid $g.id) -or
+      $gids.ContainsKey($g.id) -or
+      $g.requireActive -isnot [bool] -or
+      $g.allowEmpty -isnot [bool] -or
+      $g.allowWmi -isnot [bool] -or
+      -not(Test-GPApprovedSidList $g.editors $p.mode $true) -or
+      -not(Test-GPApprovedSidList $g.apply $p.mode $false) -or
+      $g.settings -isnot [System.Collections.IDictionary] -or
+      $g.settings.Count -gt $script:registry.Count){
+      throw 'Invalid GPO policy.'
+  }
   foreach($k in $g.settings.Keys){if($k -cnotin $script:registry.Keys -or -not(Test-GPInt $g.settings[$k] 0 1)){throw 'Invalid baseline setting.'}};$gids[$g.id]=1
  }
  $suffix=($p.domain.Split('.')|ForEach-Object {"DC=$_"}) -join ',';$ids=@{};$dns=@{}
  foreach($t in $p.targets){
   Assert-GPKeys $t @('id','kind','dn','allowBlockInheritance','links')
-  if($t.id -isnot [string] -or $t.id -cnotmatch '^LAB-[A-Z0-9-]{1,80}$' -or $ids.ContainsKey($t.id) -or $t.kind -cnotin @('Domain','OU','Site') -or $t.dn -isnot [string] -or $dns.ContainsKey($t.dn) -or $t.allowBlockInheritance -isnot [bool] -or $t.links -isnot [array] -or $t.links.Count -gt 200){throw 'Invalid target.'}
+  if($t.id -isnot [string] -or
+      $t.id -cnotmatch '^LAB-[A-Z0-9-]{1,80}$' -or
+      $ids.ContainsKey($t.id) -or
+      $t.kind -cnotin @('Domain',
+      'OU',
+      'Site') -or
+      $t.dn -isnot [string] -or
+      $dns.ContainsKey($t.dn) -or
+      $t.allowBlockInheritance -isnot [bool] -or
+      $t.links -isnot [array] -or
+      $t.links.Count -gt 200){
+      throw 'Invalid target.'
+  }
   switch($t.kind){
    Domain {if($t.dn -cne $suffix){throw 'Invalid domain target.'}}
    OU {if(-not $t.dn.EndsWith(','+$suffix,[StringComparison]::OrdinalIgnoreCase) -or $t.dn.Substring(0,$t.dn.Length-$suffix.Length-1) -notmatch '^OU=LAB-[A-Za-z0-9 _-]+(?:,OU=LAB-[A-Za-z0-9 _-]+)*$'){throw 'Explicit lab OU required.'}}
    Site {if($p.mode -ne 'Fixture' -or $t.dn -cnotmatch '^CN=LAB-[A-Z0-9-]+,CN=Sites,CN=Configuration,DC=corp,DC=example,DC=com$' -or $t.allowBlockInheritance){throw 'Only synthetic site targets supported.'}}
   }
   $ids[$t.id]=1;$dns[$t.dn]=1;$seen=@{};$orders=@{}
-  foreach($l in $t.links){Assert-GPKeys $l @('gpoId','order','enforced');if(-not(Test-GPGuid $l.gpoId) -or -not $gids.ContainsKey($l.gpoId) -or $seen.ContainsKey($l.gpoId) -or -not(Test-GPInt $l.order 1 200) -or $orders.ContainsKey($l.order) -or $l.enforced -isnot [bool]){throw 'Invalid required link.'};$seen[$l.gpoId]=1;$orders[$l.order]=1}
+  foreach($l in $t.links){
+      Assert-GPKeys $l @('gpoId',
+          'order',
+          'enforced');
+      if(-not(Test-GPGuid $l.gpoId) -or
+          -not $gids.ContainsKey($l.gpoId) -or
+          $seen.ContainsKey($l.gpoId) -or
+          -not(Test-GPInt $l.order 1 200) -or
+          $orders.ContainsKey($l.order) -or
+          $l.enforced -isnot [bool]){
+          throw 'Invalid required link.'
+      };
+      $seen[$l.gpoId]=1;
+      $orders[$l.order]=1
+  }
  }
  $p
 }
@@ -59,11 +106,44 @@ function Read-GPAuditFixture {
  if($Policy.mode -ne 'Fixture'){throw 'Fixture policy required.'}
  $x=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable -DateKind String
  Assert-GPKeys $x @('id','domain','server','capturedUtc','gpoInventoryComplete','allLinksComplete','reviewRegistryComplete','gpos','targets')
- if($x.id -isnot [string] -or $x.id -cnotmatch '^LAB-[A-Z0-9-]+$' -or $x.domain -cne $Policy.domain -or $x.server -cne $Policy.server -or $x.gpoInventoryComplete -isnot [bool] -or $x.allLinksComplete -isnot [bool] -or $x.reviewRegistryComplete -isnot [bool] -or $x.gpos -isnot [array] -or $x.gpos.Count -gt 500 -or $x.targets -isnot [array] -or $x.targets.Count -gt 200){throw 'Invalid snapshot.'};$null=Convert-GPDate $x.capturedUtc
+ if($x.id -isnot [string] -or
+     $x.id -cnotmatch '^LAB-[A-Z0-9-]+$' -or
+     $x.domain -cne $Policy.domain -or
+     $x.server -cne $Policy.server -or
+     $x.gpoInventoryComplete -isnot [bool] -or
+     $x.allLinksComplete -isnot [bool] -or
+     $x.reviewRegistryComplete -isnot [bool] -or
+     $x.gpos -isnot [array] -or
+     $x.gpos.Count -gt 500 -or
+     $x.targets -isnot [array] -or
+     $x.targets.Count -gt 200){
+     throw 'Invalid snapshot.'
+ };
+ $null=Convert-GPDate $x.capturedUtc
  $seen=@{};$total=0
  foreach($g in $x.gpos){
   Assert-GPKeys $g @('id','name','status','modifiedUtc','reviewedUtc','contentComplete','computerCount','userCount','permissionsComplete','permissions','wmiState','settings')
-  if(-not(Test-GPGuid $g.id) -or $seen.ContainsKey($g.id) -or $g.name -isnot [string] -or $g.name -cnotmatch '^LAB-[A-Z0-9-]{1,100}$' -or $g.status -cnotin @('AllSettingsEnabled','AllSettingsDisabled','UserSettingsDisabled','ComputerSettingsDisabled','Unknown') -or $g.contentComplete -isnot [bool] -or $g.permissionsComplete -isnot [bool] -or $g.permissions -isnot [array] -or $g.permissions.Count -gt 2000 -or $g.wmiState -cnotin @('None','Present','Unknown') -or $g.settings -isnot [System.Collections.IDictionary] -or $g.settings.Count -gt $script:registry.Count){throw 'Invalid GPO snapshot.'};$seen[$g.id]=1
+  if(-not(Test-GPGuid $g.id) -or
+      $seen.ContainsKey($g.id) -or
+      $g.name -isnot [string] -or
+      $g.name -cnotmatch '^LAB-[A-Z0-9-]{1,100}$' -or
+      $g.status -cnotin @('AllSettingsEnabled',
+      'AllSettingsDisabled',
+      'UserSettingsDisabled',
+      'ComputerSettingsDisabled',
+      'Unknown') -or
+      $g.contentComplete -isnot [bool] -or
+      $g.permissionsComplete -isnot [bool] -or
+      $g.permissions -isnot [array] -or
+      $g.permissions.Count -gt 2000 -or
+      $g.wmiState -cnotin @('None',
+      'Present',
+      'Unknown') -or
+      $g.settings -isnot [System.Collections.IDictionary] -or
+      $g.settings.Count -gt $script:registry.Count){
+      throw 'Invalid GPO snapshot.'
+  };
+  $seen[$g.id]=1
   foreach($v in @($g.modifiedUtc,$g.reviewedUtc)){if($null -ne $v){$null=Convert-GPDate $v}}
   foreach($v in @($g.computerCount,$g.userCount)){if($null -ne $v -and -not(Test-GPInt $v 0 1000000)){throw 'Invalid content count.'}}
   if($g.contentComplete -and ($null -eq $g.computerCount -or $null -eq $g.userCount)){throw 'Contradictory content evidence.'}
@@ -80,14 +160,69 @@ function Read-GPAuditFixture {
  $known=@{};foreach($t in $Policy.targets){$known[$t.id]=$t};$seen=@{}
  foreach($t in $x.targets){
   Assert-GPKeys $t @('id','dn','linksComplete','blockInheritance','links')
-  if($t.id -isnot [string] -or -not $known.ContainsKey($t.id) -or $seen.ContainsKey($t.id) -or $t.dn -cne $known[$t.id].dn -or $t.linksComplete -isnot [bool] -or ($null -ne $t.blockInheritance -and $t.blockInheritance -isnot [bool]) -or ($known[$t.id].kind -eq 'Site' -and $null -ne $t.blockInheritance) -or $t.links -isnot [array] -or $t.links.Count -gt 500){throw 'Invalid target evidence.'};$seen[$t.id]=1;$links=@{}
-  foreach($l in $t.links){Assert-GPKeys $l @('gpoId','order','enabled','enforced');if(-not(Test-GPGuid $l.gpoId) -or $links.ContainsKey($l.gpoId) -or ($null -ne $l.order -and -not(Test-GPInt $l.order 1 500)) -or ($null -ne $l.enabled -and $l.enabled -isnot [bool]) -or ($null -ne $l.enforced -and $l.enforced -isnot [bool])){throw 'Invalid link.'};$links[$l.gpoId]=1}
+  if($t.id -isnot [string] -or
+      -not $known.ContainsKey($t.id) -or
+      $seen.ContainsKey($t.id) -or
+      $t.dn -cne $known[$t.id].dn -or
+      $t.linksComplete -isnot [bool] -or
+      ($null -ne $t.blockInheritance -and
+      $t.blockInheritance -isnot [bool]) -or
+      ($known[$t.id].kind -eq 'Site' -and
+      $null -ne $t.blockInheritance) -or
+      $t.links -isnot [array] -or
+      $t.links.Count -gt 500){
+      throw 'Invalid target evidence.'
+  };
+  $seen[$t.id]=1;
+  $links=@{
+      }
+  foreach($l in $t.links){
+      Assert-GPKeys $l @('gpoId',
+          'order',
+          'enabled',
+          'enforced');
+      if(-not(Test-GPGuid $l.gpoId) -or
+          $links.ContainsKey($l.gpoId) -or
+          ($null -ne $l.order -and
+          -not(Test-GPInt $l.order 1 500)) -or
+          ($null -ne $l.enabled -and
+          $l.enabled -isnot [bool]) -or
+          ($null -ne $l.enforced -and
+          $l.enforced -isnot [bool])){
+          throw 'Invalid link.'
+      };
+      $links[$l.gpoId]=1
+  }
  }
  $x
 }
 function New-GPD($status,$code,$risk,$en,$pt){@{status=$status;code=$code;severity=$risk;en=$en;pt=$pt}}
 function New-GPRow($id,$subject,$type,$control,$observed,$expected,$d,$x,$guid,$target,$sid,$order,$enabled,$enforced){
- [pscustomobject][ordered]@{id=$id;module='gpo-audit';subject=$subject;status=$d.status;severity=$d.severity;detailEn="code=$($d.code); control=$control; observed=$observed; baseline=$expected; GPO=$guid; target=$target; SID=$sid; order=$order; enabled=$enabled; enforced=$enforced";detailPt="codigo=$($d.code); controle=$control; observado=$observed; referencia=$expected; GPO=$guid; destino=$target; SID=$sid; ordem=$order; habilitado=$enabled; enforced=$enforced";recommendationEn=$d.en;recommendationPt=$d.pt;code=$d.code;rowType=$type;control=$control;observed=$observed;baseline=$expected;gpoId=$guid;targetId=$target;trusteeSid=$sid;linkOrder=$order;linkEnabled=$enabled;linkEnforced=$enforced;snapshotId=$x.id;capturedUtc=$x.capturedUtc;server=$x.server}
+ [pscustomobject][ordered]@{
+     id=$id;
+     module='gpo-audit';
+     subject=$subject;
+     status=$d.status;
+     severity=$d.severity;
+     detailEn="code=$($d.code); control=$control; observed=$observed; baseline=$expected; GPO=$guid; target=$target; SID=$sid; order=$order; enabled=$enabled; enforced=$enforced";
+     detailPt="codigo=$($d.code); controle=$control; observado=$observed; referencia=$expected; GPO=$guid; destino=$target; SID=$sid; ordem=$order; habilitado=$enabled; enforced=$enforced";
+     recommendationEn=$d.en;
+     recommendationPt=$d.pt;
+     code=$d.code;
+     rowType=$type;
+     control=$control;
+     observed=$observed;
+     baseline=$expected;
+     gpoId=$guid;
+     targetId=$target;
+     trusteeSid=$sid;
+     linkOrder=$order;
+     linkEnabled=$enabled;
+     linkEnforced=$enforced;
+     snapshotId=$x.id;
+     capturedUtc=$x.capturedUtc;
+     server=$x.server
+ }
 }
 function Get-GPAuditFinding {
  [CmdletBinding()]param([Parameter(Mandatory)][System.Collections.IDictionary]$Policy,[Parameter(Mandatory)][System.Collections.IDictionary]$Snapshot)
@@ -98,7 +233,17 @@ function Get-GPAuditFinding {
  $catalog=$scope -and $Snapshot.gpoInventoryComplete;$gm=@{};$pm=@{};$tm=@{};$linkIndex=@{}
  foreach($g in $Snapshot.gpos){$gm[$g.id]=$g};foreach($g in $Policy.gpos){$pm[$g.id]=$g};foreach($t in $Snapshot.targets){$tm[$t.id]=$t}
  # Global absence requires attested complete coverage including sites and external scope, plus all enumerated targets.
- $allLinks=$scope -and $Snapshot.allLinksComplete -and @($Policy.targets|Where-Object kind -eq Domain).Count -eq 1 -and @($Policy.targets|Where-Object kind -eq Site).Count -gt 0 -and $Snapshot.targets.Count -eq $Policy.targets.Count -and -not @($Snapshot.targets|Where-Object {-not $_.linksComplete -or @($_.links|Where-Object {$null -eq $_.enabled}).Count -gt 0}).Count
+ $allLinks=$scope -and
+     $Snapshot.allLinksComplete -and
+     @($Policy.targets|Where-Object kind -eq Domain).Count -eq 1 -and
+     @($Policy.targets|Where-Object kind -eq Site).Count -gt 0 -and
+     $Snapshot.targets.Count -eq $Policy.targets.Count -and
+     -not @($Snapshot.targets|Where-Object {
+     -not $_.linksComplete -or
+         @($_.links|Where-Object {
+         $null -eq $_.enabled
+     }).Count -gt 0
+ }).Count
  foreach($t in $Snapshot.targets){if($t.linksComplete){foreach($l in $t.links){if(-not $linkIndex.ContainsKey($l.gpoId)){$linkIndex[$l.gpoId]=[System.Collections.Generic.List[object]]::new()};$linkIndex[$l.gpoId].Add($l)}}}
  $d=if($catalog){$pass}else{$unknown};New-GPRow 'GPO-CATALOG' INVENTORY Coverage Catalog $Snapshot.gpoInventoryComplete True $d $Snapshot $null $null $null $null $null $null
  $d=if($allLinks){$pass}else{$unknown};New-GPRow 'GPO-LINK-COVERAGE' INVENTORY Coverage Links $Snapshot.allLinksComplete True $d $Snapshot $null $null $null $null $null $null
@@ -118,7 +263,13 @@ function Get-GPAuditFinding {
   if($governed){
    if(-not $p.requireActive){$d=New-GPD NotApplicable ACTIVE_LINK_NOT_REQUIRED Low 'Retain documented staging or exception.' 'Manter documentação de preparação ou exceção.'}
    elseif($active -gt 0){$d=New-GPD Pass ENABLED_LINK_OBSERVED Low 'Review filtering and actual resultant policy separately.' 'Revisar filtros e política resultante efetiva separadamente.'}
-   elseif($allLinks){$d=if($links.Count -eq 0){New-GPD Fail UNLINKED_GPO Medium 'Validate purpose and dependencies before retiring or linking.' 'Validar finalidade e dependências antes de retirar ou vincular.'}else{New-GPD Fail NO_ENABLED_LINK Medium 'Review disabled links with owner.' 'Revisar vínculos desabilitados com responsável.'}}
+   elseif($allLinks){
+       $d=if($links.Count -eq 0){
+           New-GPD Fail UNLINKED_GPO Medium 'Validate purpose and dependencies before retiring or linking.' 'Validar finalidade e dependências antes de retirar ou vincular.'
+       }else{
+           New-GPD Fail NO_ENABLED_LINK Medium 'Review disabled links with owner.' 'Revisar vínculos desabilitados com responsável.'
+       }
+   }
   }
   New-GPRow "$id-LINKS" $name GPO Links "observed=$($links.Count); enabled=$active" 'Active link where required' $d $Snapshot $id $null $null $null $null $null
   $d=$unknown
@@ -210,7 +361,10 @@ function Get-GPAuditFinding {
     elseif($l -and -not $r){$d=New-GPD Fail LINK_NOT_IN_BASELINE Medium 'Review unexpected link; could be legitimate approved change.' 'Revisar vínculo fora da linha de base; pode ser mudança legítima.'}
     elseif($l -and $r -and $catalog -and $orderValid -and $null -ne $l.enabled -and $null -ne $l.enforced){
      if(-not $l.enabled){$d=New-GPD Fail REQUIRED_LINK_DISABLED High 'Review disabled required link and impact.' 'Revisar vínculo obrigatório desabilitado e impacto.'}
-     elseif($l.order -ne $r.order -or $l.enforced -ne $r.enforced){$d=New-GPD Fail LINK_ORDER_OR_ENFORCEMENT_DEVIATION High 'Validate direct order and enforcement against baseline; do not infer resultant policy.' 'Validar ordem direta e enforced frente à linha de base; não inferir política resultante.'}
+     elseif($l.order -ne $r.order -or
+         $l.enforced -ne $r.enforced){
+         $d=New-GPD Fail LINK_ORDER_OR_ENFORCEMENT_DEVIATION High 'Validate direct order and enforcement against baseline; do not infer resultant policy.' 'Validar ordem direta e enforced frente à linha de base; não inferir política resultante.'
+     }
      else{$d=$pass}
     }
    }

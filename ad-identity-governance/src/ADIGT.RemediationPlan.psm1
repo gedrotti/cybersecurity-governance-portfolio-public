@@ -76,10 +76,26 @@ function Get-ADRemediationProposal {
         $days=$script:targets[$kind][$f.severity]
         $score=if($kind -eq 'Remediate'){$f.priorityScore}else{$f.evidencePriority}
         if($null -eq $score -or $null -eq $days){throw 'Missing source priority or treatment target.'}
-        $actionEn=if($kind -eq 'Remediate'){'Review the source recommendation; confirm business need, dependencies and impact; obtain change approval and test in a lab before any authorized implementation.'}else{'Collect missing evidence and resolve uncertainty. Do not change access or configuration based only on an Unknown observation.'}
-        $actionPt=if($kind -eq 'Remediate'){'Revisar a recomendação de origem; confirmar necessidade de negócio, dependências e impacto; obter aprovação da mudança e testar em laboratório antes de qualquer implementação autorizada.'}else{'Coletar as evidências faltantes e resolver a incerteza. Não alterar acesso ou configuração apenas com base em uma observação indeterminada.'}
-        $verificationEn=if($kind -eq 'Remediate'){'After an independently approved change, repeat the relevant check, validate business access and attach evidence; a human must approve closure or document an exception.'}else{'Repeat the relevant evidence collection and record a supported result; if Fail, propose treatment; if still Unknown, keep open.'}
-        $verificationPt=if($kind -eq 'Remediate'){'Após mudança aprovada separadamente, repetir a verificação pertinente, validar o acesso de negócio e anexar evidências; aprovação humana do encerramento ou registro de exceção.'}else{'Repetir a coleta pertinente e registrar um resultado sustentado; se houver falha, propor tratamento; se continuar indeterminado, manter aberto.'}
+        $actionEn=if($kind -eq 'Remediate'){
+            'Review the source recommendation; confirm business need, dependencies and impact; obtain change approval and test in a lab before any authorized implementation.'
+        }else{
+            'Collect missing evidence and resolve uncertainty. Do not change access or configuration based only on an Unknown observation.'
+        }
+        $actionPt=if($kind -eq 'Remediate'){
+            'Revisar a recomendação de origem; confirmar necessidade de negócio, dependências e impacto; obter aprovação da mudança e testar em laboratório antes de qualquer implementação autorizada.'
+        }else{
+            'Coletar as evidências faltantes e resolver a incerteza. Não alterar acesso ou configuração apenas com base em uma observação indeterminada.'
+        }
+        $verificationEn=if($kind -eq 'Remediate'){
+            'After an independently approved change, repeat the relevant check, validate business access and attach evidence; a human must approve closure or document an exception.'
+        }else{
+            'Repeat the relevant evidence collection and record a supported result; if Fail, propose treatment; if still Unknown, keep open.'
+        }
+        $verificationPt=if($kind -eq 'Remediate'){
+            'Após mudança aprovada separadamente, repetir a verificação pertinente, validar o acesso de negócio e anexar evidências; aprovação humana do encerramento ou registro de exceção.'
+        }else{
+            'Repetir a coleta pertinente e registrar um resultado sustentado; se houver falha, propor tratamento; se continuar indeterminado, manter aberto.'
+        }
         $tasks.Add([pscustomobject][ordered]@{
             taskId=(Get-RPId $kind $f.module $f.findingId);kind=$kind;state='Proposed';approval='PendingHumanApproval'
             module=$f.module;findingId=$f.findingId;subject=$f.subject;sourceStatus=$f.status;severity=$f.severity
@@ -133,7 +149,55 @@ function New-RPHtml {
     param($Plan,[string]$Lang)
     $pt=$Lang -eq 'pt-BR';$s=$Plan.summary
     $e={param($v)if($null -eq $v){'N/A'}else{[Net.WebUtility]::HtmlEncode([string]$v)}}
-    $l=if($pt){@{title='Plano proposto de tratamento';note='Dados fictícios. Nenhuma mudança executada. Responsáveis são papéis sugeridos e prazos são dias corridos propostos, não SLAs aprovados. Cada tarefa exige avaliação e aprovação humana.';source='Fontes presentes';total='Propostas';rem='Tratar desvios';inv='Investigar evidências';missing='Obter fontes';module='Módulo / ID';subject='Objeto';severity='Criticidade';due='Prazo sugerido';owner='Papel sugerido';action='Recomendação e ação';verify='Validação';controls='Referências temáticas';other='English';date='Data-base';detail='Evidência';status='Aprovação pendente';empty='Nenhuma proposta nesta fila.';scrollHint='Role a tabela na horizontal para ver todas as colunas.'}}else{@{title='Proposed remediation plan';note='Synthetic data. No change executed. Owners are suggested roles and calendar-day targets are not approved SLAs. Each task requires human assessment and approval.';source='Sources present';total='Proposals';rem='Treat deviations';inv='Investigate evidence';missing='Collect sources';module='Module / ID';subject='Subject';severity='Severity';due='Suggested due';owner='Suggested role';action='Recommendation and action';verify='Validation';controls='Thematic references';other='Português';date='Plan date';detail='Evidence';status='Approval pending';empty='No proposals in this queue.';scrollHint='Scroll the table horizontally to see all columns.'}}
+    $l=if($pt){
+        @{
+            title='Plano proposto de tratamento';
+            note='Dados fictícios. Nenhuma mudança executada. Responsáveis são papéis sugeridos e prazos são dias corridos propostos, não SLAs aprovados. Cada tarefa exige avaliação e aprovação humana.';
+            source='Fontes presentes';
+            total='Propostas';
+            rem='Tratar desvios';
+            inv='Investigar evidências';
+            missing='Obter fontes';
+            module='Módulo / ID';
+            subject='Objeto';
+            severity='Criticidade';
+            due='Prazo sugerido';
+            owner='Papel sugerido';
+            action='Recomendação e ação';
+            verify='Validação';
+            controls='Referências temáticas';
+            other='English';
+            date='Data-base';
+            detail='Evidência';
+            status='Aprovação pendente';
+            empty='Nenhuma proposta nesta fila.';
+            scrollHint='Role a tabela na horizontal para ver todas as colunas.'
+        }
+    }else{
+        @{
+            title='Proposed remediation plan';
+            note='Synthetic data. No change executed. Owners are suggested roles and calendar-day targets are not approved SLAs. Each task requires human assessment and approval.';
+            source='Sources present';
+            total='Proposals';
+            rem='Treat deviations';
+            inv='Investigate evidence';
+            missing='Collect sources';
+            module='Module / ID';
+            subject='Subject';
+            severity='Severity';
+            due='Suggested due';
+            owner='Suggested role';
+            action='Recommendation and action';
+            verify='Validation';
+            controls='Thematic references';
+            other='Português';
+            date='Plan date';
+            detail='Evidence';
+            status='Approval pending';
+            empty='No proposals in this queue.';
+            scrollHint='Scroll the table horizontally to see all columns.'
+        }
+    }
     $other=if($pt){'en'}else{'pt-BR'}
     $metrics=@(@($l.source,"$($s.presentModules)/$($s.expectedModules)"),@($l.total,$s.proposals),@($l.rem,$s.remediate),@($l.inv,$s.investigate),@($l.missing,$s.collectSource))
     $cards=($metrics|ForEach-Object {"<div class='metric'><span>$(& $e $_[0])</span><strong>$(& $e $_[1])</strong></div>"}) -join ''
@@ -177,7 +241,32 @@ function Export-ADRemediationProposal {
     for($d=$parent;$null -ne $d;$d=$d.Parent){if($d.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'Output reparse point rejected.'}}
     # CreateNew on each output prevents overwriting even if the directory is unexpectedly populated.
     $null=New-Item -ItemType Directory -Path $full -ErrorAction Stop
-    $columns=@('taskId','kind','state','approval','module','findingId','subject','sourceStatus','severity','sourcePriority','targetDays','suggestedDueDate','ownerRoleEn','ownerRolePt','assignedOwner','controls','controlBasis','sourceSha256','detailEn','detailPt','recommendationEn','recommendationPt','actionEn','actionPt','verificationEn','verificationPt')
+    $columns=@('taskId',
+        'kind',
+        'state',
+        'approval',
+        'module',
+        'findingId',
+        'subject',
+        'sourceStatus',
+        'severity',
+        'sourcePriority',
+        'targetDays',
+        'suggestedDueDate',
+        'ownerRoleEn',
+        'ownerRolePt',
+        'assignedOwner',
+        'controls',
+        'controlBasis',
+        'sourceSha256',
+        'detailEn',
+        'detailPt',
+        'recommendationEn',
+        'recommendationPt',
+        'actionEn',
+        'actionPt',
+        'verificationEn',
+        'verificationPt')
     $csv=if($Plan.tasks.Count){
         @($Plan.tasks | ForEach-Object {$r=[ordered]@{};foreach($k in $columns){$r[$k]=Protect-RPCsv $_.$k};[pscustomobject]$r} | ConvertTo-Csv -NoTypeInformation)
     }else{@('"' + ($columns -join '","') + '"')}

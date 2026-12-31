@@ -163,7 +163,11 @@ function New-ADIGTHtml {
     if ($ReportKind -eq 'SoD') {
         $title = if ($pt) {'Auditoria de segregação de funções'} else {'Segregation of duties audit'}
         $note = if ($Mode -eq 'Fixture') {
-            if ($pt) {'Dados fictícios. Pares de associações por pessoa, não acesso efetivo. Exceções e controles compensatórios exigem validação independente.'} else {'Synthetic data. Membership pairs per person, not effective access. Exceptions and compensating controls require independent validation.'}
+            if ($pt) {
+                'Dados fictícios. Pares de associações por pessoa, não acesso efetivo. Exceções e controles compensatórios exigem validação independente.'
+            } else {
+                'Synthetic data. Membership pairs per person, not effective access. Exceptions and compensating controls require independent validation.'
+            }
         } else {
             if ($pt) {'Laboratório autorizado. Cobertura não comprovada; evidência sensível. Sem alterações.'} else {'Authorized lab. Coverage unverified; sensitive evidence. No changes.'}
         }
@@ -182,7 +186,11 @@ function New-ADIGTHtml {
     }
     if ($ReportKind -eq 'OUCompliance') {
         $title = if ($pt) {'Auditoria de classificação em OUs'} else {'OU placement compliance audit'}
-        $note = if ($pt) {'Posicionamento não comprova aplicação de GPO ou acesso efetivo. Evidência fictícia ou laboratório não comprovado. Sem movimentação automática.'} else {'Placement does not prove GPO application or effective access. Synthetic or coverage-unverified lab evidence. No automatic moves.'}
+        $note = if ($pt) {
+            'Posicionamento não comprova aplicação de GPO ou acesso efetivo. Evidência fictícia ou laboratório não comprovado. Sem movimentação automática.'
+        } else {
+            'Placement does not prove GPO application or effective access. Synthetic or coverage-unverified lab evidence. No automatic moves.'
+        }
     }
     if ($ReportKind -eq 'NTFSAudit') {
         $title = if ($pt) {'Auditoria de permissões NTFS'} else {'NTFS permissions audit'}
@@ -190,15 +198,27 @@ function New-ADIGTHtml {
     }
     if ($ReportKind -eq 'SharePermissions') {
         $title = if ($pt) {'Auditoria de permissões SMB'} else {'SMB share permissions audit'}
-        $note = if ($pt) {'Evidência de compartilhamento e comparação NTFS do mesmo SID, não acesso efetivo. Dados fictícios ou laboratório não comprovado. Sem alterações.'} else {'Share evidence and same-SID NTFS comparison, not effective access. Synthetic or coverage-unverified lab evidence. No changes.'}
+        $note = if ($pt) {
+            'Evidência de compartilhamento e comparação NTFS do mesmo SID, não acesso efetivo. Dados fictícios ou laboratório não comprovado. Sem alterações.'
+        } else {
+            'Share evidence and same-SID NTFS comparison, not effective access. Synthetic or coverage-unverified lab evidence. No changes.'
+        }
     }
     if ($ReportKind -eq 'PasswordCompliance') {
         $title = if ($pt) {'Auditoria de políticas de senha AD'} else {'AD password policy audit'}
-        $note = if ($pt) {'Somente metadados de política e contas. Nenhuma senha, hash ou tentativa de autenticação. Dados fictícios ou laboratório não comprovado; sem alterações.'} else {'Policy and account metadata only. No passwords, hashes or authentication attempts. Synthetic or coverage-unverified lab evidence; no changes.'}
+        $note = if ($pt) {
+            'Somente metadados de política e contas. Nenhuma senha, hash ou tentativa de autenticação. Dados fictícios ou laboratório não comprovado; sem alterações.'
+        } else {
+            'Policy and account metadata only. No passwords, hashes or authentication attempts. Synthetic or coverage-unverified lab evidence; no changes.'
+        }
     }
     if ($ReportKind -eq 'GPOAudit') {
         $title = if ($pt) {'Auditoria de governança de GPOs'} else {'GPO governance audit'}
-        $note = if ($pt) {'Metadados e configurações explícitas de GPO; não prova de aplicação em endpoints. Dados fictícios ou laboratório não comprovado; sem alterações.'} else {'GPO metadata and specified settings; not proof of endpoint application. Synthetic or coverage-unverified lab evidence; no changes.'}
+        $note = if ($pt) {
+            'Metadados e configurações explícitas de GPO; não prova de aplicação em endpoints. Dados fictícios ou laboratório não comprovado; sem alterações.'
+        } else {
+            'GPO metadata and specified settings; not proof of endpoint application. Synthetic or coverage-unverified lab evidence; no changes.'
+        }
     }
     if ($ReportKind -eq 'ComputerCompliance') {
         $title = if ($pt) {'Auditoria de conformidade de computadores AD'} else {'AD computer compliance audit'}
@@ -209,9 +229,97 @@ function New-ADIGTHtml {
         $note = if ($pt) {'Auditoria pontual, somente leitura; dados fictícios ou laboratório não comprovado. Não equivale à validação operacional.'} else {'Point-in-time, read-only audit; synthetic or coverage-unverified lab data. Not operational certification.'}
     }
     $safeDomain = [System.Net.WebUtility]::HtmlEncode($Domain)
-    $meta = if ($ReportKind -eq 'DCHealth') {'DC HEALTH'} elseif ($ReportKind -eq 'ComputerCompliance') {'COMPUTER COMPLIANCE'} elseif ($ReportKind -eq 'GPOAudit') {'GPO GOVERNANCE'} elseif ($ReportKind -eq 'PasswordCompliance') {'PASSWORD POLICY'} elseif ($ReportKind -eq 'SharePermissions') {'SMB AUDIT'} elseif ($ReportKind -eq 'NTFSAudit') {'NTFS AUDIT'} elseif ($ReportKind -eq 'OUCompliance') {'OU COMPLIANCE'} elseif ($ReportKind -eq 'GroupOwnership') {'GROUP OWNERSHIP'} elseif ($ReportKind -eq 'EmptyGroups') {'EMPTY GROUPS'} elseif ($ReportKind -eq 'SoD') {'SEGREGATION OF DUTIES'} elseif ($ReportKind -eq 'CrossDepartment') {'CROSS DEPARTMENT'} elseif ($ReportKind -eq 'AccessReview') {'ACCESS REVIEW'} elseif ($ReportKind -eq 'IdentityLifecycle') {'IDENTITY LIFECYCLE'} elseif ($ReportKind -eq 'ServiceAccounts') {'SERVICE ACCOUNTS'} elseif ($ReportKind -eq 'DisabledAccountAccess') {'DISABLED ACCOUNT ACCESS'} elseif ($ReportKind -eq 'OrphanAccounts') {'ORPHAN ACCOUNTS'} elseif ($ReportKind -eq 'InactiveAccounts') {'INACTIVE ACCOUNTS'} elseif ($ReportKind -eq 'Delegation') {'DELEGATION'} elseif ($ReportKind -eq 'AdminSDHolder') {'ADMINSDHOLDER'} elseif ($ReportKind -eq 'NestedGroups') {'NESTED GROUPS'} elseif ($ReportKind -eq 'PrivilegedAccess') {'PRIVILEGED ACCESS'} else {'FOUNDATION'}
+    $meta = if ($ReportKind -eq 'DCHealth') {
+        'DC HEALTH'
+    } elseif ($ReportKind -eq 'ComputerCompliance') {
+        'COMPUTER COMPLIANCE'
+    } elseif ($ReportKind -eq 'GPOAudit') {
+        'GPO GOVERNANCE'
+    } elseif ($ReportKind -eq 'PasswordCompliance') {
+        'PASSWORD POLICY'
+    } elseif ($ReportKind -eq 'SharePermissions') {
+        'SMB AUDIT'
+    } elseif ($ReportKind -eq 'NTFSAudit') {
+        'NTFS AUDIT'
+    } elseif ($ReportKind -eq 'OUCompliance') {
+        'OU COMPLIANCE'
+    } elseif ($ReportKind -eq 'GroupOwnership') {
+        'GROUP OWNERSHIP'
+    } elseif ($ReportKind -eq 'EmptyGroups') {
+        'EMPTY GROUPS'
+    } elseif ($ReportKind -eq 'SoD') {
+        'SEGREGATION OF DUTIES'
+    } elseif ($ReportKind -eq 'CrossDepartment') {
+        'CROSS DEPARTMENT'
+    } elseif ($ReportKind -eq 'AccessReview') {
+        'ACCESS REVIEW'
+    } elseif ($ReportKind -eq 'IdentityLifecycle') {
+        'IDENTITY LIFECYCLE'
+    } elseif ($ReportKind -eq 'ServiceAccounts') {
+        'SERVICE ACCOUNTS'
+    } elseif ($ReportKind -eq 'DisabledAccountAccess') {
+        'DISABLED ACCOUNT ACCESS'
+    } elseif ($ReportKind -eq 'OrphanAccounts') {
+        'ORPHAN ACCOUNTS'
+    } elseif ($ReportKind -eq 'InactiveAccounts') {
+        'INACTIVE ACCOUNTS'
+    } elseif ($ReportKind -eq 'Delegation') {
+        'DELEGATION'
+    } elseif ($ReportKind -eq 'AdminSDHolder') {
+        'ADMINSDHOLDER'
+    } elseif ($ReportKind -eq 'NestedGroups') {
+        'NESTED GROUPS'
+    } elseif ($ReportKind -eq 'PrivilegedAccess') {
+        'PRIVILEGED ACCESS'
+    } else {
+        'FOUNDATION'
+    }
     $modeLabel = $Mode.ToUpperInvariant()
-    $version = if ($ReportKind -eq 'DCHealth') {'0.22.0'} elseif ($ReportKind -eq 'ComputerCompliance') {'0.21.0'} elseif ($ReportKind -eq 'GPOAudit') {'0.20.0'} elseif ($ReportKind -eq 'PasswordCompliance') {'0.19.0'} elseif ($ReportKind -eq 'SharePermissions') {'0.18.0'} elseif ($ReportKind -eq 'NTFSAudit') {'0.17.0'} elseif ($ReportKind -eq 'OUCompliance') {'0.16.0'} elseif ($ReportKind -eq 'GroupOwnership') {'0.15.0'} elseif ($ReportKind -eq 'EmptyGroups') {'0.14.0'} elseif ($ReportKind -eq 'SoD') {'0.13.0'} elseif ($ReportKind -eq 'CrossDepartment') {'0.12.0'} elseif ($ReportKind -eq 'AccessReview') {'0.11.0'} elseif ($ReportKind -eq 'IdentityLifecycle') {'0.10.0'} elseif ($ReportKind -eq 'ServiceAccounts') {'0.9.0'} elseif ($ReportKind -eq 'DisabledAccountAccess') {'0.8.0'} elseif ($ReportKind -eq 'OrphanAccounts') {'0.7.0'} elseif ($ReportKind -eq 'InactiveAccounts') {'0.6.0'} elseif ($ReportKind -eq 'Delegation') {'0.5.0'} elseif ($ReportKind -eq 'AdminSDHolder') {'0.4.0'} elseif ($ReportKind -eq 'NestedGroups') {'0.3.0'} elseif ($ReportKind -eq 'PrivilegedAccess') {'0.2.0'} else {'0.1.0'}
+    $version = if ($ReportKind -eq 'DCHealth') {
+        '0.22.0'
+    } elseif ($ReportKind -eq 'ComputerCompliance') {
+        '0.21.0'
+    } elseif ($ReportKind -eq 'GPOAudit') {
+        '0.20.0'
+    } elseif ($ReportKind -eq 'PasswordCompliance') {
+        '0.19.0'
+    } elseif ($ReportKind -eq 'SharePermissions') {
+        '0.18.0'
+    } elseif ($ReportKind -eq 'NTFSAudit') {
+        '0.17.0'
+    } elseif ($ReportKind -eq 'OUCompliance') {
+        '0.16.0'
+    } elseif ($ReportKind -eq 'GroupOwnership') {
+        '0.15.0'
+    } elseif ($ReportKind -eq 'EmptyGroups') {
+        '0.14.0'
+    } elseif ($ReportKind -eq 'SoD') {
+        '0.13.0'
+    } elseif ($ReportKind -eq 'CrossDepartment') {
+        '0.12.0'
+    } elseif ($ReportKind -eq 'AccessReview') {
+        '0.11.0'
+    } elseif ($ReportKind -eq 'IdentityLifecycle') {
+        '0.10.0'
+    } elseif ($ReportKind -eq 'ServiceAccounts') {
+        '0.9.0'
+    } elseif ($ReportKind -eq 'DisabledAccountAccess') {
+        '0.8.0'
+    } elseif ($ReportKind -eq 'OrphanAccounts') {
+        '0.7.0'
+    } elseif ($ReportKind -eq 'InactiveAccounts') {
+        '0.6.0'
+    } elseif ($ReportKind -eq 'Delegation') {
+        '0.5.0'
+    } elseif ($ReportKind -eq 'AdminSDHolder') {
+        '0.4.0'
+    } elseif ($ReportKind -eq 'NestedGroups') {
+        '0.3.0'
+    } elseif ($ReportKind -eq 'PrivilegedAccess') {
+        '0.2.0'
+    } else {
+        '0.1.0'
+    }
     $labels = if ($pt) {@('Total','Aprovado','Falha','Desconhecido','Não aplicável','Cobertura','Aprovados entre decididos')} else {@('Total','Pass','Fail','Unknown','Not applicable','Coverage','Pass among decided')}
     $head = if ($pt) {@('ID','Objeto','Status','Criticidade','Evidência','Recomendação')} else {@('ID','Subject','Status','Severity','Evidence','Recommendation')}
     $values = @($Summary.total,$Summary.pass,$Summary.fail,$Summary.unknown,$Summary.notApplicable,
@@ -241,10 +349,52 @@ function Export-ADIGTEvidence {
     param([Parameter(Mandatory)][AllowEmptyCollection()][object[]]$Findings,
           [Parameter(Mandatory)][string]$OutputDirectory,
           [Parameter(Mandatory)][System.Collections.IDictionary]$Config,
-          [ValidateSet('Foundation','PrivilegedAccess','NestedGroups','AdminSDHolder','Delegation','InactiveAccounts','OrphanAccounts','DisabledAccountAccess','ServiceAccounts','IdentityLifecycle','AccessReview','CrossDepartment','SoD','EmptyGroups','GroupOwnership','OUCompliance','NTFSAudit','SharePermissions','PasswordCompliance','GPOAudit','ComputerCompliance','DCHealth')][string]$ReportKind = 'Foundation')
+          [ValidateSet('Foundation',
+              'PrivilegedAccess',
+              'NestedGroups',
+              'AdminSDHolder',
+              'Delegation',
+              'InactiveAccounts',
+              'OrphanAccounts',
+              'DisabledAccountAccess',
+              'ServiceAccounts',
+              'IdentityLifecycle',
+              'AccessReview',
+              'CrossDepartment',
+              'SoD',
+              'EmptyGroups',
+              'GroupOwnership',
+              'OUCompliance',
+              'NTFSAudit',
+              'SharePermissions',
+              'PasswordCompliance',
+              'GPOAudit',
+              'ComputerCompliance',
+              'DCHealth')][string]$ReportKind = 'Foundation')
     if ($Config.mode -ceq 'Fixture') {
         if ($Config.domain -cne 'corp.example.com') { throw 'Invalid fixture domain.' }
-    } elseif ($Config.mode -ceq 'AuthorizedLab' -and $ReportKind -in @('PrivilegedAccess','NestedGroups','AdminSDHolder','Delegation','InactiveAccounts','OrphanAccounts','DisabledAccountAccess','ServiceAccounts','IdentityLifecycle','AccessReview','CrossDepartment','SoD','EmptyGroups','GroupOwnership','OUCompliance','NTFSAudit','SharePermissions','PasswordCompliance','GPOAudit','ComputerCompliance','DCHealth')) {
+    } elseif ($Config.mode -ceq 'AuthorizedLab' -and
+        $ReportKind -in @('PrivilegedAccess',
+        'NestedGroups',
+        'AdminSDHolder',
+        'Delegation',
+        'InactiveAccounts',
+        'OrphanAccounts',
+        'DisabledAccountAccess',
+        'ServiceAccounts',
+        'IdentityLifecycle',
+        'AccessReview',
+        'CrossDepartment',
+        'SoD',
+        'EmptyGroups',
+        'GroupOwnership',
+        'OUCompliance',
+        'NTFSAudit',
+        'SharePermissions',
+        'PasswordCompliance',
+        'GPOAudit',
+        'ComputerCompliance',
+        'DCHealth')) {
         if ($Config.domain -notmatch '^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?\.[a-z0-9]+$') { throw 'Invalid lab domain.' }
     } else { throw 'Unsupported report scope.' }
     $full = [System.IO.Path]::GetFullPath($OutputDirectory)
@@ -265,7 +415,17 @@ function Export-ADIGTEvidence {
     foreach ($lang in @('en','pt-BR')) {
         New-ADIGTHtml -Findings $Findings -Summary $summary -Language $lang -ReportKind $ReportKind -Mode $Config.mode -Domain $Config.domain | Set-Content -LiteralPath (Join-Path $full "report.$lang.html") -Encoding utf8
     }
-    [ordered]@{event=$(if ($Config.mode -eq 'Fixture') {'fixture_export_complete'} else {'lab_export_complete'}); utc=[DateTime]::UtcNow.ToString('o'); mode=$Config.mode; count=$Findings.Count; status='success'} | ConvertTo-Json -Compress | Set-Content -LiteralPath (Join-Path $full 'audit.jsonl') -Encoding utf8
+    [ordered]@{
+        event=$(if ($Config.mode -eq 'Fixture') {
+            'fixture_export_complete'
+        } else {
+            'lab_export_complete'
+        });
+        utc=[DateTime]::UtcNow.ToString('o');
+        mode=$Config.mode;
+        count=$Findings.Count;
+        status='success'
+    } | ConvertTo-Json -Compress | Set-Content -LiteralPath (Join-Path $full 'audit.jsonl') -Encoding utf8
     $summary
 }
 Export-ModuleMember -Function Read-ADIGTConfig,Read-ADIGTFindings,Get-ADIGTSummary,Export-ADIGTEvidence

@@ -16,7 +16,18 @@ function Read-PWCPolicy {
  [CmdletBinding()]param([Parameter(Mandatory)][string]$Path)
  $p=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable -DateKind String
  Assert-PWCKeys $p @('schemaVersion','mode','domain','server','searchBase','fixtureAsOfUtc','maxSnapshotAgeHours','baseline')
- if(-not(Test-PWCInt $p.schemaVersion 1 1) -or $p.mode -cnotin @('Fixture','AuthorizedLab') -or $p.domain -isnot [string] -or $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or ($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com') -or $p.server -isnot [string] -or $p.server -notmatch '^lab-[a-z0-9-]+(?:\.[a-z0-9-]+)+$' -or -not $p.server.EndsWith('.'+$p.domain,[StringComparison]::OrdinalIgnoreCase)){throw 'Invalid scope.'}
+ if(-not(Test-PWCInt $p.schemaVersion 1 1) -or
+     $p.mode -cnotin @('Fixture',
+     'AuthorizedLab') -or
+     $p.domain -isnot [string] -or
+     $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or
+     ($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com') -or
+     $p.server -isnot [string] -or
+     $p.server -notmatch '^lab-[a-z0-9-]+(?:\.[a-z0-9-]+)+$' -or
+     -not $p.server.EndsWith('.'+$p.domain,
+     [StringComparison]::OrdinalIgnoreCase)){
+     throw 'Invalid scope.'
+ }
  $suffix=($p.domain.Split('.')|ForEach-Object {"DC=$_"}) -join ','
  if($p.searchBase -isnot [string] -or -not $p.searchBase.EndsWith(','+$suffix,[StringComparison]::OrdinalIgnoreCase) -or $p.searchBase.Substring(0,$p.searchBase.Length-$suffix.Length-1) -notmatch '^OU=LAB-[A-Za-z0-9 _-]+(?:,OU=LAB-[A-Za-z0-9 _-]+)*$'){throw 'Explicit lab OU required.'}
  if($p.mode -eq 'Fixture'){$null=Convert-PWCDate $p.fixtureAsOfUtc}elseif($null -ne $p.fixtureAsOfUtc){throw 'Lab requires current UTC.'}
@@ -24,7 +35,17 @@ function Read-PWCPolicy {
  $b=$p.baseline
  Assert-PWCKeys $b @('minLength','minHistory','requireComplexity','minAgeDays','maxAgeDaysLimit','maxLockoutThreshold','minLockoutDurationMinutes','minLockoutWindowMinutes','allowManualUnlock','allowNeverExpiresFlag')
  foreach($k in @('requireComplexity','allowManualUnlock','allowNeverExpiresFlag')){if($b[$k] -isnot [bool]){throw "Invalid baseline: $k"}}
- if(-not(Test-PWCInt $b.minLength 1 255) -or -not(Test-PWCInt $b.minHistory 0 24) -or -not(Test-PWCInt $b.minAgeDays 0 998) -or ($null -ne $b.maxAgeDaysLimit -and (-not(Test-PWCInt $b.maxAgeDaysLimit 1 999) -or $b.maxAgeDaysLimit -le $b.minAgeDays)) -or -not(Test-PWCInt $b.maxLockoutThreshold 1 999) -or -not(Test-PWCInt $b.minLockoutDurationMinutes 1 99999) -or -not(Test-PWCInt $b.minLockoutWindowMinutes 1 99999)){throw 'Invalid baseline limits.'}
+ if(-not(Test-PWCInt $b.minLength 1 255) -or
+     -not(Test-PWCInt $b.minHistory 0 24) -or
+     -not(Test-PWCInt $b.minAgeDays 0 998) -or
+     ($null -ne $b.maxAgeDaysLimit -and
+     (-not(Test-PWCInt $b.maxAgeDaysLimit 1 999) -or
+     $b.maxAgeDaysLimit -le $b.minAgeDays)) -or
+     -not(Test-PWCInt $b.maxLockoutThreshold 1 999) -or
+     -not(Test-PWCInt $b.minLockoutDurationMinutes 1 99999) -or
+     -not(Test-PWCInt $b.minLockoutWindowMinutes 1 99999)){
+     throw 'Invalid baseline limits.'
+ }
  $p
 }
 function Assert-PWCSettings($s){
@@ -40,7 +61,19 @@ function Read-PWCFixture {
  if($Policy.mode -ne 'Fixture'){throw 'Fixture policy required.'}
  $x=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable -DateKind String
  Assert-PWCKeys $x @('id','domain','server','searchBase','capturedUtc','policyInventoryComplete','accountInventoryComplete','domainPolicy','psos','accounts')
- if($x.id -isnot [string] -or $x.id -cnotmatch '^LAB-[A-Z0-9-]+$' -or $x.domain -cne $Policy.domain -or $x.server -cne $Policy.server -or $x.searchBase -cne $Policy.searchBase -or $x.policyInventoryComplete -isnot [bool] -or $x.accountInventoryComplete -isnot [bool] -or $x.psos -isnot [array] -or $x.psos.Count -gt 200 -or $x.accounts -isnot [array] -or $x.accounts.Count -gt 20000){throw 'Invalid snapshot.'}
+ if($x.id -isnot [string] -or
+     $x.id -cnotmatch '^LAB-[A-Z0-9-]+$' -or
+     $x.domain -cne $Policy.domain -or
+     $x.server -cne $Policy.server -or
+     $x.searchBase -cne $Policy.searchBase -or
+     $x.policyInventoryComplete -isnot [bool] -or
+     $x.accountInventoryComplete -isnot [bool] -or
+     $x.psos -isnot [array] -or
+     $x.psos.Count -gt 200 -or
+     $x.accounts -isnot [array] -or
+     $x.accounts.Count -gt 20000){
+     throw 'Invalid snapshot.'
+ }
  $null=Convert-PWCDate $x.capturedUtc
  if($null -ne $x.domainPolicy){Assert-PWCSettings $x.domainPolicy}
  $seen=@{}
@@ -52,7 +85,26 @@ function Read-PWCFixture {
  $ids=@{};$guids=@{}
  foreach($a in $x.accounts){
   Assert-PWCKeys $a @('id','guid','name','complete','enabled','passwordNotRequired','passwordNeverExpires','reversible','smartcardRequired','pwdLastSet','resultSource','psoId')
-  if($a.id -isnot [string] -or $a.id -cnotmatch '^LAB-PW-[A-Z0-9-]{1,70}$' -or $ids.ContainsKey($a.id) -or -not(Test-PWCGuid $a.guid) -or $guids.ContainsKey($a.guid) -or $a.name -isnot [string] -or $a.name -cnotmatch '^LAB-[A-Z0-9-]{1,100}$' -or $a.complete -isnot [bool] -or ($null -ne $a.pwdLastSet -and -not(Test-PWCInt $a.pwdLastSet 0 2650467743999999999L)) -or $a.resultSource -cnotin @('Default','PSO','Unknown') -or ($a.resultSource -eq 'PSO' -and ($a.psoId -isnot [string] -or $a.psoId -cnotmatch '^LAB-PSO-[A-Z0-9-]{1,70}$')) -or ($a.resultSource -ne 'PSO' -and $null -ne $a.psoId)){throw 'Invalid account.'}
+  if($a.id -isnot [string] -or
+      $a.id -cnotmatch '^LAB-PW-[A-Z0-9-]{1,70}$' -or
+      $ids.ContainsKey($a.id) -or
+      -not(Test-PWCGuid $a.guid) -or
+      $guids.ContainsKey($a.guid) -or
+      $a.name -isnot [string] -or
+      $a.name -cnotmatch '^LAB-[A-Z0-9-]{1,100}$' -or
+      $a.complete -isnot [bool] -or
+      ($null -ne $a.pwdLastSet -and
+      -not(Test-PWCInt $a.pwdLastSet 0 2650467743999999999L)) -or
+      $a.resultSource -cnotin @('Default',
+      'PSO',
+      'Unknown') -or
+      ($a.resultSource -eq 'PSO' -and
+      ($a.psoId -isnot [string] -or
+      $a.psoId -cnotmatch '^LAB-PSO-[A-Z0-9-]{1,70}$')) -or
+      ($a.resultSource -ne 'PSO' -and
+      $null -ne $a.psoId)){
+      throw 'Invalid account.'
+  }
   foreach($k in @('enabled','passwordNotRequired','passwordNeverExpires','reversible','smartcardRequired')){if($null -ne $a[$k] -and $a[$k] -isnot [bool]){throw 'Invalid account flag.'}}
   $ids[$a.id]=1;$guids[$a.guid]=1
  }
@@ -96,7 +148,33 @@ function Get-PWCSettingDecision($k,$s,$b,$scope){
 }
 function New-PWCRow($id,$subject,$rowType,$control,$value,$expected,$d,$x,$a,$source,$policyId,$ageSeconds){
  $enabled=if($a){$a.enabled};$guid=if($a){$a.guid};$name=if($a){$a.name};$last=if($a){$a.pwdLastSet};$smart=if($a){$a.smartcardRequired}
- [pscustomobject][ordered]@{id=$id;module='password-compliance';subject=$subject;status=$d.status;severity=$d.severity;detailEn="code=$($d.code); control=$control; observed=$value; baseline=$expected; policySource=$source; policyId=$policyId; GUID=$guid; enabled=$enabled; pwdLastSet=$last; ageSeconds=$ageSeconds; smartcardRequired=$smart";detailPt="codigo=$($d.code); controle=$control; observado=$value; referencia=$expected; fontePolitica=$source; idPolitica=$policyId; GUID=$guid; ativa=$enabled; pwdLastSet=$last; idadeSegundos=$ageSeconds; smartcardObrigatorio=$smart";recommendationEn=$d.en;recommendationPt=$d.pt;code=$d.code;rowType=$rowType;control=$control;observed=$value;baseline=$expected;policySource=$source;policyId=$policyId;accountGuid=$guid;accountName=$name;enabled=$enabled;smartcardRequired=$smart;pwdLastSet=$last;passwordAgeSeconds=$ageSeconds;snapshotId=$x.id;capturedUtc=$x.capturedUtc;server=$x.server}
+ [pscustomobject][ordered]@{
+     id=$id;
+     module='password-compliance';
+     subject=$subject;
+     status=$d.status;
+     severity=$d.severity;
+     detailEn="code=$($d.code); control=$control; observed=$value; baseline=$expected; policySource=$source; policyId=$policyId; GUID=$guid; enabled=$enabled; pwdLastSet=$last; ageSeconds=$ageSeconds; smartcardRequired=$smart";
+     detailPt="codigo=$($d.code); controle=$control; observado=$value; referencia=$expected; fontePolitica=$source; idPolitica=$policyId; GUID=$guid; ativa=$enabled; pwdLastSet=$last; idadeSegundos=$ageSeconds; smartcardObrigatorio=$smart";
+     recommendationEn=$d.en;
+     recommendationPt=$d.pt;
+     code=$d.code;
+     rowType=$rowType;
+     control=$control;
+     observed=$value;
+     baseline=$expected;
+     policySource=$source;
+     policyId=$policyId;
+     accountGuid=$guid;
+     accountName=$name;
+     enabled=$enabled;
+     smartcardRequired=$smart;
+     pwdLastSet=$last;
+     passwordAgeSeconds=$ageSeconds;
+     snapshotId=$x.id;
+     capturedUtc=$x.capturedUtc;
+     server=$x.server
+ }
 }
 function Get-PWCExpected($k,$b){
  switch($k){
@@ -198,12 +276,25 @@ function Read-PWCDomain($Domain,$Server){Get-ADDomain -Identity $Domain -Server 
 function Read-PWCOU($SearchBase,$Server){Get-ADOrganizationalUnit -Identity $SearchBase -Server $Server -ErrorAction Stop}
 function Read-PWCDefault($Domain,$Server){Get-ADDefaultDomainPasswordPolicy -Identity $Domain -Server $Server -ErrorAction Stop}
 function Read-PWCPSOs($Server){Get-ADFineGrainedPasswordPolicy -Filter * -Server $Server -ResultSetSize 201 -ErrorAction Stop}
-function Read-PWCUsers($SearchBase,$Server){Get-ADUser -Filter * -SearchBase $SearchBase -SearchScope Subtree -Server $Server -Properties pwdLastSet,PasswordNotRequired,PasswordNeverExpires,AllowReversiblePasswordEncryption,SmartcardLogonRequired,msDS-ResultantPSO -ResultPageSize 500 -ResultSetSize 20001 -ErrorAction Stop}
+function Read-PWCUsers($SearchBase,
+    $Server){
+    Get-ADUser -Filter * -SearchBase $SearchBase -SearchScope Subtree -Server $Server -Properties pwdLastSet,PasswordNotRequired,PasswordNeverExpires,AllowReversiblePasswordEncryption,SmartcardLogonRequired,msDS-ResultantPSO -ResultPageSize 500 -ResultSetSize 20001 -ErrorAction Stop
+}
 function Get-PWCProperty($o,$key){if($o -and $null -ne $o.PSObject.Properties[$key]){$o.$key}}
 function Convert-PWCObservedPolicy($o){
  if(-not $o){return $null}
  $s=@{}
- $map=@{minLength='MinPasswordLength';history='PasswordHistoryCount';complexity='ComplexityEnabled';reversible='ReversibleEncryptionEnabled';minAgeSec='MinPasswordAge';maxAgeSec='MaxPasswordAge';lockoutThreshold='LockoutThreshold';lockoutDurationSec='LockoutDuration';lockoutWindowSec='LockoutObservationWindow'}
+ $map=@{
+     minLength='MinPasswordLength';
+     history='PasswordHistoryCount';
+     complexity='ComplexityEnabled';
+     reversible='ReversibleEncryptionEnabled';
+     minAgeSec='MinPasswordAge';
+     maxAgeSec='MaxPasswordAge';
+     lockoutThreshold='LockoutThreshold';
+     lockoutDurationSec='LockoutDuration';
+     lockoutWindowSec='LockoutObservationWindow'
+ }
  foreach($k in $script:fields){
   $v=Get-PWCProperty $o $map[$k];$s[$k]=$null
   if($k -in @('complexity','reversible')){if($v -is [bool]){$s[$k]=$v}}

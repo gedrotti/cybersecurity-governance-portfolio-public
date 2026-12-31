@@ -18,12 +18,50 @@ function Test-DHDomain($v){$v -is [string] -and $v -cmatch '^[a-z0-9]+(?:[a-z0-9
 function Convert-DHIP($v,$family,$prefix=$false){
  if($v -isnot [string]){throw 'Invalid IP.'}
  $parts=$v.Split('/');if($parts.Count -ne $(if($prefix){2}else{1})){throw 'Invalid IP/prefix.'}
- $ip=$null;if(-not [ipaddress]::TryParse($parts[0],[ref]$ip) -or ($family -eq 4 -and $parts[0] -notmatch '^\d{1,3}(?:\.\d{1,3}){3}$') -or $ip.AddressFamily -ne $(if($family -eq 4){'InterNetwork'}else{'InterNetworkV6'}) -or $parts[0].Contains('%') -or $ip.IsIPv4MappedToIPv6){throw 'Invalid IP family.'}
+ $ip=$null;
+ if(-not [ipaddress]::TryParse($parts[0],
+     [ref]$ip) -or
+     ($family -eq 4 -and
+     $parts[0] -notmatch '^\d{1,3}(?:\.\d{1,3}){3}$') -or
+     $ip.AddressFamily -ne $(if($family -eq 4){
+     'InterNetwork'
+ }else{
+     'InterNetworkV6'
+ }) -or
+     $parts[0].Contains('%') -or
+     $ip.IsIPv4MappedToIPv6){
+     throw 'Invalid IP family.'
+ }
  if($prefix){$max=if($family -eq 4){32}else{128};if($parts[1] -notmatch '^\d{1,3}$' -or [int]$parts[1] -gt $max){throw 'Invalid prefix.'};return "$ip/$([int]$parts[1])"}
  [string]$ip
 }
 function Test-DHResolver($v,$mode){
- try{$ip=[ipaddress]::Parse($v);if($ip.AddressFamily -ne 'InterNetwork'){return $false};$b=$ip.GetAddressBytes();if($mode -eq 'Fixture'){return (($b[0] -eq 192 -and $b[1] -eq 0 -and $b[2] -eq 2) -or ($b[0] -eq 198 -and $b[1] -eq 51 -and $b[2] -eq 100) -or ($b[0] -eq 203 -and $b[1] -eq 0 -and $b[2] -eq 113))};return ($b[0] -eq 10 -or ($b[0] -eq 172 -and $b[1] -ge 16 -and $b[1] -le 31) -or ($b[0] -eq 192 -and $b[1] -eq 168))}catch{return $false}
+ try{
+     $ip=[ipaddress]::Parse($v);
+     if($ip.AddressFamily -ne 'InterNetwork'){
+         return $false
+     };
+     $b=$ip.GetAddressBytes();
+     if($mode -eq 'Fixture'){
+         return (($b[0] -eq 192 -and
+             $b[1] -eq 0 -and
+             $b[2] -eq 2) -or
+             ($b[0] -eq 198 -and
+             $b[1] -eq 51 -and
+             $b[2] -eq 100) -or
+             ($b[0] -eq 203 -and
+             $b[1] -eq 0 -and
+             $b[2] -eq 113))
+     };
+     return ($b[0] -eq 10 -or
+         ($b[0] -eq 172 -and
+         $b[1] -ge 16 -and
+         $b[1] -le 31) -or
+         ($b[0] -eq 192 -and
+         $b[1] -eq 168))
+ }catch{
+     return $false
+ }
 }
 function Assert-DHArray($a,$max=100){if($a -isnot [array] -or $a.Count -gt $max){throw 'Invalid array.'}}
 function Assert-DHUnique($a){if(@($a|Sort-Object -Unique).Count -ne $a.Count){throw 'Duplicate values.'}}
@@ -79,7 +117,19 @@ function Confirm-DHPolicy($p){
   foreach($s in @('NTDS','Netlogon','KDC','W32Time','DFSR','ADWS')){if($s -cnotin $c.services){throw 'Required service baseline missing.'}}
   Assert-DHArray $c.ntpSources 10;Assert-DHUnique $c.ntpSources;if(-not $c.ntpSources.Count){throw 'Explicit NTP source baseline required.'}
   foreach($s in $c.ntpSources){if(-not(Test-DHText $s 120) -or $s -notmatch '^[a-zA-Z0-9][a-zA-Z0-9.-]+$'){throw 'Invalid time source.'}}
-  Assert-DHArray $c.replication 150;$keys=@();foreach($r in $c.replication){Assert-DHKeys $r @('partner','partition');if($r.partner -cnotin $hosts -or $r.partner -ceq $c.host -or $r.partition -cnotin $partitions){throw 'Invalid scoped partner/partition.'};$keys+=($r.partner+'|'+$r.partition)};Assert-DHUnique $keys
+  Assert-DHArray $c.replication 150;
+  $keys=@();
+  foreach($r in $c.replication){
+      Assert-DHKeys $r @('partner',
+          'partition');
+      if($r.partner -cnotin $hosts -or
+          $r.partner -ceq $c.host -or
+          $r.partition -cnotin $partitions){
+          throw 'Invalid scoped partner/partition.'
+      };
+      $keys+=($r.partner+'|'+$r.partition)
+  };
+  Assert-DHUnique $keys
  }
  $p.resolvers=@(foreach($r in $p.resolvers){$ip=Convert-DHIP $r 4;if(-not(Test-DHResolver $ip $p.mode)){throw 'Resolver outside lab IP range.'};$ip});Assert-DHUnique $p.resolvers
  $keys=@();foreach($q in $p.dnsQueries){Assert-DHKeys $q @('id','resolver','name','type','expected');if($q.id -isnot [string] -or $q.id -cnotmatch '^LAB-[A-Z0-9-]+$' -or $q.resolver -cnotin $p.resolvers -or -not(Test-DHText $q.name 253)){throw 'Invalid DNS query.'}
@@ -113,15 +163,70 @@ function Read-DHFixture {
   if($null -ne $c.systemFreePercent -and -not(Test-DHInt $c.systemFreePercent 0 100)){throw 'Invalid free percentage.'}
   if($null -ne $c.bootUtc){$null=Convert-DHDate $c.bootUtc}
   if($null -ne $c.replicationFailures -and -not(Test-DHInt $c.replicationFailures 0 100000)){throw 'Invalid replication failures.'}
-  Assert-DHArray $c.replication 300;$keys=@();foreach($r in $c.replication){Assert-DHKeys $r @('partner','partition','lastSuccessUtc','result','consecutiveFailures');if(-not(Test-DHHost $r.partner $Policy.domain) -or $r.partner -ceq $c.host -or $r.partition -cnotin $partitions -or ($null -ne $r.result -and -not(Test-DHInt $r.result 0 4294967295L)) -or ($null -ne $r.consecutiveFailures -and -not(Test-DHInt $r.consecutiveFailures 0 100000))){throw 'Invalid replication row.'};if($null -ne $r.lastSuccessUtc){$null=Convert-DHDate $r.lastSuccessUtc};$keys+=($r.partner+'|'+$r.partition)};Assert-DHUnique $keys
+  Assert-DHArray $c.replication 300;
+  $keys=@();
+  foreach($r in $c.replication){
+      Assert-DHKeys $r @('partner',
+          'partition',
+          'lastSuccessUtc',
+          'result',
+          'consecutiveFailures');
+      if(-not(Test-DHHost $r.partner $Policy.domain) -or
+          $r.partner -ceq $c.host -or
+          $r.partition -cnotin $partitions -or
+          ($null -ne $r.result -and
+          -not(Test-DHInt $r.result 0 4294967295L)) -or
+          ($null -ne $r.consecutiveFailures -and
+          -not(Test-DHInt $r.consecutiveFailures 0 100000))){
+          throw 'Invalid replication row.'
+      };
+      if($null -ne $r.lastSuccessUtc){
+          $null=Convert-DHDate $r.lastSuccessUtc
+      };
+      $keys+=($r.partner+'|'+$r.partition)
+  };
+  Assert-DHUnique $keys
  }
- foreach($q in $x.dns){Assert-DHKeys $q @('id','state','answers');$p=@($Policy.dnsQueries|Where-Object id -ceq $q.id);if($p.Count -ne 1 -or $q.state -cnotin @('Answered','NoData','Unknown')){throw 'Invalid DNS observation.'};$q.answers=Normalize-DHAnswers $p[0] $q.answers $hosts $true;if(($q.state -eq 'Answered') -ne ($q.answers.Count -gt 0)){throw 'Contradictory DNS evidence.'}}
+ foreach($q in $x.dns){
+     Assert-DHKeys $q @('id',
+         'state',
+         'answers');
+     $p=@($Policy.dnsQueries|Where-Object id -ceq $q.id);
+     if($p.Count -ne 1 -or
+         $q.state -cnotin @('Answered',
+         'NoData',
+         'Unknown')){
+         throw 'Invalid DNS observation.'
+     };
+     $q.answers=Normalize-DHAnswers $p[0] $q.answers $hosts $true;
+     if(($q.state -eq 'Answered') -ne ($q.answers.Count -gt 0)){
+         throw 'Contradictory DNS evidence.'
+     }
+ }
  Assert-DHKeys $x.fsmo $script:roles;foreach($k in $script:roles){if($null -ne $x.fsmo[$k] -and -not(Test-DHHost $x.fsmo[$k] $Policy.domain)){throw 'Invalid FSMO evidence.'}}
  $x
 }
 function New-DHD($status,$code,$severity,$en,$pt){@{status=$status;code=$code;severity=$severity;en=$en;pt=$pt}}
 function New-DHRow($id,$subject,$category,$control,$obs,$exp,$d,$x){
- [pscustomobject][ordered]@{id=$id;module='dc-health';subject=$subject;status=$d.status;severity=$d.severity;detailEn="code=$($d.code); $control; observed=$obs; baseline=$exp";detailPt="codigo=$($d.code); $control; observado=$obs; referencia=$exp";recommendationEn=$d.en;recommendationPt=$d.pt;code=$d.code;category=$category;control=$control;observed=$obs;baseline=$exp;snapshotId=$x.id;capturedUtc=$x.capturedUtc;server=$x.server}
+ [pscustomobject][ordered]@{
+     id=$id;
+     module='dc-health';
+     subject=$subject;
+     status=$d.status;
+     severity=$d.severity;
+     detailEn="code=$($d.code); $control; observed=$obs; baseline=$exp";
+     detailPt="codigo=$($d.code); $control; observado=$obs; referencia=$exp";
+     recommendationEn=$d.en;
+     recommendationPt=$d.pt;
+     code=$d.code;
+     category=$category;
+     control=$control;
+     observed=$obs;
+     baseline=$exp;
+     snapshotId=$x.id;
+     capturedUtc=$x.capturedUtc;
+     server=$x.server
+ }
 }
 function Test-DHSet($a,$b){$aa=@($a|Sort-Object);$bb=@($b|Sort-Object);$aa.Count -eq $bb.Count -and ($aa -join '|') -ceq ($bb -join '|')}
 function Get-DHFinding {
@@ -137,14 +242,43 @@ function Get-DHFinding {
  $pm=@{};$am=@{};foreach($c in $Policy.controllers){$pm[$c.host]=$c};foreach($c in $Snapshot.controllers){$am[$c.host]=$c}
  foreach($hostName in @($pm.Keys+$am.Keys|Sort-Object -Unique)){
   $p=if($pm.ContainsKey($hostName)){$pm[$hostName]};$a=if($am.ContainsKey($hostName)){$am[$hostName]};$id=$hostName;$d=$u
-  if($valid){if(-not $a){$d=New-DHD Fail DC_MISSING High 'Reconcile approved topology and directory inventory.' 'Conciliar topologia aprovada e inventário do diretório.'}elseif(-not $p){$d=New-DHD Fail DC_UNAPPROVED High 'Validate unexpected DC registration with infrastructure.' 'Validar registro de DC inesperado com infraestrutura.'}else{$d=$ok}}
+  if($valid){
+      if(-not $a){
+          $d=New-DHD Fail DC_MISSING High 'Reconcile approved topology and directory inventory.' 'Conciliar topologia aprovada e inventário do diretório.'
+      }elseif(-not $p){
+          $d=New-DHD Fail DC_UNAPPROVED High 'Validate unexpected DC registration with infrastructure.' 'Validar registro de DC inesperado com infraestrutura.'
+      }else{
+          $d=$ok
+      }
+  }
   New-DHRow "$id-INVENTORY" $id Inventory Presence $(if($a){'Observed'}else{'Missing'}) 'Approved DC' $d $Snapshot
   if(-not $a -or -not $p){continue}
-  foreach($k in @('site','gc','rodc')){$d=$u;if($valid -and $null -ne $a[$k]){$d=if($a[$k] -ceq $p[$k]){$ok}else{New-DHD Fail DC_ROLE_OR_SITE_DEVIATION High 'Verify site/subnet or DC role with approved topology.' 'Verificar site/sub-rede ou função DC com topologia aprovada.'}};New-DHRow "$id-$k" $id Inventory $k $a[$k] $p[$k] $d $Snapshot}
+  foreach($k in @('site',
+      'gc',
+      'rodc')){
+      $d=$u;
+      if($valid -and
+          $null -ne $a[$k]){
+          $d=if($a[$k] -ceq $p[$k]){
+              $ok
+          }else{
+              New-DHD Fail DC_ROLE_OR_SITE_DEVIATION High 'Verify site/subnet or DC role with approved topology.' 'Verificar site/sub-rede ou função DC com topologia aprovada.'
+          }
+      };
+      New-DHRow "$id-$k" $id Inventory $k $a[$k] $p[$k] $d $Snapshot
+  }
   New-DHRow "$id-OS" $id Inventory OSBuild "$($a.os); $($a.build)" 'Informational' $(if($valid -and $a.os -and $a.build){$info}else{$u}) $Snapshot
   $up=$null;if($a.bootUtc){$b=Convert-DHDate $a.bootUtc;if($b -le $capture){$up=[math]::Floor(($capture-$b).TotalHours)}}
   New-DHRow "$id-UPTIME" $id Inventory UptimeHours $up 'Informational' $(if($valid -and $null -ne $up){$info}else{$u}) $Snapshot
-  $d=$u;if($valid -and $null -ne $a.systemFreePercent){$d=if($a.systemFreePercent -ge $Policy.minSystemFreePercent){$ok}else{New-DHD Fail SYSTEM_DISK_LOW High 'Review system volume capacity and growth; do not delete files automatically.' 'Revisar capacidade e crescimento do volume do sistema; não excluir arquivos automaticamente.'}}
+  $d=$u;
+  if($valid -and
+      $null -ne $a.systemFreePercent){
+      $d=if($a.systemFreePercent -ge $Policy.minSystemFreePercent){
+          $ok
+      }else{
+          New-DHD Fail SYSTEM_DISK_LOW High 'Review system volume capacity and growth; do not delete files automatically.' 'Revisar capacidade e crescimento do volume do sistema; não excluir arquivos automaticamente.'
+      }
+  }
   New-DHRow "$id-DISK" $id Capacity SystemFreePercent $a.systemFreePercent $Policy.minSystemFreePercent $d $Snapshot
   $pn=@{};$an=@{};foreach($n in $p.interfaces){$pn[$n.alias]=$n};foreach($n in $a.interfaces){$an[$n.alias]=$n}
   $idx=0;foreach($alias in @($pn.Keys+$an.Keys|Sort-Object -Unique)){
@@ -159,14 +293,89 @@ function Get-DHFinding {
     New-DHRow "$id-NIC-$idx-$k" $id $(if($k.StartsWith('dns') -or $k -eq 'registerAddresses'){'DNS client'}else{'Network'}) "$alias $k" $(if($o -and $null -ne $o[$k]){$o[$k] -join ', '}else{'Unknown'}) $(if($n){$n[$k] -join ', '}else{'Not approved'}) $d $Snapshot
    }
   }
-  foreach($s in $p.services){$d=$u;$v=$a.services[$s];if($valid -and $v -ne 'Unknown'){$d=if($v -eq 'Running'){$ok}else{New-DHD Fail ESSENTIAL_SERVICE_NOT_RUNNING High 'Investigate service state, dependencies and Windows events; do not restart automatically.' 'Investigar estado, dependências e eventos Windows; não reiniciar automaticamente.'}};New-DHRow "$id-SVC-$s" $id Services $s $v Running $d $Snapshot}
-  foreach($s in @('SYSVOL','NETLOGON')){$d=$u;if($valid -and $a.sharesComplete){$d=if($s -in $a.shares){$ok}else{New-DHD Fail ESSENTIAL_SHARE_MISSING High 'Review SYSVOL/NETLOGON publication and DFSR health; do not recreate shares.' 'Revisar publicação SYSVOL/NETLOGON e saúde DFSR; não recriar shares.'}};New-DHRow "$id-SHARE-$s" $id Shares $s $(if($s -in $a.shares){'Present'}else{'Not observed'}) Present $d $Snapshot}
-  $d=$u;if($valid -and $a.ntpMode){$d=if($a.ntpMode -ceq $p.ntpMode){$ok}else{New-DHD Fail TIME_MODE_DEVIATION High 'Validate intended domain time hierarchy and policy.' 'Validar hierarquia de tempo do domínio e política.'}};New-DHRow "$id-TIME-MODE" $id Time NTPMode $a.ntpMode $p.ntpMode $d $Snapshot
-  $d=$u;if($valid -and $a.ntpSource){$d=if($a.ntpSource -in $p.ntpSources){$ok}else{New-DHD Fail TIME_SOURCE_DEVIATION High 'Verify trusted source and time service configuration.' 'Verificar fonte confiável e configuração de tempo.'}};New-DHRow "$id-TIME-SOURCE" $id Time NTPSource $a.ntpSource ($p.ntpSources -join ', ') $d $Snapshot
-  $d=$u;if($valid -and $null -ne $a.clockOffsetSeconds){$d=if([math]::Abs($a.clockOffsetSeconds) -le $Policy.maxClockOffsetSeconds){$ok}else{New-DHD Fail CLOCK_OFFSET_DEVIATION High 'Corroborate skew against trusted reference before correction.' 'Corroborar desvio com referência confiável antes de corrigir.'}};New-DHRow "$id-TIME-OFFSET" $id Time ClockOffsetSeconds $a.clockOffsetSeconds "Absolute <= $($Policy.maxClockOffsetSeconds)" $d $Snapshot
-  $d=$u;if($valid -and $null -ne $a.replicationFailures){$d=if($a.replicationFailures -eq 0){$ok}else{New-DHD Fail REPLICATION_FAILURES High 'Investigate recorded replication failures and dependencies.' 'Investigar falhas de replicação registradas e dependências.'}};New-DHRow "$id-REPL-FAILURES" $id Replication FailureCount $a.replicationFailures 0 $d $Snapshot
+  foreach($s in $p.services){
+      $d=$u;
+      $v=$a.services[$s];
+      if($valid -and
+          $v -ne 'Unknown'){
+          $d=if($v -eq 'Running'){
+              $ok
+          }else{
+              New-DHD Fail ESSENTIAL_SERVICE_NOT_RUNNING High 'Investigate service state, dependencies and Windows events; do not restart automatically.' 'Investigar estado, dependências e eventos Windows; não reiniciar automaticamente.'
+          }
+      };
+      New-DHRow "$id-SVC-$s" $id Services $s $v Running $d $Snapshot
+  }
+  foreach($s in @('SYSVOL',
+      'NETLOGON')){
+      $d=$u;
+      if($valid -and
+          $a.sharesComplete){
+          $d=if($s -in $a.shares){
+              $ok
+          }else{
+              New-DHD Fail ESSENTIAL_SHARE_MISSING High 'Review SYSVOL/NETLOGON publication and DFSR health; do not recreate shares.' 'Revisar publicação SYSVOL/NETLOGON e saúde DFSR; não recriar shares.'
+          }
+      };
+      New-DHRow "$id-SHARE-$s" $id Shares $s $(if($s -in $a.shares){
+          'Present'
+      }else{
+          'Not observed'
+      }) Present $d $Snapshot
+  }
+  $d=$u;
+  if($valid -and
+      $a.ntpMode){
+      $d=if($a.ntpMode -ceq $p.ntpMode){
+          $ok
+      }else{
+          New-DHD Fail TIME_MODE_DEVIATION High 'Validate intended domain time hierarchy and policy.' 'Validar hierarquia de tempo do domínio e política.'
+      }
+  };
+  New-DHRow "$id-TIME-MODE" $id Time NTPMode $a.ntpMode $p.ntpMode $d $Snapshot
+  $d=$u;
+  if($valid -and
+      $a.ntpSource){
+      $d=if($a.ntpSource -in $p.ntpSources){
+          $ok
+      }else{
+          New-DHD Fail TIME_SOURCE_DEVIATION High 'Verify trusted source and time service configuration.' 'Verificar fonte confiável e configuração de tempo.'
+      }
+  };
+  New-DHRow "$id-TIME-SOURCE" $id Time NTPSource $a.ntpSource ($p.ntpSources -join ', ') $d $Snapshot
+  $d=$u;
+  if($valid -and
+      $null -ne $a.clockOffsetSeconds){
+      $d=if([math]::Abs($a.clockOffsetSeconds) -le $Policy.maxClockOffsetSeconds){
+          $ok
+      }else{
+          New-DHD Fail CLOCK_OFFSET_DEVIATION High 'Corroborate skew against trusted reference before correction.' 'Corroborar desvio com referência confiável antes de corrigir.'
+      }
+  };
+  New-DHRow "$id-TIME-OFFSET" $id Time ClockOffsetSeconds $a.clockOffsetSeconds "Absolute <= $($Policy.maxClockOffsetSeconds)" $d $Snapshot
+  $d=$u;
+  if($valid -and
+      $null -ne $a.replicationFailures){
+      $d=if($a.replicationFailures -eq 0){
+          $ok
+      }else{
+          New-DHD Fail REPLICATION_FAILURES High 'Investigate recorded replication failures and dependencies.' 'Investigar falhas de replicação registradas e dependências.'
+      }
+  };
+  New-DHRow "$id-REPL-FAILURES" $id Replication FailureCount $a.replicationFailures 0 $d $Snapshot
   $pr=@{};$ar=@{};foreach($r in $p.replication){$pr[$r.partner+'|'+$r.partition]=$r};foreach($r in $a.replication){$ar[$r.partner+'|'+$r.partition]=$r}
-  $d=$u;if($valid -and $a.replicationComplete){$d=if(-not $pr.Count -and -not $ar.Count){$nopeer}elseif(Test-DHSet @($pr.Keys) @($ar.Keys)){$ok}else{New-DHD Fail REPLICATION_TOPOLOGY_DEVIATION High 'Compare scoped inbound partners and naming contexts with approved topology.' 'Comparar parceiros de entrada e partições do escopo com topologia aprovada.'}}
+  $d=$u;
+  if($valid -and
+      $a.replicationComplete){
+      $d=if(-not $pr.Count -and
+          -not $ar.Count){
+          $nopeer
+      }elseif(Test-DHSet @($pr.Keys) @($ar.Keys)){
+          $ok
+      }else{
+          New-DHD Fail REPLICATION_TOPOLOGY_DEVIATION High 'Compare scoped inbound partners and naming contexts with approved topology.' 'Comparar parceiros de entrada e partições do escopo com topologia aprovada.'
+      }
+  }
   New-DHRow "$id-REPL-COVERAGE" $id Replication InboundTopology $ar.Count $pr.Count $d $Snapshot
   $i=0;foreach($key in @($pr.Keys+$ar.Keys|Sort-Object -Unique)){
    $i++;$r=if($ar.ContainsKey($key)){$ar[$key]};$d=$u;$age=$null
@@ -174,17 +383,60 @@ function Get-DHFinding {
     if(-not $r){$d=New-DHD Fail EXPECTED_PARTNER_MISSING High 'Verify expected inbound replication connection.' 'Verificar conexão de replicação de entrada esperada.'}
     elseif(-not $pr.ContainsKey($key)){$d=New-DHD Fail UNEXPECTED_PARTNER Medium 'Verify topology and naming context authorization.' 'Verificar topologia e autorização da partição.'}
     elseif(($null -ne $r.result -and $r.result -ne 0) -or ($null -ne $r.consecutiveFailures -and $r.consecutiveFailures -gt 0)){$d=New-DHD Fail PARTNER_REPLICATION_ERROR High 'Investigate recorded result and consecutive failures.' 'Investigar resultado registrado e falhas consecutivas.'}
-    elseif($r.lastSuccessUtc -and $null -ne $r.result -and $null -ne $r.consecutiveFailures){$dt=Convert-DHDate $r.lastSuccessUtc;if($dt -le $capture){$age=[math]::Round(($capture-$dt).TotalHours,2);$d=if(($capture-$dt).TotalHours -gt $Policy.maxReplicationAgeHours){New-DHD Fail STALE_REPLICATION High 'Investigate latest successful inbound replication relative to schedule.' 'Investigar última replicação de entrada frente ao agendamento.'}else{$ok}}}
+    elseif($r.lastSuccessUtc -and
+        $null -ne $r.result -and
+        $null -ne $r.consecutiveFailures){
+        $dt=Convert-DHDate $r.lastSuccessUtc;
+        if($dt -le $capture){
+            $age=[math]::Round(($capture-$dt).TotalHours,
+                2);
+            $d=if(($capture-$dt).TotalHours -gt $Policy.maxReplicationAgeHours){
+                New-DHD Fail STALE_REPLICATION High 'Investigate latest successful inbound replication relative to schedule.' 'Investigar última replicação de entrada frente ao agendamento.'
+            }else{
+                $ok
+            }
+        }
+    }
    }
    $obs=if($r){"result=$($r.result); failures=$($r.consecutiveFailures); lastSuccess=$($r.lastSuccessUtc); ageHours=$age"}else{'Missing'}
    New-DHRow "$id-REPL-$i" $id Replication $key $obs "Success within $($Policy.maxReplicationAgeHours)h; result 0" $d $Snapshot
   }
  }
  $dq=@{};foreach($q in $Snapshot.dns){$dq[$q.id]=$q}
- foreach($p in $Policy.dnsQueries){$q=if($dq.ContainsKey($p.id)){$dq[$p.id]};$d=$u;if($scope -and $q -and $q.state -ne 'Unknown'){$d=if($q.state -eq 'Answered' -and (Test-DHSet $q.answers $p.expected)){$ok}else{New-DHD Fail DNS_RECORD_DEVIATION High 'Validate DNS registration, zone data and resolver response; do not modify records.' 'Validar registro DNS, dados da zona e resposta do resolvedor; não alterar registros.'}}
+ foreach($p in $Policy.dnsQueries){
+     $q=if($dq.ContainsKey($p.id)){
+         $dq[$p.id]
+     };
+     $d=$u;
+     if($scope -and
+         $q -and
+         $q.state -ne 'Unknown'){
+         $d=if($q.state -eq 'Answered' -and
+             (Test-DHSet $q.answers $p.expected)){
+             $ok
+         }else{
+             New-DHD Fail DNS_RECORD_DEVIATION High 'Validate DNS registration, zone data and resolver response; do not modify records.' 'Validar registro DNS, dados da zona e resposta do resolvedor; não alterar registros.'
+         }
+     }
   New-DHRow "DNS-$($p.id)" "DNS $($p.resolver)" 'DNS records' "$($p.type) $($p.name)" $(if($q){"$($q.state): $($q.answers -join ', ')"}) ($p.expected -join ', ') $d $Snapshot
  }
- foreach($r in $script:roles){$d=$u;if($valid -and $Snapshot.fsmo[$r]){$v=$Snapshot.fsmo[$r];if($am.ContainsKey($v) -and $null -ne $am[$v].rodc){$d=if($v -ceq $Policy.fsmo[$r] -and -not $am[$v].rodc){$ok}else{New-DHD Fail FSMO_HOLDER_DEVIATION High 'Verify role holder and topology; never transfer or seize automatically.' 'Verificar detentor da função e topologia; nunca transferir ou tomar automaticamente.'}}};New-DHRow "FSMO-$r" DOMAIN FSMO $r $Snapshot.fsmo[$r] $Policy.fsmo[$r] $d $Snapshot}
+ foreach($r in $script:roles){
+     $d=$u;
+     if($valid -and
+         $Snapshot.fsmo[$r]){
+         $v=$Snapshot.fsmo[$r];
+         if($am.ContainsKey($v) -and
+             $null -ne $am[$v].rodc){
+             $d=if($v -ceq $Policy.fsmo[$r] -and
+                 -not $am[$v].rodc){
+                 $ok
+             }else{
+                 New-DHD Fail FSMO_HOLDER_DEVIATION High 'Verify role holder and topology; never transfer or seize automatically.' 'Verificar detentor da função e topologia; nunca transferir ou tomar automaticamente.'
+             }
+         }
+     };
+     New-DHRow "FSMO-$r" DOMAIN FSMO $r $Snapshot.fsmo[$r] $Policy.fsmo[$r] $d $Snapshot
+ }
 }
 function Initialize-DHLab {if(-not $IsWindows){throw 'Windows RSAT ActiveDirectory, DNSClient and WinRM required.'};Import-Module ActiveDirectory -ErrorAction Stop;Import-Module DnsClient -ErrorAction Stop}
 function Read-DHDomain($Domain,$Server){Get-ADDomain -Identity $Domain -Server $Server -ErrorAction Stop}
@@ -219,12 +471,37 @@ function Read-DHRemote($Computer){
   try{$result.shares=@(Get-SmbShare -ErrorAction Stop|Where-Object Name -in @('SYSVOL','NETLOGON')|ForEach-Object Name)}catch{}
   try{$v=(Get-ItemProperty -LiteralPath 'HKLM:\SYSTEM\CurrentControlSet\Services\W32Time\Parameters' -Name Type -ErrorAction Stop).Type;if($v -in @('NT5DS','NTP','AllSync','NoSync')){$result.ntpMode=$v}}catch{}
   try{$v=@(& "$env:SystemRoot\System32\w32tm.exe" /query /source 2>$null);if($LASTEXITCODE -eq 0 -and $v.Count -eq 1){$result.ntpSource=[string]$v[0]}}catch{}
-  try{$os=Get-CimInstance Win32_OperatingSystem -ErrorAction Stop;$result.os=[string]$os.Caption;$result.build=[string]$os.BuildNumber;if($os.LastBootUpTime -is [datetime] -and $os.LastBootUpTime.Kind -ne [DateTimeKind]::Unspecified){$result.bootUtc=$os.LastBootUpTime.ToUniversalTime().ToString("yyyy-MM-dd'T'HH:mm:ss'Z'")}
+  try{
+      $os=Get-CimInstance Win32_OperatingSystem -ErrorAction Stop;
+      $result.os=[string]$os.Caption;
+      $result.build=[string]$os.BuildNumber;
+      if($os.LastBootUpTime -is [datetime] -and
+          $os.LastBootUpTime.Kind -ne [DateTimeKind]::Unspecified){
+          $result.bootUtc=$os.LastBootUpTime.ToUniversalTime().ToString("yyyy-MM-dd'T'HH:mm:ss'Z'")
+      }
    $disk=Get-CimInstance Win32_LogicalDisk -ErrorAction Stop|Where-Object DeviceID -eq $os.SystemDrive;if(@($disk).Count -eq 1 -and $disk.Size -gt 0 -and $null -ne $disk.FreeSpace){$result.systemFreePercent=[int][math]::Floor(100*$disk.FreeSpace/$disk.Size)}
   }catch{}
   ConvertTo-Json -InputObject $result -Depth 12 -Compress
  }
- try{if(-not (Wait-Job $job -Timeout 75) -or $job.State -ne 'Completed'){throw 'Remote read did not complete.'};$raw=@(Receive-Job $job -ErrorAction Stop);if($raw.Count -ne 1 -or $raw[0] -isnot [string]){throw 'Unexpected remote output.'};$raw[0]|ConvertFrom-Json -AsHashtable -DateKind String}finally{if($job.State -notin @('Completed','Failed','Stopped')){Stop-Job $job -ErrorAction SilentlyContinue};Remove-Job $job -Force -ErrorAction SilentlyContinue}
+ try{
+     if(-not (Wait-Job $job -Timeout 75) -or
+         $job.State -ne 'Completed'){
+         throw 'Remote read did not complete.'
+     };
+     $raw=@(Receive-Job $job -ErrorAction Stop);
+     if($raw.Count -ne 1 -or
+         $raw[0] -isnot [string]){
+         throw 'Unexpected remote output.'
+     };
+     $raw[0]|ConvertFrom-Json -AsHashtable -DateKind String
+ }finally{
+     if($job.State -notin @('Completed',
+         'Failed',
+         'Stopped')){
+         Stop-Job $job -ErrorAction SilentlyContinue
+     };
+     Remove-Job $job -Force -ErrorAction SilentlyContinue
+ }
 }
 function Get-DHLabSnapshot {
  [CmdletBinding()]param([Parameter(Mandatory)][System.Collections.IDictionary]$Policy,[Parameter(Mandatory)][string]$Server,[switch]$AuthorizeLabRead)
@@ -235,12 +512,45 @@ function Get-DHLabSnapshot {
  if($d.DNSRoot -cne $domain -or $d.Forest -cne $domain -or $forest.RootDomain -cne $domain -or @($forest.Domains).Count -ne 1 -or @($forest.Domains)[0] -cne $domain){throw 'Single-domain laboratory identity mismatch.'}
  $raw=@(Read-DHDCs $Server);if($raw.Count -gt 60){throw 'Controller limit; no partial export.'}
  $seen=@{};$approved=@($p.controllers|ForEach-Object {$_.host});$dnMap=@{}
- foreach($dc in $raw){$h=([string](Get-DHProp $dc HostName)).ToLowerInvariant();if(-not(Test-DHHost $h $domain) -or $seen.ContainsKey($h) -or (Get-DHProp $dc Domain) -ne $domain){throw 'Unexpected controller identity; no remote queries.'};$seen[$h]=1;$n=Get-DHProp $dc NTDSSettingsObjectDN;if($n -and (Test-DHText $n 1000)){$dnMap[$n]=$h}}
+ foreach($dc in $raw){
+     $h=([string](Get-DHProp $dc HostName)).ToLowerInvariant();
+     if(-not(Test-DHHost $h $domain) -or
+         $seen.ContainsKey($h) -or
+         (Get-DHProp $dc Domain) -ne $domain){
+         throw 'Unexpected controller identity; no remote queries.'
+     };
+     $seen[$h]=1;
+     $n=Get-DHProp $dc NTDSSettingsObjectDN;
+     if($n -and
+         (Test-DHText $n 1000)){
+         $dnMap[$n]=$h
+     }
+ }
  $rows=@(foreach($dc in $raw){
   $h=([string](Get-DHProp $dc HostName)).ToLowerInvariant()
   $svc=@{};foreach($s in $script:services){$svc[$s]='Unknown'}
   $site=Get-DHProp $dc Site;if(-not(Test-DHText $site 100)){$site=$null};$gc=Get-DHProp $dc IsGlobalCatalog;if($gc -isnot [bool]){$gc=$null};$rodc=Get-DHProp $dc IsReadOnly;if($rodc -isnot [bool]){$rodc=$null}
-  $r=@{host=$h;site=$site;gc=$gc;rodc=$rodc;networkComplete=$false;interfaces=@();services=$svc;sharesComplete=$false;shares=@();ntpMode=$null;ntpSource=$null;clockOffsetSeconds=$null;replicationComplete=$false;replication=@();replicationFailures=$null;os=$null;build=$null;systemFreePercent=$null;bootUtc=$null}
+  $r=@{
+      host=$h;
+      site=$site;
+      gc=$gc;
+      rodc=$rodc;
+      networkComplete=$false;
+      interfaces=@();
+      services=$svc;
+      sharesComplete=$false;
+      shares=@();
+      ntpMode=$null;
+      ntpSource=$null;
+      clockOffsetSeconds=$null;
+      replicationComplete=$false;
+      replication=@();
+      replicationFailures=$null;
+      os=$null;
+      build=$null;
+      systemFreePercent=$null;
+      bootUtc=$null
+  }
   if($h -cin $approved){
    try{
     $v=Read-DHRemote $h
@@ -300,7 +610,25 @@ function Export-DHDashboard {
   $sections=@(foreach($grp in @($Findings|Group-Object subject|Sort-Object Name)){
    $f=@($grp.Group|Where-Object status -eq Fail).Count;$un=@($grp.Group|Where-Object status -eq Unknown).Count
    $summaryText=if($pt){"$f inconformidades, $un indeterminadas"}else{"$f failures, $un unknown"}
-   $table=@(foreach($row in @($grp.Group|Sort-Object category,control)){ $rec=if($pt){$row.recommendationPt}else{$row.recommendationEn};$cat=if($pt){$categories[$row.category]}else{$row.category};$sev=if($pt){$severity[$row.severity]}else{$row.severity};"<tr><td>$(Escape-DHHtml $cat)<br><b>$(Escape-DHHtml $row.control)</b></td><td><span class='pill $($row.status)'>$(Escape-DHHtml $map[$row.status])</span><br>$(Escape-DHHtml $sev)</td><td>$(Escape-DHHtml $row.observed)</td><td>$(Escape-DHHtml $row.baseline)</td><td>$(Escape-DHHtml $rec)</td></tr>"}) -join ''
+   $table=@(foreach($row in @($grp.Group|Sort-Object category,
+       control)){
+       $rec=if($pt){
+           $row.recommendationPt
+       }else{
+           $row.recommendationEn
+       };
+       $cat=if($pt){
+           $categories[$row.category]
+       }else{
+           $row.category
+       };
+       $sev=if($pt){
+           $severity[$row.severity]
+       }else{
+           $row.severity
+       };
+       "<tr><td>$(Escape-DHHtml $cat)<br><b>$(Escape-DHHtml $row.control)</b></td><td><span class='pill $($row.status)'>$(Escape-DHHtml $map[$row.status])</span><br>$(Escape-DHHtml $sev)</td><td>$(Escape-DHHtml $row.observed)</td><td>$(Escape-DHHtml $row.baseline)</td><td>$(Escape-DHHtml $rec)</td></tr>"
+   }) -join ''
    $headers=if($pt){@('Controle','Situação','Observado','Referência','Tratamento recomendado')}else{@('Control','Status','Observed','Baseline','Recommended treatment')}
    "<details open><summary>$(Escape-DHHtml $grp.Name) <small>$(Escape-DHHtml $summaryText)</small></summary><div class='scroll'><table><thead><tr>$(@($headers|ForEach-Object {"<th>$(Escape-DHHtml $_)</th>"}) -join '')</tr></thead><tbody>$table</tbody></table></div></details>"
   }) -join ''

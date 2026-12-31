@@ -22,7 +22,16 @@ function Read-LCPolicy {
  [CmdletBinding()]param([Parameter(Mandatory)][string]$Path)
  $p=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable -DateKind String
  Assert-LCKeys $p @('schemaVersion','mode','domain','fixtureAsOfUtc','slaHours','registryComplete','records')
- if(($p.schemaVersion -isnot [int] -and $p.schemaVersion -isnot [long]) -or $p.schemaVersion -ne 1 -or $p.mode -cnotin @('Fixture','AuthorizedLab') -or $p.domain -isnot [string] -or $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com'))){throw 'Invalid policy scope.'}
+ if(($p.schemaVersion -isnot [int] -and
+     $p.schemaVersion -isnot [long]) -or
+     $p.schemaVersion -ne 1 -or
+     $p.mode -cnotin @('Fixture',
+     'AuthorizedLab') -or
+     $p.domain -isnot [string] -or
+     $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or
+     (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com'))){
+     throw 'Invalid policy scope.'
+ }
  $fixture=$p.mode -eq 'Fixture';$suffix=Get-LCSuffix $p.domain
  if($fixture){$null=Convert-LCDate $p.fixtureAsOfUtc}elseif($null -ne $p.fixtureAsOfUtc){throw 'Lab requires current UTC.'}
  Assert-LCKeys $p.slaHours @('Joiner','Mover','Leaver')
@@ -59,7 +68,19 @@ function Read-LCFixture {
  $seen=@{};$ids=@{};$suffix='DC=corp,DC=example,DC=com'
  foreach($a in $x.accounts){
   Assert-LCKeys $a @('id','guid','name','enabled','employeeId','department','ou','directGroups','groupsComplete','complete')
-  if(-not(Test-LCGuid $a.guid) -or $seen.ContainsKey($a.guid) -or $a.id -isnot [string] -or $a.id -cnotmatch '^LAB-A\d{3,8}$' -or $ids.ContainsKey($a.id) -or $a.name -isnot [string] -or $a.name -cnotmatch '^LAB-[A-Z0-9-]+$' -or ($null -ne $a.enabled -and $a.enabled -isnot [bool]) -or $a.groupsComplete -isnot [bool] -or $a.complete -isnot [bool]){throw 'Invalid account.'}
+  if(-not(Test-LCGuid $a.guid) -or
+      $seen.ContainsKey($a.guid) -or
+      $a.id -isnot [string] -or
+      $a.id -cnotmatch '^LAB-A\d{3,8}$' -or
+      $ids.ContainsKey($a.id) -or
+      $a.name -isnot [string] -or
+      $a.name -cnotmatch '^LAB-[A-Z0-9-]+$' -or
+      ($null -ne $a.enabled -and
+      $a.enabled -isnot [bool]) -or
+      $a.groupsComplete -isnot [bool] -or
+      $a.complete -isnot [bool]){
+      throw 'Invalid account.'
+  }
   if($null -ne $a.employeeId -and ($a.employeeId -isnot [string] -or $a.employeeId -cnotmatch '^LAB-E\d{3,8}$')){throw 'Invalid employee identifier.'}
   if($null -ne $a.department -and ($a.department -isnot [string] -or $a.department -cnotmatch '^LAB-[A-Z0-9-]+$')){throw 'Invalid department.'}
   if($null -ne $a.ou -and (-not(Test-LCOU $a.ou $suffix) -or $a.ou -cnotmatch '^OU=LAB-[A-Z0-9-]+(?:,OU=LAB-[A-Z0-9-]+)*,DC=corp,DC=example,DC=com$')){throw 'Invalid OU.'}
@@ -78,11 +99,44 @@ function Get-LCAuditFinding {
  elseif($Policy.records.Count -eq 0 -and $Snapshot.accounts.Count -eq 0){New-LCFinding 'LC-SCOPE' 'INVENTORY' NotApplicable Low 'Empty synthetic inventory.' 'Inventário fictício vazio.' 'Confirm expected scope.' 'Confirmar escopo esperado.'}
  $i=0;$rank=@{Low=0;Medium=1;High=2;Critical=3}
  foreach($r in $Policy.records){
-  $i++;$a=$null;if($null -ne $r.guid){$a=$data[$r.guid]};$candidateCount=0;if($null -eq $r.guid -and $byEmployee.ContainsKey($r.employeeId)){$candidateCount=$byEmployee[$r.employeeId].Count};$effective=Convert-LCDate $r.effectiveUtc;$deadline=$effective.AddHours($Policy.slaHours[$r.event]);$due=$AsOf -ge $deadline;$started=$AsOf -ge $effective
+  $i++;
+  $a=$null;
+  if($null -ne $r.guid){
+      $a=$data[$r.guid]
+  };
+  $candidateCount=0;
+  if($null -eq $r.guid -and
+      $byEmployee.ContainsKey($r.employeeId)){
+      $candidateCount=$byEmployee[$r.employeeId].Count
+  };
+  $effective=Convert-LCDate $r.effectiveUtc;
+  $deadline=$effective.AddHours($Policy.slaHours[$r.event]);
+  $due=$AsOf -ge $deadline;
+  $started=$AsOf -ge $effective
   $hits=[System.Collections.Generic.List[object]]::new();$unknown=[System.Collections.Generic.List[string]]::new();$pending=[System.Collections.Generic.List[string]]::new()
   $status='Unknown';$severity='Medium';$complete=$coverage -and $null -ne $a -and $a.complete -and $a.groupsComplete
-  $recEn=switch($r.event){'Joiner'{'Confirm start date and approve provisioning of only required role access.'};'Mover'{'Confirm new role, approve removal of obsolete access and assignment of required access.'};'Leaver'{'Confirm separation, verify dependencies and approve offboarding or retention; validate sessions and other systems separately.'}}
-  $recPt=switch($r.event){'Joiner'{'Confirmar admissão e aprovar provisionamento apenas do acesso necessário.'};'Mover'{'Confirmar nova função, aprovar remoção de acessos obsoletos e concessão dos necessários.'};'Leaver'{'Confirmar desligamento, dependências e aprovar revogação ou retenção; validar sessões e outros sistemas separadamente.'}}
+  $recEn=switch($r.event){
+      'Joiner'{
+          'Confirm start date and approve provisioning of only required role access.'
+      };
+      'Mover'{
+          'Confirm new role, approve removal of obsolete access and assignment of required access.'
+      };
+      'Leaver'{
+          'Confirm separation, verify dependencies and approve offboarding or retention; validate sessions and other systems separately.'
+      }
+  }
+  $recPt=switch($r.event){
+      'Joiner'{
+          'Confirmar admissão e aprovar provisionamento apenas do acesso necessário.'
+      };
+      'Mover'{
+          'Confirmar nova função, aprovar remoção de acessos obsoletos e concessão dos necessários.'
+      };
+      'Leaver'{
+          'Confirmar desligamento, dependências e aprovar revogação ou retenção; validar sessões e outros sistemas separadamente.'
+      }
+  }
   if($candidateCount -gt 0){$unknown.Add('JOINER_GUID_BINDING_UNVERIFIED')}
   elseif(-not $started){
    if($r.event -eq 'Joiner' -and $null -ne $a -and $a.enabled -eq $true){$hits.Add(@{code='EARLY_ENABLED';risk='High'})}

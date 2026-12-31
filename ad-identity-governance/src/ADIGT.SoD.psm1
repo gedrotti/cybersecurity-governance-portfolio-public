@@ -4,14 +4,33 @@ function Assert-SoDKeys($o,[string[]]$keys){if($o -isnot [System.Collections.IDi
 function Test-SoDGuid($v){$v -is [string] -and $v -cmatch '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' -and $v -ne '00000000-0000-0000-0000-000000000000'}
 function Test-SoDSid($v){$v -is [string] -and $v -cmatch '^S-1-5-21-\d{1,10}-\d{1,10}-\d{1,10}-\d{1,10}$'}
 function Test-SoDText($v,$max){$v -is [string] -and $v.Length -le $max -and -not [string]::IsNullOrWhiteSpace($v) -and $v -notmatch '[\x00-\x1f\x7f]'}
-function Convert-SoDDate($v){if($v -isnot [string] -or $v -notmatch '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'){throw 'UTC ISO timestamp required.'};[DateTimeOffset]::ParseExact($v,"yyyy-MM-dd'T'HH:mm:ss'Z'",[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::AssumeUniversal)}
+function Convert-SoDDate($v){
+    if($v -isnot [string] -or
+        $v -notmatch '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'){
+        throw 'UTC ISO timestamp required.'
+    };
+    [DateTimeOffset]::ParseExact($v,
+        "yyyy-MM-dd'T'HH:mm:ss'Z'",
+        [Globalization.CultureInfo]::InvariantCulture,
+        [Globalization.DateTimeStyles]::AssumeUniversal)
+}
 function Assert-SoDArray($v,$max){if($v -isnot [array] -or $v.Count -gt $max){throw 'Invalid array or size.'}}
 function Test-SoDId($v){$v -is [string] -and $v -cmatch '^[A-Z0-9][A-Z0-9_-]{0,79}$'}
 function Read-SoDPolicy {
  [CmdletBinding()]param([Parameter(Mandatory)][string]$Path)
  $p=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable -DateKind String
  Assert-SoDKeys $p @('schemaVersion','mode','domain','fixtureAsOfUtc','maxSnapshotAgeHours','registryComplete','principals','groups','rules','exceptions')
- if(($p.schemaVersion -isnot [long] -and $p.schemaVersion -isnot [int]) -or $p.schemaVersion -ne 1 -or $p.mode -cnotin @('Fixture','AuthorizedLab') -or $p.domain -isnot [string] -or $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com')) -or $p.registryComplete -isnot [bool]){throw 'Invalid policy scope.'}
+ if(($p.schemaVersion -isnot [long] -and
+     $p.schemaVersion -isnot [int]) -or
+     $p.schemaVersion -ne 1 -or
+     $p.mode -cnotin @('Fixture',
+     'AuthorizedLab') -or
+     $p.domain -isnot [string] -or
+     $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or
+     (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com')) -or
+     $p.registryComplete -isnot [bool]){
+     throw 'Invalid policy scope.'
+ }
  if($p.mode -eq 'Fixture'){$null=Convert-SoDDate $p.fixtureAsOfUtc}elseif($null -ne $p.fixtureAsOfUtc){throw 'Lab requires current UTC.'}
  if(($p.maxSnapshotAgeHours -isnot [long] -and $p.maxSnapshotAgeHours -isnot [int]) -or $p.maxSnapshotAgeHours -lt 1 -or $p.maxSnapshotAgeHours -gt 720){throw 'Invalid freshness threshold.'}
  Assert-SoDArray $p.principals 20000;Assert-SoDArray $p.groups 500;Assert-SoDArray $p.rules 500;Assert-SoDArray $p.exceptions 50000
@@ -31,7 +50,23 @@ function Read-SoDPolicy {
  $rules=@{};$pairs=@{}
  foreach($r in $p.rules){
   Assert-SoDKeys $r @('id','leftSid','rightSid','risk','ownerPersonId')
-  if(-not(Test-SoDId $r.id) -or $rules.ContainsKey($r.id) -or ($p.mode -eq 'Fixture' -and $r.id -cnotmatch '^LAB-SOD-[A-Z0-9-]+$') -or -not(Test-SoDSid $r.leftSid) -or -not(Test-SoDSid $r.rightSid) -or $r.leftSid -eq $r.rightSid -or -not $groups.ContainsKey($r.leftSid) -or -not $groups.ContainsKey($r.rightSid) -or $r.risk -cnotin @('Critical','High','Medium','Low') -or -not(Test-SoDId $r.ownerPersonId) -or -not $persons.ContainsKey($r.ownerPersonId)){throw 'Invalid conflict rule.'}
+  if(-not(Test-SoDId $r.id) -or
+      $rules.ContainsKey($r.id) -or
+      ($p.mode -eq 'Fixture' -and
+      $r.id -cnotmatch '^LAB-SOD-[A-Z0-9-]+$') -or
+      -not(Test-SoDSid $r.leftSid) -or
+      -not(Test-SoDSid $r.rightSid) -or
+      $r.leftSid -eq $r.rightSid -or
+      -not $groups.ContainsKey($r.leftSid) -or
+      -not $groups.ContainsKey($r.rightSid) -or
+      $r.risk -cnotin @('Critical',
+      'High',
+      'Medium',
+      'Low') -or
+      -not(Test-SoDId $r.ownerPersonId) -or
+      -not $persons.ContainsKey($r.ownerPersonId)){
+      throw 'Invalid conflict rule.'
+  }
   $pair=(@($r.leftSid,$r.rightSid)|Sort-Object) -join '|'
   if($pairs.ContainsKey($pair)){throw 'Duplicate unordered conflict pair.'}
   $pairs[$pair]=1;$rules[$r.id]=$r
@@ -39,7 +74,18 @@ function Read-SoDPolicy {
  $ep=@{};$ids=@{}
  foreach($e in $p.exceptions){
   Assert-SoDKeys $e @('id','ruleId','personId','approverPersonId','approvedUtc','expiresUtc','reference','compensatingControlRef')
-  if(-not(Test-SoDId $e.id) -or $ids.ContainsKey($e.id) -or -not(Test-SoDId $e.ruleId) -or -not $rules.ContainsKey($e.ruleId) -or -not(Test-SoDId $e.personId) -or -not $persons.ContainsKey($e.personId) -or -not(Test-SoDId $e.approverPersonId) -or -not(Test-SoDText $e.reference 120) -or -not(Test-SoDText $e.compensatingControlRef 120) -or (Convert-SoDDate $e.approvedUtc) -ge (Convert-SoDDate $e.expiresUtc)){throw 'Invalid exception record.'}
+  if(-not(Test-SoDId $e.id) -or
+      $ids.ContainsKey($e.id) -or
+      -not(Test-SoDId $e.ruleId) -or
+      -not $rules.ContainsKey($e.ruleId) -or
+      -not(Test-SoDId $e.personId) -or
+      -not $persons.ContainsKey($e.personId) -or
+      -not(Test-SoDId $e.approverPersonId) -or
+      -not(Test-SoDText $e.reference 120) -or
+      -not(Test-SoDText $e.compensatingControlRef 120) -or
+      (Convert-SoDDate $e.approvedUtc) -ge (Convert-SoDDate $e.expiresUtc)){
+      throw 'Invalid exception record.'
+  }
   if($p.mode -eq 'Fixture'){foreach($v in @($e.id,$e.reference,$e.compensatingControlRef)){if($v -cnotmatch '^LAB-[A-Z0-9-]+$'){throw 'Synthetic exception references required.'}}}
   $key="$($e.personId)|$($e.ruleId)";if($ep.ContainsKey($key)){throw 'Ambiguous exception per person and rule.'};$ep[$key]=1;$ids[$e.id]=1
  }
@@ -72,7 +118,38 @@ function New-SoDFinding($id,$status,$risk,$code,$person,$rule,$left,$right,$exce
  $r=(@($right|ForEach-Object {"$($_.guid):$($_.source):enabled=$($_.enabled)"})|Sort-Object) -join ';'
  $eid=if($exception){$exception.id}else{''};$ref=if($exception){$exception.reference}else{''};$cc=if($exception){$exception.compensatingControlRef}else{''};$expiry=if($exception){$exception.expiresUtc}else{''}
  $owner=if($rule){$rule.ownerPersonId}else{''};$approver=if($exception){$exception.approverPersonId}else{''}
- [pscustomobject][ordered]@{id=$id;module='sod';subject=if($person){"$person | $ruleId"}else{'INVENTORY'};status=$status;severity=$risk;detailEn="code=$code; rule=$ruleId; left=$lid ($ls) [$l]; right=$rid ($rs) [$r]; owner=$owner; exception=$eid; approver=$approver; reference=$ref; compensatingControl=$cc; expires=$expiry; snapshot=$($snapshot.id)";detailPt="codigo=$code; regra=$ruleId; ladoA=$lid ($ls) [$l]; ladoB=$rid ($rs) [$r]; responsavel=$owner; excecao=$eid; aprovador=$approver; referencia=$ref; controleCompensatorio=$cc; vencimento=$expiry; inventario=$($snapshot.id)";recommendationEn=$en;recommendationPt=$pt;code=$code;personId=$person;ruleId=$ruleId;leftSid=$ls;rightSid=$rs;leftGroup=$lid;rightGroup=$rid;leftEvidence=$l;rightEvidence=$r;ownerPersonId=$owner;exceptionId=$eid;approverPersonId=$approver;exceptionReference=$ref;compensatingControlRef=$cc;exceptionExpiryUtc=$expiry;snapshotId=$snapshot.id;capturedUtc=$snapshot.capturedUtc}
+ [pscustomobject][ordered]@{
+     id=$id;
+     module='sod';
+     subject=if($person){
+         "$person | $ruleId"
+     }else{
+         'INVENTORY'
+     };
+     status=$status;
+     severity=$risk;
+     detailEn="code=$code; rule=$ruleId; left=$lid ($ls) [$l]; right=$rid ($rs) [$r]; owner=$owner; exception=$eid; approver=$approver; reference=$ref; compensatingControl=$cc; expires=$expiry; snapshot=$($snapshot.id)";
+     detailPt="codigo=$code; regra=$ruleId; ladoA=$lid ($ls) [$l]; ladoB=$rid ($rs) [$r]; responsavel=$owner; excecao=$eid; aprovador=$approver; referencia=$ref; controleCompensatorio=$cc; vencimento=$expiry; inventario=$($snapshot.id)";
+     recommendationEn=$en;
+     recommendationPt=$pt;
+     code=$code;
+     personId=$person;
+     ruleId=$ruleId;
+     leftSid=$ls;
+     rightSid=$rs;
+     leftGroup=$lid;
+     rightGroup=$rid;
+     leftEvidence=$l;
+     rightEvidence=$r;
+     ownerPersonId=$owner;
+     exceptionId=$eid;
+     approverPersonId=$approver;
+     exceptionReference=$ref;
+     compensatingControlRef=$cc;
+     exceptionExpiryUtc=$expiry;
+     snapshotId=$snapshot.id;
+     capturedUtc=$snapshot.capturedUtc
+ }
 }
 function Get-SoDFinding {
  [CmdletBinding()]param([Parameter(Mandatory)][System.Collections.IDictionary]$Policy,[Parameter(Mandatory)][System.Collections.IDictionary]$Snapshot,[DateTimeOffset]$AsOf=[DateTimeOffset]::UtcNow,[ValidateRange(1,50000)][int]$MaxItems=50000)

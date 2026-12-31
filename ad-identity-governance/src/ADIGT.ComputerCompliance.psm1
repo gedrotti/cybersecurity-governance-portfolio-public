@@ -17,7 +17,18 @@ function Read-CCPolicy {
  [CmdletBinding()]param([Parameter(Mandatory)][string]$Path)
  $p=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable -DateKind String
  Assert-CCKeys $p @('schemaVersion','mode','domain','server','searchBase','fixtureAsOfUtc','maxSnapshotAgeHours','inactiveDays','logonLagDays','passwordAgeDays','newGraceDays','roles','approved')
- if(-not(Test-CCInt $p.schemaVersion 1 1) -or $p.mode -cnotin @('Fixture','AuthorizedLab') -or $p.domain -isnot [string] -or $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com')) -or $p.server -isnot [string] -or $p.server -notmatch '^lab-[a-z0-9-]+(?:\.[a-z0-9-]+)+$' -or -not $p.server.EndsWith('.'+$p.domain,[StringComparison]::OrdinalIgnoreCase)){throw 'Invalid scope.'}
+ if(-not(Test-CCInt $p.schemaVersion 1 1) -or
+     $p.mode -cnotin @('Fixture',
+     'AuthorizedLab') -or
+     $p.domain -isnot [string] -or
+     $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or
+     (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com')) -or
+     $p.server -isnot [string] -or
+     $p.server -notmatch '^lab-[a-z0-9-]+(?:\.[a-z0-9-]+)+$' -or
+     -not $p.server.EndsWith('.'+$p.domain,
+     [StringComparison]::OrdinalIgnoreCase)){
+     throw 'Invalid scope.'
+ }
  $suffix=($p.domain.Split('.')|ForEach-Object {"DC=$_"}) -join ','
  if($p.searchBase -isnot [string] -or $p.searchBase -cne "OU=LAB-MANAGED,$suffix"){throw 'Explicit LAB-MANAGED search base required.'}
  if($p.mode -eq 'Fixture'){$null=Convert-CCDate $p.fixtureAsOfUtc}elseif($null -ne $p.fixtureAsOfUtc){throw 'Lab requires current UTC.'}
@@ -38,10 +49,34 @@ function Read-CCFixture {
  if($Policy.mode -ne 'Fixture'){throw 'Fixture policy required.'}
  $x=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable -DateKind String
  Assert-CCKeys $x @('id','domain','server','searchBase','capturedUtc','inventoryComplete','computers')
- if($x.id -isnot [string] -or $x.id -cnotmatch '^LAB-[A-Z0-9-]+$' -or $x.domain -cne $Policy.domain -or $x.server -cne $Policy.server -or $x.searchBase -cne $Policy.searchBase -or $x.inventoryComplete -isnot [bool] -or $x.computers -isnot [array] -or $x.computers.Count -gt 20000){throw 'Invalid snapshot.'};$null=Convert-CCDate $x.capturedUtc
+ if($x.id -isnot [string] -or
+     $x.id -cnotmatch '^LAB-[A-Z0-9-]+$' -or
+     $x.domain -cne $Policy.domain -or
+     $x.server -cne $Policy.server -or
+     $x.searchBase -cne $Policy.searchBase -or
+     $x.inventoryComplete -isnot [bool] -or
+     $x.computers -isnot [array] -or
+     $x.computers.Count -gt 20000){
+     throw 'Invalid snapshot.'
+ };
+ $null=Convert-CCDate $x.capturedUtc
  $seen=@{};foreach($a in $x.computers){
   Assert-CCKeys $a @('guid','name','parentDN','enabled','isDC','os','osVersion','dnsHostName','createdUtc','logonFileTime','pwdLastSet','complete')
-  if(-not(Test-CCGuid $a.guid) -or $seen.ContainsKey($a.guid) -or $a.name -isnot [string] -or $a.name -cnotmatch '^LAB-[A-Z0-9-]{1,50}$' -or -not(Test-CCScopeDN $a.parentDN $Policy.searchBase) -or $a.complete -isnot [bool] -or ($null -ne $a.enabled -and $a.enabled -isnot [bool]) -or ($null -ne $a.isDC -and $a.isDC -isnot [bool]) -or -not(Test-CCFileTime $a.logonFileTime) -or -not(Test-CCFileTime $a.pwdLastSet)){throw 'Invalid computer.'};$seen[$a.guid]=1
+  if(-not(Test-CCGuid $a.guid) -or
+      $seen.ContainsKey($a.guid) -or
+      $a.name -isnot [string] -or
+      $a.name -cnotmatch '^LAB-[A-Z0-9-]{1,50}$' -or
+      -not(Test-CCScopeDN $a.parentDN $Policy.searchBase) -or
+      $a.complete -isnot [bool] -or
+      ($null -ne $a.enabled -and
+      $a.enabled -isnot [bool]) -or
+      ($null -ne $a.isDC -and
+      $a.isDC -isnot [bool]) -or
+      -not(Test-CCFileTime $a.logonFileTime) -or
+      -not(Test-CCFileTime $a.pwdLastSet)){
+      throw 'Invalid computer.'
+  };
+  $seen[$a.guid]=1
   foreach($k in @('os','osVersion','dnsHostName')){if($null -ne $a[$k] -and -not(Test-CCText $a[$k] 253)){throw 'Invalid computer metadata.'}}
   if($null -ne $a.dnsHostName -and $a.dnsHostName -notmatch '^lab-[a-z0-9-]+\.(?:corp\.example\.com|other\.example\.com)$'){throw 'Synthetic DNS name required.'}
   if($null -ne $a.createdUtc){$null=Convert-CCDate $a.createdUtc}
@@ -50,12 +85,38 @@ function Read-CCFixture {
 }
 function New-CCD($status,$code,$severity,$en,$pt){@{status=$status;code=$code;severity=$severity;en=$en;pt=$pt}}
 function New-CCRow($id,$subject,$control,$observed,$baseline,$d,$x,$guid){
- [pscustomobject][ordered]@{id=$id;module='computer-compliance';subject=$subject;status=$d.status;severity=$d.severity;detailEn="code=$($d.code); control=$control; observed=$observed; baseline=$baseline";detailPt="codigo=$($d.code); controle=$control; observado=$observed; referencia=$baseline";recommendationEn=$d.en;recommendationPt=$d.pt;code=$d.code;control=$control;observed=$observed;baseline=$baseline;computerGuid=$guid;snapshotId=$x.id;capturedUtc=$x.capturedUtc;server=$x.server}
+ [pscustomobject][ordered]@{
+     id=$id;
+     module='computer-compliance';
+     subject=$subject;
+     status=$d.status;
+     severity=$d.severity;
+     detailEn="code=$($d.code); control=$control; observed=$observed; baseline=$baseline";
+     detailPt="codigo=$($d.code); controle=$control; observado=$observed; referencia=$baseline";
+     recommendationEn=$d.en;
+     recommendationPt=$d.pt;
+     code=$d.code;
+     control=$control;
+     observed=$observed;
+     baseline=$baseline;
+     computerGuid=$guid;
+     snapshotId=$x.id;
+     capturedUtc=$x.capturedUtc;
+     server=$x.server
+ }
 }
 function Get-CCFinding {
  [CmdletBinding()]param([Parameter(Mandatory)][System.Collections.IDictionary]$Policy,[Parameter(Mandatory)][System.Collections.IDictionary]$Snapshot)
  $capture=Convert-CCDate $Snapshot.capturedUtc
- $scope=$false;if($Policy.mode -eq 'Fixture'){$asOf=Convert-CCDate $Policy.fixtureAsOfUtc;$scope=$Snapshot.domain -eq $Policy.domain -and $Snapshot.server -eq $Policy.server -and $Snapshot.searchBase -eq $Policy.searchBase -and $capture -le $asOf -and ($asOf-$capture).TotalHours -le $Policy.maxSnapshotAgeHours}
+ $scope=$false;
+ if($Policy.mode -eq 'Fixture'){
+     $asOf=Convert-CCDate $Policy.fixtureAsOfUtc;
+     $scope=$Snapshot.domain -eq $Policy.domain -and
+         $Snapshot.server -eq $Policy.server -and
+         $Snapshot.searchBase -eq $Policy.searchBase -and
+         $capture -le $asOf -and
+         ($asOf-$capture).TotalHours -le $Policy.maxSnapshotAgeHours
+ }
  $valid=$scope -and $Snapshot.inventoryComplete
  $u=New-CCD Unknown EVIDENCE_UNVERIFIED Medium 'Reconcile evidence with authorized inventory; do not change the account.' 'Conciliar evidência com inventário autorizado; não alterar a conta.'
  $ok=New-CCD Pass CONTROL_MATCH Low 'Retain evidence and schedule review.' 'Manter evidência e agendar revisão.'
@@ -67,7 +128,15 @@ function Get-CCFinding {
  $dnsComplete=$valid -and -not @($Snapshot.computers|Where-Object {-not $_.complete -or $null -eq $_.dnsHostName}).Count
  foreach($id in @($pm.Keys+$am.Keys|Sort-Object -Unique)){
   $p=if($pm.ContainsKey($id)){$pm[$id]};$a=if($am.ContainsKey($id)){$am[$id]};$name=if($a){$a.name}else{$id};$d=$u
-  if($valid){if(-not $a){$d=New-CCD Fail EXPECTED_ASSET_MISSING High 'Reconcile approved inventory and scope before any recovery.' 'Conciliar inventário aprovado e escopo antes de recuperar.'}elseif(-not $p){$d=New-CCD Fail UNREGISTERED_COMPUTER Medium 'Confirm owner, intended role and enrollment.' 'Confirmar responsável, função e cadastro.'}else{$d=$ok}}
+  if($valid){
+      if(-not $a){
+          $d=New-CCD Fail EXPECTED_ASSET_MISSING High 'Reconcile approved inventory and scope before any recovery.' 'Conciliar inventário aprovado e escopo antes de recuperar.'
+      }elseif(-not $p){
+          $d=New-CCD Fail UNREGISTERED_COMPUTER Medium 'Confirm owner, intended role and enrollment.' 'Confirmar responsável, função e cadastro.'
+      }else{
+          $d=$ok
+      }
+  }
   New-CCRow "$id-INVENTORY" $name Inventory $(if($a){'Observed'}else{'Missing'}) 'Approved GUID' $d $Snapshot $id
   if(-not $a){continue}
   $g=$valid -and $a.complete -and $p;$role=if($p){$Policy.roles[$p.role]};$d=$u
@@ -77,7 +146,19 @@ function Get-CCFinding {
   New-CCRow "$id-OU" $name Placement $a.parentDN $(if($p){$role.ous -join '; '}) $d $Snapshot $id
   $d=$u;if($g -and $null -ne $a.isDC){$d=if($a.isDC -eq ($p.role -eq 'DomainController')){$ok}else{New-CCD Fail DC_ROLE_DEVIATION High 'Confirm directory account role with infrastructure team.' 'Confirmar função da conta com equipe de infraestrutura.'}}
   New-CCRow "$id-ROLE" $name Role $a.isDC $(if($p){$p.role}) $d $Snapshot $id
-  $d=$u;if($g -and $a.os -and $a.osVersion){$d=if(@($role.osVersions|Where-Object {$_.name -ceq $a.os -and $_.version -ceq $a.osVersion}).Count){$ok}else{New-CCD Fail OS_BASELINE_DEVIATION Medium 'Confirm actual OS and vendor lifecycle in endpoint inventory.' 'Confirmar SO real e ciclo de suporte no inventário de endpoints.'}}
+  $d=$u;
+  if($g -and
+      $a.os -and
+      $a.osVersion){
+      $d=if(@($role.osVersions|Where-Object {
+          $_.name -ceq $a.os -and
+              $_.version -ceq $a.osVersion
+      }).Count){
+          $ok
+      }else{
+          New-CCD Fail OS_BASELINE_DEVIATION Medium 'Confirm actual OS and vendor lifecycle in endpoint inventory.' 'Confirmar SO real e ciclo de suporte no inventário de endpoints.'
+      }
+  }
   New-CCRow "$id-OS" $name OS "$($a.os); $($a.osVersion)" $(if($p){($role.osVersions|ForEach-Object {"$($_.name); $($_.version)"}) -join ' | '}) $d $Snapshot $id
   $d=$u;if($g -and $a.dnsHostName){$d=if($a.dnsHostName -ieq "$($a.name).$($Policy.domain)"){$ok}else{New-CCD Fail DNS_NAME_DEVIATION Medium 'Verify registered hostname and DNS ownership; no DNS resolution performed.' 'Verificar nome registrado e responsabilidade DNS; sem consulta DNS.'}}
   New-CCRow "$id-DNS" $name DNSName $a.dnsHostName $(if($p){"$($a.name).$($Policy.domain)"}) $d $Snapshot $id
@@ -90,8 +171,29 @@ function Get-CCFinding {
    if($g -and $null -ne $a.enabled){
     if(-not $a.enabled){$d=$na}
     elseif($null -ne $v -and $created -and $created -le $capture){
-     if($v -eq 0){if(($capture-$created).TotalDays -lt $Policy.newGraceDays){$d=New-CCD NotApplicable NEW_ASSET_GRACE Low 'Review after onboarding grace period.' 'Revisar após período de entrada.'}else{$d=New-CCD Fail NO_TIMESTAMP_RECORDED Medium 'Corroborate with enrollment, activity and device inventory.' 'Corroborar com cadastro, atividade e inventário de dispositivos.'}}
-     else{$dt=[DateTimeOffset]::new([datetime]::FromFileTimeUtc($v));if($dt -le $capture -and $dt -ge $created){$age=[math]::Floor(($capture-$dt).TotalDays);if(($capture-$dt).TotalDays -ge $limit){$d=if($control -eq 'LOGON'){New-CCD Fail STALE_LOGON_METADATA Medium 'Validate activity using endpoint and identity telemetry; never disable automatically.' 'Validar atividade com telemetria de endpoint e identidade; não desabilitar automaticamente.'}else{New-CCD Fail STALE_MACHINE_PASSWORD_METADATA Medium 'Review machine password age and secure channel with infrastructure team.' 'Revisar idade da senha da máquina e canal seguro com infraestrutura.'}}else{$d=$ok}}}
+     if($v -eq 0){
+         if(($capture-$created).TotalDays -lt $Policy.newGraceDays){
+             $d=New-CCD NotApplicable NEW_ASSET_GRACE Low 'Review after onboarding grace period.' 'Revisar após período de entrada.'
+         }else{
+             $d=New-CCD Fail NO_TIMESTAMP_RECORDED Medium 'Corroborate with enrollment, activity and device inventory.' 'Corroborar com cadastro, atividade e inventário de dispositivos.'
+         }
+     }
+     else{
+         $dt=[DateTimeOffset]::new([datetime]::FromFileTimeUtc($v));
+         if($dt -le $capture -and
+             $dt -ge $created){
+             $age=[math]::Floor(($capture-$dt).TotalDays);
+             if(($capture-$dt).TotalDays -ge $limit){
+                 $d=if($control -eq 'LOGON'){
+                     New-CCD Fail STALE_LOGON_METADATA Medium 'Validate activity using endpoint and identity telemetry; never disable automatically.' 'Validar atividade com telemetria de endpoint e identidade; não desabilitar automaticamente.'
+                 }else{
+                     New-CCD Fail STALE_MACHINE_PASSWORD_METADATA Medium 'Review machine password age and secure channel with infrastructure team.' 'Revisar idade da senha da máquina e canal seguro com infraestrutura.'
+                 }
+             }else{
+                 $d=$ok
+             }
+         }
+     }
     }
    }
    New-CCRow "$id-$control" $name $control "filetime=$v; ageDays=$age" "Review at $limit days" $d $Snapshot $id
@@ -100,13 +202,23 @@ function Get-CCFinding {
 }
 function Initialize-CCLab {if(-not $IsWindows){throw 'Windows RSAT ActiveDirectory required.'};Import-Module ActiveDirectory -ErrorAction Stop}
 function Read-CCDomain($Domain,$Server){Get-ADDomain -Identity $Domain -Server $Server -ErrorAction Stop}
-function Read-CCComputers($Base,$Server){Get-ADComputer -Filter * -SearchBase $Base -SearchScope Subtree -Server $Server -ResultPageSize 256 -ResultSetSize 20001 -Properties Enabled,DistinguishedName,ObjectGUID,Name,dNSHostName,OperatingSystem,OperatingSystemVersion,whenCreated,lastLogonTimestamp,pwdLastSet,userAccountControl -ErrorAction Stop}
+function Read-CCComputers($Base,
+    $Server){
+    Get-ADComputer -Filter * -SearchBase $Base -SearchScope Subtree -Server $Server -ResultPageSize 256 -ResultSetSize 20001 -Properties Enabled,DistinguishedName,ObjectGUID,Name,dNSHostName,OperatingSystem,OperatingSystemVersion,whenCreated,lastLogonTimestamp,pwdLastSet,userAccountControl -ErrorAction Stop
+}
 function Get-CCProp($o,$k){if($o -and $null -ne $o.PSObject.Properties[$k]){$o.$k}}
 function Get-CCLabSnapshot {
  [CmdletBinding()]param([Parameter(Mandatory)][System.Collections.IDictionary]$Policy,[Parameter(Mandatory)][string]$Server,[switch]$AuthorizeLabRead)
  if(-not $AuthorizeLabRead -or $Policy.mode -ne 'AuthorizedLab' -or $Server -cne $Policy.server){throw 'Explicit matching lab authorization required.'}
  $domain=$Policy.domain
- if($domain -isnot [string] -or $domain -ceq 'corp.example.com' -or $domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or $Server -notmatch '^lab-[a-z0-9-]+(?:\.[a-z0-9-]+)+$' -or -not $Server.EndsWith('.'+$domain,[StringComparison]::OrdinalIgnoreCase)){throw 'Invalid laboratory domain/server.'}
+ if($domain -isnot [string] -or
+     $domain -ceq 'corp.example.com' -or
+     $domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or
+     $Server -notmatch '^lab-[a-z0-9-]+(?:\.[a-z0-9-]+)+$' -or
+     -not $Server.EndsWith('.'+$domain,
+     [StringComparison]::OrdinalIgnoreCase)){
+     throw 'Invalid laboratory domain/server.'
+ }
  $suffix=($domain.Split('.')|ForEach-Object {"DC=$_"}) -join ','
  if($Policy.searchBase -cne "OU=LAB-MANAGED,$suffix"){throw 'Explicit LAB-MANAGED search base required.'}
  Initialize-CCLab

@@ -10,7 +10,16 @@ $script:roles=[ordered]@{
 function Assert-OUCKeys($o,[string[]]$keys){if($o -isnot [System.Collections.IDictionary] -or $o.Count -ne $keys.Count){throw 'Invalid keys.'};foreach($k in $keys){if(-not $o.Contains($k)){throw "Missing key: $k"}}}
 function Test-OUCGuid($v){$v -is [string] -and $v -cmatch '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' -and $v -ne '00000000-0000-0000-0000-000000000000'}
 function Test-OUCInt($v,$min,$max){($v -is [int] -or $v -is [long]) -and $v -ge $min -and $v -le $max}
-function Convert-OUCDate($v){if($v -isnot [string] -or $v -notmatch '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'){throw 'UTC ISO timestamp required.'};[DateTimeOffset]::ParseExact($v,"yyyy-MM-dd'T'HH:mm:ss'Z'",[Globalization.CultureInfo]::InvariantCulture,[Globalization.DateTimeStyles]::AssumeUniversal)}
+function Convert-OUCDate($v){
+    if($v -isnot [string] -or
+        $v -notmatch '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$'){
+        throw 'UTC ISO timestamp required.'
+    };
+    [DateTimeOffset]::ParseExact($v,
+        "yyyy-MM-dd'T'HH:mm:ss'Z'",
+        [Globalization.CultureInfo]::InvariantCulture,
+        [Globalization.DateTimeStyles]::AssumeUniversal)
+}
 function Test-OUCText($v,$max){$v -is [string] -and $v.Length -le $max -and -not [string]::IsNullOrWhiteSpace($v) -and $v -notmatch '[\x00-\x1f\x7f]'}
 function Get-OUCSuffix($domain){($domain.Split('.')|ForEach-Object {"DC=$_"}) -join ','}
 # Only unescaped, single-valued simple RDNs are interpreted. Complex DNs are never split heuristically.
@@ -26,7 +35,16 @@ function Read-OUCPolicy {
  [CmdletBinding()]param([Parameter(Mandatory)][string]$Path)
  $p=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable -DateKind String
  Assert-OUCKeys $p @('schemaVersion','mode','domain','domainSid','fixtureAsOfUtc','maxSnapshotAgeHours','placements')
- if(-not(Test-OUCInt $p.schemaVersion 1 1) -or $p.mode -cnotin @('Fixture','AuthorizedLab') -or $p.domain -isnot [string] -or $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com')) -or $p.domainSid -isnot [string] -or $p.domainSid -notmatch '^S-1-5-21-\d{1,10}-\d{1,10}-\d{1,10}$'){throw 'Invalid policy scope.'}
+ if(-not(Test-OUCInt $p.schemaVersion 1 1) -or
+     $p.mode -cnotin @('Fixture',
+     'AuthorizedLab') -or
+     $p.domain -isnot [string] -or
+     $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or
+     (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com')) -or
+     $p.domainSid -isnot [string] -or
+     $p.domainSid -notmatch '^S-1-5-21-\d{1,10}-\d{1,10}-\d{1,10}$'){
+     throw 'Invalid policy scope.'
+ }
  if($p.mode -eq 'Fixture'){if($p.domainSid -cne 'S-1-5-21-100-200-300'){throw 'Invalid fixture SID.'};$null=Convert-OUCDate $p.fixtureAsOfUtc}elseif($null -ne $p.fixtureAsOfUtc){throw 'Lab requires current UTC.'}
  if(-not(Test-OUCInt $p.maxSnapshotAgeHours 1 720)){throw 'Invalid policy freshness.'}
  Assert-OUCKeys $p.placements @($script:roles.Keys)
@@ -67,7 +85,35 @@ function Read-OUCFixture {
 function New-OUCFinding($id,$status,$risk,$code,$o,$x,$parent,$expected,$en,$pt,$action){
  $v=@{};foreach($k in @('guid','name','objectClass','dn','placementReadable','classification','classificationComplete','enabled','privilegedIndicator','dcIndicator','groupCategory','systemReserved')){$v[$k]=if($o){$o[$k]}else{$null}}
  $name=if($o){$o.name}else{'INVENTORY'}
- [pscustomobject][ordered]@{id=$id;module='ou-compliance';subject=$name;status=$status;severity=$risk;detailEn="code=$code; class=$($v.objectClass); registryClass=$($v.classification); actualParent=$parent; allowedParents=$expected; enabled=$($v.enabled); elevatedIndicator=$($v.privilegedIndicator); dcIndicator=$($v.dcIndicator); reserved=$($v.systemReserved); classificationComplete=$($v.classificationComplete); placementReadable=$($v.placementReadable)";detailPt="codigo=$code; classe=$($v.objectClass); classificacaoCadastro=$($v.classification); localAtual=$parent; locaisPermitidos=$expected; ativo=$($v.enabled); indicadorPrivilegio=$($v.privilegedIndicator); indicadorDC=$($v.dcIndicator); reservado=$($v.systemReserved); classificacaoCompleta=$($v.classificationComplete); localLegivel=$($v.placementReadable)";recommendationEn=$en;recommendationPt=$pt;code=$code;objectGuid=$v.guid;objectName=$name;objectClass=$v.objectClass;distinguishedName=$v.dn;actualParent=$parent;allowedParents=$expected;classification=$v.classification;classificationComplete=$v.classificationComplete;placementReadable=$v.placementReadable;enabled=$v.enabled;privilegedIndicator=$v.privilegedIndicator;dcIndicator=$v.dcIndicator;groupCategory=$v.groupCategory;systemReserved=$v.systemReserved;proposal=$action;snapshotId=$x.id;capturedUtc=$x.capturedUtc}
+ [pscustomobject][ordered]@{
+     id=$id;
+     module='ou-compliance';
+     subject=$name;
+     status=$status;
+     severity=$risk;
+     detailEn="code=$code; class=$($v.objectClass); registryClass=$($v.classification); actualParent=$parent; allowedParents=$expected; enabled=$($v.enabled); elevatedIndicator=$($v.privilegedIndicator); dcIndicator=$($v.dcIndicator); reserved=$($v.systemReserved); classificationComplete=$($v.classificationComplete); placementReadable=$($v.placementReadable)";
+     detailPt="codigo=$code; classe=$($v.objectClass); classificacaoCadastro=$($v.classification); localAtual=$parent; locaisPermitidos=$expected; ativo=$($v.enabled); indicadorPrivilegio=$($v.privilegedIndicator); indicadorDC=$($v.dcIndicator); reservado=$($v.systemReserved); classificacaoCompleta=$($v.classificationComplete); localLegivel=$($v.placementReadable)";
+     recommendationEn=$en;
+     recommendationPt=$pt;
+     code=$code;
+     objectGuid=$v.guid;
+     objectName=$name;
+     objectClass=$v.objectClass;
+     distinguishedName=$v.dn;
+     actualParent=$parent;
+     allowedParents=$expected;
+     classification=$v.classification;
+     classificationComplete=$v.classificationComplete;
+     placementReadable=$v.placementReadable;
+     enabled=$v.enabled;
+     privilegedIndicator=$v.privilegedIndicator;
+     dcIndicator=$v.dcIndicator;
+     groupCategory=$v.groupCategory;
+     systemReserved=$v.systemReserved;
+     proposal=$action;
+     snapshotId=$x.id;
+     capturedUtc=$x.capturedUtc
+ }
 }
 function Get-OUCFinding {
  [CmdletBinding()]param([Parameter(Mandatory)][System.Collections.IDictionary]$Policy,[Parameter(Mandatory)][System.Collections.IDictionary]$Snapshot,[DateTimeOffset]$AsOf=[DateTimeOffset]::UtcNow)
@@ -108,7 +154,10 @@ function Get-OUCFinding {
 }
 function Initialize-OUCAD {if(-not $IsWindows){throw 'Windows with ActiveDirectory RSAT required.'};Import-Module ActiveDirectory -ErrorAction Stop}
 function Read-OUCDomain($Domain,$Server){Get-ADDomain -Identity $Domain -Server $Server -ErrorAction Stop}
-function Read-OUCObjects($Base,$Server){Get-ADObject -LDAPFilter '(|(objectClass=user)(objectClass=computer)(objectClass=group)(objectClass=msDS-ManagedServiceAccount)(objectClass=msDS-GroupManagedServiceAccount))' -SearchBase $Base -SearchScope Subtree -Server $Server -Properties userAccountControl,groupType,adminCount,isCriticalSystemObject,objectSid -ResultPageSize 500 -ResultSetSize 2001 -ErrorAction Stop}
+function Read-OUCObjects($Base,
+    $Server){
+    Get-ADObject -LDAPFilter '(|(objectClass=user)(objectClass=computer)(objectClass=group)(objectClass=msDS-ManagedServiceAccount)(objectClass=msDS-GroupManagedServiceAccount))' -SearchBase $Base -SearchScope Subtree -Server $Server -Properties userAccountControl,groupType,adminCount,isCriticalSystemObject,objectSid -ResultPageSize 500 -ResultSetSize 2001 -ErrorAction Stop
+}
 function Read-OUCOUs($Base,$Server){Get-ADOrganizationalUnit -Filter * -SearchBase $Base -SearchScope Subtree -Server $Server -ResultPageSize 500 -ResultSetSize 2001 -ErrorAction Stop}
 function Get-OUCValue($o,$n){$p=$o.PSObject.Properties[$n];if($null -ne $p){$p.Value}}
 function Get-OUCLabSnapshot {
@@ -124,7 +173,22 @@ function Get-OUCLabSnapshot {
  $seen=@{};$known=@(foreach($u in $units){$dn=[string](Get-OUCValue $u 'DistinguishedName');if(-not(Test-OUCParent $dn $suffix -OnlyOU) -or ($dn -ine $SearchBase -and -not $dn.EndsWith(','+$SearchBase,[StringComparison]::OrdinalIgnoreCase))){throw 'OU outside simple authorized scope.'};$dn})
  $objects=@(foreach($o in $raw){
   $guid=([string](Get-OUCValue $o 'ObjectGUID')).ToLowerInvariant();$name=[string](Get-OUCValue $o 'Name');$dn=[string](Get-OUCValue $o 'DistinguishedName');$class=[string](Get-OUCValue $o 'ObjectClass')
-  if(-not(Test-OUCGuid $guid) -or $seen.ContainsKey($guid) -or -not(Test-OUCText $name 256) -or -not(Test-OUCText $dn 1024) -or $dn -notmatch '^CN=[A-Za-z0-9 _.-]+,' -or -not(Test-OUCParent ($dn.Substring($dn.IndexOf(',')+1)) $suffix) -or -not $dn.EndsWith(','+$SearchBase,[StringComparison]::OrdinalIgnoreCase) -or $class -notin @('user','computer','group','msDS-ManagedServiceAccount','msDS-GroupManagedServiceAccount')){throw 'Invalid or complex scoped object.'};$seen[$guid]=1
+  if(-not(Test-OUCGuid $guid) -or
+      $seen.ContainsKey($guid) -or
+      -not(Test-OUCText $name 256) -or
+      -not(Test-OUCText $dn 1024) -or
+      $dn -notmatch '^CN=[A-Za-z0-9 _.-]+,' -or
+      -not(Test-OUCParent ($dn.Substring($dn.IndexOf(',')+1)) $suffix) -or
+      -not $dn.EndsWith(','+$SearchBase,
+      [StringComparison]::OrdinalIgnoreCase) -or
+      $class -notin @('user',
+      'computer',
+      'group',
+      'msDS-ManagedServiceAccount',
+      'msDS-GroupManagedServiceAccount')){
+      throw 'Invalid or complex scoped object.'
+  };
+  $seen[$guid]=1
   $u=Get-OUCValue $o 'userAccountControl';$enabled=$null;$dc=$null
   if($class -ne 'group' -and (Test-OUCInt $u 0 2147483647)){$enabled=($u -band 2) -eq 0;if($class -eq 'computer'){$dc=($u -band 8192) -ne 0 -or ($u -band 67108864) -ne 0}}
   $gt=Get-OUCValue $o 'groupType';$category=$null;if($class -eq 'group' -and (Test-OUCInt $gt -2147483648 2147483647)){$category=if(($gt -band -2147483648) -ne 0){'Security'}else{'Distribution'}}

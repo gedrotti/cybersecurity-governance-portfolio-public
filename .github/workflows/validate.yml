@@ -1,7 +1,7 @@
 name: Validate synthetic portfolio
 on:
   push:
-    branches: [main]
+    branches: [main, refactor/powershell-readability]
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,11 +13,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Install Pester
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           Install-Module Pester -RequiredVersion 5.7.1 -Scope CurrentUser -Force -ErrorAction Stop
+      - name: Verify formatting-only changes against public baseline
+        if: github.ref_name == 'refactor/powershell-readability'
+        shell: bash
+        run: |
+          set -euo pipefail
+          pwsh_path="$(command -v pwsh)"
+          sudo unshare --net -- sudo -u "$(id -un)" -H "$pwsh_path" -NoLogo -NoProfile -NonInteractive -File "$PWD/docs/public-release/Test-PowerShellFormatting.ps1" -Baseline af105803f47b777478d0225023679806f6758e55
       - name: Run parser and Pester in an isolated network namespace
         shell: bash
         run: |

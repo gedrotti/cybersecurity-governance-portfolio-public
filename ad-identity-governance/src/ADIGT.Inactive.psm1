@@ -15,7 +15,14 @@ function Read-IAPolicy {
     [CmdletBinding()]param([Parameter(Mandatory)][string]$Path)
     $p=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable
     Assert-IAKeys $p @('schemaVersion','mode','domain','thresholdDays','lagDays','newAccountGraceDays','fixtureAsOfDate','exceptions')
-    if(-not(Test-IAInt $p.schemaVersion 1 1) -or $p.mode -cnotin @('Fixture','AuthorizedLab') -or $p.domain -isnot [string] -or $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com'))){throw 'Invalid policy scope.'}
+    if(-not(Test-IAInt $p.schemaVersion 1 1) -or
+        $p.mode -cnotin @('Fixture',
+        'AuthorizedLab') -or
+        $p.domain -isnot [string] -or
+        $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or
+        (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com'))){
+        throw 'Invalid policy scope.'
+    }
     if($p.thresholdDays -isnot [array] -or $p.thresholdDays.Count -ne 4){throw 'Four ascending thresholds required.'}
     $prev=0;foreach($n in $p.thresholdDays){if(-not(Test-IAInt $n 1 3650) -or $n -le $prev){throw 'Invalid thresholds.'};$prev=$n}
     if(-not(Test-IAInt $p.lagDays 0 365) -or -not(Test-IAInt $p.newAccountGraceDays 0 365)){throw 'Invalid lag/grace.'}
@@ -23,7 +30,17 @@ function Read-IAPolicy {
     if($p.exceptions -isnot [array] -or $p.exceptions.Count -gt 10000){throw 'Invalid exception catalog.'}
     $ids=@{};foreach($e in $p.exceptions){
         Assert-IAKeys $e @('guid','owner','reason','approved','expiresDate')
-        if(-not(Test-IAGuid $e.guid) -or $ids.ContainsKey($e.guid) -or $e.approved -isnot [bool] -or $e.owner -isnot [string] -or [string]::IsNullOrWhiteSpace($e.owner) -or $e.owner.Length -gt 120 -or $e.reason -isnot [string] -or [string]::IsNullOrWhiteSpace($e.reason) -or $e.reason.Length -gt 300){throw 'Invalid exception.'}
+        if(-not(Test-IAGuid $e.guid) -or
+            $ids.ContainsKey($e.guid) -or
+            $e.approved -isnot [bool] -or
+            $e.owner -isnot [string] -or
+            [string]::IsNullOrWhiteSpace($e.owner) -or
+            $e.owner.Length -gt 120 -or
+            $e.reason -isnot [string] -or
+            [string]::IsNullOrWhiteSpace($e.reason) -or
+            $e.reason.Length -gt 300){
+            throw 'Invalid exception.'
+        }
         if($p.mode -eq 'Fixture' -and ($e.owner -cnotmatch '^LAB-[A-Z0-9-]+$' -or $e.reason -cnotmatch '^LAB-[A-Z0-9-]+$')){throw 'Synthetic exception required.'}
         $null=Convert-IADate $e.expiresDate;$ids[$e.guid]=1
     }
@@ -37,7 +54,25 @@ function Read-IAFixture {
     $ids=@{};$guids=@{}
     foreach($a in $x.accounts){
         Assert-IAKeys $a @('id','guid','name','enabled','createdFileTime','logonFileTime','logonRead','complete')
-        if($a.id -isnot [string] -or $a.id -cnotmatch '^LAB-I\d{3,8}$' -or $ids.ContainsKey($a.id) -or -not(Test-IAGuid $a.guid) -or $guids.ContainsKey($a.guid) -or $a.name -isnot [string] -or $a.name -cnotmatch '^LAB-[A-Z0-9-]+$' -or ($null -ne $a.enabled -and $a.enabled -isnot [bool]) -or -not(Test-IAFileTime $a.createdFileTime) -or -not(Test-IAFileTime $a.logonFileTime) -or $a.logonRead -isnot [bool] -or $a.complete -isnot [bool] -or (-not $a.logonRead -and $null -ne $a.logonFileTime) -or ($a.logonRead -and $null -eq $a.logonFileTime)){throw 'Invalid account.'}
+        if($a.id -isnot [string] -or
+            $a.id -cnotmatch '^LAB-I\d{3,8}$' -or
+            $ids.ContainsKey($a.id) -or
+            -not(Test-IAGuid $a.guid) -or
+            $guids.ContainsKey($a.guid) -or
+            $a.name -isnot [string] -or
+            $a.name -cnotmatch '^LAB-[A-Z0-9-]+$' -or
+            ($null -ne $a.enabled -and
+            $a.enabled -isnot [bool]) -or
+            -not(Test-IAFileTime $a.createdFileTime) -or
+            -not(Test-IAFileTime $a.logonFileTime) -or
+            $a.logonRead -isnot [bool] -or
+            $a.complete -isnot [bool] -or
+            (-not $a.logonRead -and
+            $null -ne $a.logonFileTime) -or
+            ($a.logonRead -and
+            $null -eq $a.logonFileTime)){
+            throw 'Invalid account.'
+        }
         $ids[$a.id]=1;$guids[$a.guid]=1
     }
     $x

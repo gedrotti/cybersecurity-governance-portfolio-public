@@ -180,7 +180,21 @@ function Export-ADAuditEvidenceArchive {
         $dest=Join-Path $full 'evidence.zip'
         $null=Copy-EELocal $archive $dest ($script:maxTotal+1048576)
         if((Get-EESha $dest) -cne $verified.archiveSha256){throw 'Final archive hash mismatch.'}
-        $receipt=[ordered]@{event='audit_evidence_export_complete';utc=[DateTime]::UtcNow.ToString('o');mode='Fixture';status='success';archive='evidence.zip';archiveSha256=$verified.archiveSha256;manifestSha256=$verified.manifestSha256;presentModules=$verified.presentModules;expectedModules=$verified.expectedModules;observations=$verified.observations;payloadFiles=$verified.payloadFiles;authenticity='NotEstablished';execution='NotPerformed'}
+        $receipt=[ordered]@{
+            event='audit_evidence_export_complete';
+            utc=[DateTime]::UtcNow.ToString('o');
+            mode='Fixture';
+            status='success';
+            archive='evidence.zip';
+            archiveSha256=$verified.archiveSha256;
+            manifestSha256=$verified.manifestSha256;
+            presentModules=$verified.presentModules;
+            expectedModules=$verified.expectedModules;
+            observations=$verified.observations;
+            payloadFiles=$verified.payloadFiles;
+            authenticity='NotEstablished';
+            execution='NotPerformed'
+        }
         $bytes=Convert-EEJsonBytes $receipt
         $o=[IO.File]::Open((Join-Path $full 'receipt.json'),[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
         try{$o.Write($bytes,0,$bytes.Length)}finally{$o.Dispose()}
