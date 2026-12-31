@@ -56,26 +56,32 @@
     },
     {
       "path": "CONTRIBUTING.md",
-      "sha": "db98ec7ba8c16e2cec2c0de3e6d413952eb25715",
-      "size": 1522,
+      "sha": "2a46b13aae08b758e33a2de482863673a140e045",
+      "size": 1813,
       "mode": "100644"
     },
     {
       "path": "CONTRIBUTING.pt-BR.md",
-      "sha": "fa9ac693c37098d0661dba7a43456113a33ce5a9",
-      "size": 1492,
+      "sha": "3562e09217c05345da4900ac68823df7cd5cae81",
+      "size": 1807,
+      "mode": "100644"
+    },
+    {
+      "path": "LICENSE",
+      "sha": "a10f0e2943c4216cc2603c83ca61e4f016861fe3",
+      "size": 1073,
       "mode": "100644"
     },
     {
       "path": "README.md",
-      "sha": "43215e5a43cbf573e82abc605fda3453fabf0baf",
-      "size": 6730,
+      "sha": "3fb0a048e2ce7f736d58288dd445f9c11121d38b",
+      "size": 6904,
       "mode": "100644"
     },
     {
       "path": "README.pt-BR.md",
-      "sha": "272fe83ad5db57d38696c71aada2524a77ed9437",
-      "size": 7382,
+      "sha": "6ca9cefc5dc4d43fb859710e46921a09c1a736cb",
+      "size": 7583,
       "mode": "100644"
     },
     {
@@ -88,6 +94,12 @@
       "path": "ROADMAP.pt-BR.md",
       "sha": "a09c90314c964a216edb8b6eea566f7290578444",
       "size": 2005,
+      "mode": "100644"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha": "d6ff98c10804ece996798acbdedc03c0d5921804",
+      "size": 3914,
       "mode": "100644"
     },
     {
