@@ -8,13 +8,46 @@ function Read-SAPolicy {
  [CmdletBinding()]param([Parameter(Mandatory)][string]$Path)
  $p=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable -DateKind String
  Assert-SAKeys $p @('schemaVersion','mode','domain','fixtureAsOfUtc','maxPasswordAgeDays','candidatePrefixes','registryComplete','registry')
- if($p.schemaVersion -ne 1 -or $p.mode -cnotin @('Fixture','AuthorizedLab') -or $p.domain -isnot [string] -or $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com'))){throw 'Invalid policy scope.'}
+ if($p.schemaVersion -ne 1 -or
+     $p.mode -cnotin @('Fixture',
+     'AuthorizedLab') -or
+     $p.domain -isnot [string] -or
+     $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or
+     (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com'))){
+     throw 'Invalid policy scope.'
+ }
  if($p.mode -eq 'Fixture'){$null=Convert-SADate $p.fixtureAsOfUtc}elseif($null -ne $p.fixtureAsOfUtc){throw 'Lab requires current UTC.'}
- if(($p.maxPasswordAgeDays -isnot [int] -and $p.maxPasswordAgeDays -isnot [long]) -or $p.maxPasswordAgeDays -lt 1 -or $p.maxPasswordAgeDays -gt 3650 -or $p.registryComplete -isnot [bool] -or $p.candidatePrefixes -isnot [array] -or $p.candidatePrefixes.Count -gt 20 -or $p.registry -isnot [array] -or $p.registry.Count -gt 20000){throw 'Invalid policy catalog.'}
+ if(($p.maxPasswordAgeDays -isnot [int] -and
+     $p.maxPasswordAgeDays -isnot [long]) -or
+     $p.maxPasswordAgeDays -lt 1 -or
+     $p.maxPasswordAgeDays -gt 3650 -or
+     $p.registryComplete -isnot [bool] -or
+     $p.candidatePrefixes -isnot [array] -or
+     $p.candidatePrefixes.Count -gt 20 -or
+     $p.registry -isnot [array] -or
+     $p.registry.Count -gt 20000){
+     throw 'Invalid policy catalog.'
+ }
  $prefix=@{};foreach($v in $p.candidatePrefixes){if($v -isnot [string] -or $v -cnotmatch '^[A-Za-z0-9_-]{2,20}$' -or $prefix.ContainsKey($v)){throw 'Invalid/duplicate prefix.'};$prefix[$v]=1}
  $seen=@{};foreach($e in $p.registry){
   Assert-SAKeys $e @('guid','type','ownerId','ownerState','rotation','migration')
-  if(-not(Test-SAGuid $e.guid) -or $seen.ContainsKey($e.guid) -or $e.type -cnotin @('Service','Human') -or $e.ownerState -cnotin @('Active','Disabled','Missing','Unknown') -or $e.rotation -cnotin @('Vault','Manual','Managed','Unknown') -or $e.migration -cnotin @('Compatible','Incompatible','Unknown')){throw 'Invalid registry entry.'}
+  if(-not(Test-SAGuid $e.guid) -or
+      $seen.ContainsKey($e.guid) -or
+      $e.type -cnotin @('Service',
+      'Human') -or
+      $e.ownerState -cnotin @('Active',
+      'Disabled',
+      'Missing',
+      'Unknown') -or
+      $e.rotation -cnotin @('Vault',
+      'Manual',
+      'Managed',
+      'Unknown') -or
+      $e.migration -cnotin @('Compatible',
+      'Incompatible',
+      'Unknown')){
+      throw 'Invalid registry entry.'
+  }
   if($e.ownerState -eq 'Missing'){if($null -ne $e.ownerId){throw 'Missing owner cannot have ID.'}}elseif($e.ownerState -in @('Active','Disabled') -and ($e.ownerId -isnot [string] -or [string]::IsNullOrWhiteSpace($e.ownerId))){throw 'Known owner requires ID.'}
   if($null -ne $e.ownerId -and ($e.ownerId -isnot [string] -or $e.ownerId.Length -gt 120 -or ($p.mode -eq 'Fixture' -and $e.ownerId -cnotmatch '^LAB-[A-Z0-9-]+$'))){throw 'Invalid owner ID.'}
   $seen[$e.guid]=1
@@ -28,7 +61,32 @@ function Read-SAFixture {
  if($x.inventoryComplete -isnot [bool] -or $x.accounts -isnot [array] -or $x.accounts.Count -gt 20000){throw 'Invalid snapshot.'}
  $ids=@{};$guids=@{};foreach($a in $x.accounts){
   Assert-SAKeys $a @('id','guid','name','kind','enabled','passwordNeverExpires','passwordLastSetUtc','spnCount','privilege','adminCount','retrievalScope','complete')
-  if($a.id -isnot [string] -or $a.id -cnotmatch '^LAB-S\d{3,8}$' -or $ids.ContainsKey($a.id) -or -not(Test-SAGuid $a.guid) -or $guids.ContainsKey($a.guid) -or $a.name -isnot [string] -or $a.name -cnotmatch '^LAB-[A-Z0-9-]+$' -or $a.kind -cnotin @('User','gMSA','sMSA','dMSA','Other') -or -not(Test-SABool $a.enabled) -or -not(Test-SABool $a.passwordNeverExpires) -or -not(Test-SABool $a.adminCount) -or $a.privilege -cnotin @('Critical','High','None','Unknown') -or $a.retrievalScope -cnotin @('Approved','Excessive','Unknown','NotApplicable') -or $a.complete -isnot [bool]){throw 'Invalid account.'}
+  if($a.id -isnot [string] -or
+      $a.id -cnotmatch '^LAB-S\d{3,8}$' -or
+      $ids.ContainsKey($a.id) -or
+      -not(Test-SAGuid $a.guid) -or
+      $guids.ContainsKey($a.guid) -or
+      $a.name -isnot [string] -or
+      $a.name -cnotmatch '^LAB-[A-Z0-9-]+$' -or
+      $a.kind -cnotin @('User',
+      'gMSA',
+      'sMSA',
+      'dMSA',
+      'Other') -or
+      -not(Test-SABool $a.enabled) -or
+      -not(Test-SABool $a.passwordNeverExpires) -or
+      -not(Test-SABool $a.adminCount) -or
+      $a.privilege -cnotin @('Critical',
+      'High',
+      'None',
+      'Unknown') -or
+      $a.retrievalScope -cnotin @('Approved',
+      'Excessive',
+      'Unknown',
+      'NotApplicable') -or
+      $a.complete -isnot [bool]){
+      throw 'Invalid account.'
+  }
   if($null -ne $a.spnCount -and (($a.spnCount -isnot [int] -and $a.spnCount -isnot [long]) -or $a.spnCount -lt 0 -or $a.spnCount -gt 100000)){throw 'Invalid SPN count.'}
   if($null -ne $a.passwordLastSetUtc){$null=Convert-SADate $a.passwordLastSetUtc}
   if(($a.kind -eq 'gMSA' -and $a.retrievalScope -eq 'NotApplicable') -or ($a.kind -ne 'gMSA' -and $a.retrievalScope -ne 'NotApplicable')){throw 'Invalid retrieval scope for account class.'}
@@ -80,7 +138,20 @@ function Get-SAAuditFinding {
    }elseif($a.kind -eq 'gMSA'){
     if($a.retrievalScope -eq 'Excessive'){$hits.Add(@{code='RETRIEVAL_SCOPE_EXCESSIVE';risk='High'})}elseif($a.retrievalScope -eq 'Unknown'){$unknown.Add('RETRIEVAL_SCOPE_UNKNOWN')}
    }elseif($a.kind -eq 'dMSA'){$unknown.Add('DMSA_NOT_VALIDATED')}
-   if($hits.Count){$sev=($hits|Sort-Object @{Expression={$rank[$_.risk]};Descending=$true}|Select-Object -First 1).risk;if($Policy.mode -eq 'Fixture' -and $a.enabled -eq $true){$status='Fail'};$recEn+=' Review and approve least-privilege, ownership or credential lifecycle treatment; no automatic changes.';$recPt+=' Revisar e aprovar tratamento de privilégio mínimo, titularidade ou ciclo de credenciais; sem alteração automática.'}
+   if($hits.Count){
+       $sev=($hits|Sort-Object @{
+           Expression={
+               $rank[$_.risk]
+           };
+           Descending=$true
+       }|Select-Object -First 1).risk;
+       if($Policy.mode -eq 'Fixture' -and
+           $a.enabled -eq $true){
+           $status='Fail'
+       };
+       $recEn+=' Review and approve least-privilege, ownership or credential lifecycle treatment; no automatic changes.';
+       $recPt+=' Revisar e aprovar tratamento de privilégio mínimo, titularidade ou ciclo de credenciais; sem alteração automática.'
+   }
    elseif($unknown.Count -eq 0){$status='Pass';$sev='Low'}
   }
   $codes=@($hits|ForEach-Object {$_.code}) -join ',';$unc=@($unknown) -join ','

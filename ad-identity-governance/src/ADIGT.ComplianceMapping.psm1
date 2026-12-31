@@ -41,7 +41,16 @@ function Read-CMCatalog {
     try{Assert-CMUniqueJson $doc.RootElement}finally{$doc.Dispose()}
     $p=ConvertFrom-Json -InputObject $raw -AsHashtable -NoEnumerate -Depth 32 -DateKind String
     Assert-CMKeys $p @('schemaVersion','revision','mode','domain','basis','sources','controls','mappings')
-    if(($p.schemaVersion -isnot [int] -and $p.schemaVersion -isnot [long]) -or $p.schemaVersion -ne 1 -or $p.mode -cne 'Fixture' -or $p.domain -cne 'corp.example.com' -or $p.basis -cne 'ModuleContextOnly' -or $p.revision -isnot [string] -or $p.revision -cnotmatch '^\d{4}-\d{2}-\d{2}\.\d+$'){throw 'Unsupported mapping schema or scope.'}
+    if(($p.schemaVersion -isnot [int] -and
+        $p.schemaVersion -isnot [long]) -or
+        $p.schemaVersion -ne 1 -or
+        $p.mode -cne 'Fixture' -or
+        $p.domain -cne 'corp.example.com' -or
+        $p.basis -cne 'ModuleContextOnly' -or
+        $p.revision -isnot [string] -or
+        $p.revision -cnotmatch '^\d{4}-\d{2}-\d{2}\.\d+$'){
+        throw 'Unsupported mapping schema or scope.'
+    }
     Assert-CMKeys $p.sources @($script:frameworks.Keys)
     foreach($fw in $script:frameworks.Keys){
         Assert-CMKeys $p.sources[$fw] @('version','url')
@@ -83,7 +92,27 @@ function Get-ADComplianceAssessment {
         $rule=$catalog.byModule[$f.module]
         foreach($key in $rule.controls){
             $c=$catalog.byControl[$key]
-            $links.Add([pscustomobject][ordered]@{framework=$c.framework;version=$catalog.catalog.sources[$c.framework].version;controlId=$c.id;controlKey=$key;module=$f.module;findingId=$f.id;subject=$f.subject;status=$f.status;severity=$f.severity;priorityScore=$f.priorityScore;evidencePriority=$f.evidencePriority;basis='ModuleContextOnly';sourceSha256=$f.sourceSha256;rationaleEn=$rule.rationaleEn;rationalePt=$rule.rationalePt;detailEn=$f.detailEn;detailPt=$f.detailPt;recommendationEn=$f.recommendationEn;recommendationPt=$f.recommendationPt})
+            $links.Add([pscustomobject][ordered]@{
+                framework=$c.framework;
+                version=$catalog.catalog.sources[$c.framework].version;
+                controlId=$c.id;
+                controlKey=$key;
+                module=$f.module;
+                findingId=$f.id;
+                subject=$f.subject;
+                status=$f.status;
+                severity=$f.severity;
+                priorityScore=$f.priorityScore;
+                evidencePriority=$f.evidencePriority;
+                basis='ModuleContextOnly';
+                sourceSha256=$f.sourceSha256;
+                rationaleEn=$rule.rationaleEn;
+                rationalePt=$rule.rationalePt;
+                detailEn=$f.detailEn;
+                detailPt=$f.detailPt;
+                recommendationEn=$f.recommendationEn;
+                recommendationPt=$f.recommendationPt
+            })
         }
     }
     $summaries=@(foreach($key in $catalog.byControl.Keys){
@@ -96,13 +125,103 @@ function Get-ADComplianceAssessment {
         foreach($m in $present){$pass+=$m.pass;$fail+=$m.fail;$unknown+=$m.unknown;$na+=$m.notApplicable}
         $app=$pass+$fail+$unknown
         $review=if($fail){'PotentialGap'}elseif($unknown){'EvidenceGap'}elseif($missing.Count){'MissingSources'}elseif($pass){'PositiveObservationsOnly'}else{'NoApplicableObservations'}
-        [pscustomobject][ordered]@{controlKey=$key;framework=$c.framework;version=$catalog.catalog.sources[$c.framework].version;controlId=$c.id;labelEn=$c.labelEn;labelPt=$c.labelPt;basis='ModuleContextOnly';reviewStatus=$review;expectedModules=$modules;presentModules=$presentNames;missingModules=$missing;sourceCoverage=[math]::Round(100.0*$present.Count/$modules.Count,2);total=if($present.Count){$pass+$fail+$unknown+$na}else{$null};pass=if($present.Count){$pass}else{$null};fail=if($present.Count){$fail}else{$null};unknown=if($present.Count){$unknown}else{$null};notApplicable=if($present.Count){$na}else{$null};coverage=if($app){[math]::Round(100.0*($pass+$fail)/$app,2)}else{$null}}
+        [pscustomobject][ordered]@{
+            controlKey=$key;
+            framework=$c.framework;
+            version=$catalog.catalog.sources[$c.framework].version;
+            controlId=$c.id;
+            labelEn=$c.labelEn;
+            labelPt=$c.labelPt;
+            basis='ModuleContextOnly';
+            reviewStatus=$review;
+            expectedModules=$modules;
+            presentModules=$presentNames;
+            missingModules=$missing;
+            sourceCoverage=[math]::Round(100.0*$present.Count/$modules.Count,
+                2);
+            total=if($present.Count){
+                $pass+$fail+$unknown+$na
+            }else{
+                $null
+            };
+            pass=if($present.Count){
+                $pass
+            }else{
+                $null
+            };
+            fail=if($present.Count){
+                $fail
+            }else{
+                $null
+            };
+            unknown=if($present.Count){
+                $unknown
+            }else{
+                $null
+            };
+            notApplicable=if($present.Count){
+                $na
+            }else{
+                $null
+            };
+            coverage=if($app){
+                [math]::Round(100.0*($pass+$fail)/$app,
+                    2)
+            }else{
+                $null
+            }
+        }
     })
     $frameworkSummary=@(foreach($fw in $script:frameworks.Keys){
         $cs=@($summaries|Where-Object framework -ceq $fw)
-        [pscustomobject][ordered]@{framework=$fw;version=$catalog.catalog.sources[$fw].version;candidateControls=$cs.Count;potentialGap=@($cs|Where-Object reviewStatus -ceq PotentialGap).Count;evidenceGap=@($cs|Where-Object reviewStatus -ceq EvidenceGap).Count;missingSources=@($cs|Where-Object {$_.missingModules.Count -gt 0}).Count;positiveOnly=@($cs|Where-Object reviewStatus -ceq PositiveObservationsOnly).Count;noApplicable=@($cs|Where-Object reviewStatus -ceq NoApplicableObservations).Count;associationCount=@($links|Where-Object framework -ceq $fw).Count}
+        [pscustomobject][ordered]@{
+            framework=$fw;
+            version=$catalog.catalog.sources[$fw].version;
+            candidateControls=$cs.Count;
+            potentialGap=@($cs|Where-Object reviewStatus -ceq PotentialGap).Count;
+            evidenceGap=@($cs|Where-Object reviewStatus -ceq EvidenceGap).Count;
+            missingSources=@($cs|Where-Object {
+                $_.missingModules.Count -gt 0
+            }).Count;
+            positiveOnly=@($cs|Where-Object reviewStatus -ceq PositiveObservationsOnly).Count;
+            noApplicable=@($cs|Where-Object reviewStatus -ceq NoApplicableObservations).Count;
+            associationCount=@($links|Where-Object framework -ceq $fw).Count
+        }
     })
-    [pscustomobject][ordered]@{schemaVersion=1;mode='Fixture';domain=$risk.domain;basis='ModuleContextOnly';mappingRevision=$catalog.catalog.revision;mappingSha256=$catalog.sha256;sources=$catalog.catalog.sources;summary=[ordered]@{uniqueFindings=$risk.summary.total;pass=$risk.summary.pass;fail=$risk.summary.fail;unknown=$risk.summary.unknown;notApplicable=$risk.summary.notApplicable;decisionCoverage=$risk.summary.coverage;expectedModules=$risk.summary.expectedModules;presentModules=$risk.summary.presentModules;missingModules=$risk.summary.missingModules;sourceCoverage=$risk.summary.sourceCoverage;candidateControls=$summaries.Count;associations=$links.Count;potentialGapControls=@($summaries|Where-Object reviewStatus -ceq PotentialGap).Count;scope=$risk.summary.scope;complianceConclusion='NotAssessed'};frameworkSummary=$frameworkSummary;moduleEvidence=$risk.modules;mappingRules=$catalog.catalog.mappings;controls=$summaries;associations=@($links|Sort-Object framework,controlId,module,findingId -Culture en-US)}
+    [pscustomobject][ordered]@{
+        schemaVersion=1;
+        mode='Fixture';
+        domain=$risk.domain;
+        basis='ModuleContextOnly';
+        mappingRevision=$catalog.catalog.revision;
+        mappingSha256=$catalog.sha256;
+        sources=$catalog.catalog.sources;
+        summary=[ordered]@{
+            uniqueFindings=$risk.summary.total;
+            pass=$risk.summary.pass;
+            fail=$risk.summary.fail;
+            unknown=$risk.summary.unknown;
+            notApplicable=$risk.summary.notApplicable;
+            decisionCoverage=$risk.summary.coverage;
+            expectedModules=$risk.summary.expectedModules;
+            presentModules=$risk.summary.presentModules;
+            missingModules=$risk.summary.missingModules;
+            sourceCoverage=$risk.summary.sourceCoverage;
+            candidateControls=$summaries.Count;
+            associations=$links.Count;
+            potentialGapControls=@($summaries|Where-Object reviewStatus -ceq PotentialGap).Count;
+            scope=$risk.summary.scope;
+            complianceConclusion='NotAssessed'
+        };
+        frameworkSummary=$frameworkSummary;
+        moduleEvidence=$risk.modules;
+        mappingRules=$catalog.catalog.mappings;
+        controls=$summaries;
+        associations=@($links|Sort-Object framework,
+            controlId,
+            module,
+            findingId -Culture en-US)
+    }
 }
 function Protect-CMCsv {
     param($Value)
@@ -120,7 +239,63 @@ function New-CMHtml {
     param($A,[string]$Lang)
     $pt=$Lang -eq 'pt-BR';$s=$A.summary
     $e={param($v)if($null -eq $v){'N/A'}else{[Net.WebUtility]::HtmlEncode([string]$v)}}
-    $labels=if($pt){@{title='Mapa de evidências e controles';note='Associações temáticas por módulo, não testes individuais dos controles dos frameworks. Não constitui conformidade, certificação, SoA ou avaliação de aplicabilidade.';source='Fontes presentes';findings='Achados únicos';controls='Controles candidatos';links='Associações';framework='Framework';control='Controle candidato';topic='Tema';review='Fila de revisão';fail='Desvios';unknown='Indeterminados';missing='Fontes ausentes';modules='Módulos relacionados';coverage='Cobertura decisória';other='English';scope='Escopo parcial ou completo refere-se apenas às fontes esperadas.';rules='Critérios de associação';reason='Justificativa';refs='Referências oficiais';gap='Possível lacuna';ev='Lacuna de evidência';miss='Fontes ausentes';pos='Apenas observações positivas';na='Sem observações aplicáveis'}}else{@{title='Evidence and control mapping';note='Module-level thematic associations, not individual framework control tests. Not a compliance, certification, SoA or applicability assessment.';source='Sources present';findings='Unique findings';controls='Candidate controls';links='Associations';framework='Framework';control='Candidate control';topic='Topic';review='Review queue';fail='Deviations';unknown='Unknown';missing='Missing sources';modules='Related modules';coverage='Decision coverage';other='Português';scope='Partial or complete scope concerns expected sources only.';rules='Association criteria';reason='Rationale';refs='Official references';gap='Potential gap';ev='Evidence gap';miss='Missing sources';pos='Positive observations only';na='No applicable observations'}}
+    $labels=if($pt){
+        @{
+            title='Mapa de evidências e controles';
+            note='Associações temáticas por módulo, não testes individuais dos controles dos frameworks. Não constitui conformidade, certificação, SoA ou avaliação de aplicabilidade.';
+            source='Fontes presentes';
+            findings='Achados únicos';
+            controls='Controles candidatos';
+            links='Associações';
+            framework='Framework';
+            control='Controle candidato';
+            topic='Tema';
+            review='Fila de revisão';
+            fail='Desvios';
+            unknown='Indeterminados';
+            missing='Fontes ausentes';
+            modules='Módulos relacionados';
+            coverage='Cobertura decisória';
+            other='English';
+            scope='Escopo parcial ou completo refere-se apenas às fontes esperadas.';
+            rules='Critérios de associação';
+            reason='Justificativa';
+            refs='Referências oficiais';
+            gap='Possível lacuna';
+            ev='Lacuna de evidência';
+            miss='Fontes ausentes';
+            pos='Apenas observações positivas';
+            na='Sem observações aplicáveis'
+        }
+    }else{
+        @{
+            title='Evidence and control mapping';
+            note='Module-level thematic associations, not individual framework control tests. Not a compliance, certification, SoA or applicability assessment.';
+            source='Sources present';
+            findings='Unique findings';
+            controls='Candidate controls';
+            links='Associations';
+            framework='Framework';
+            control='Candidate control';
+            topic='Topic';
+            review='Review queue';
+            fail='Deviations';
+            unknown='Unknown';
+            missing='Missing sources';
+            modules='Related modules';
+            coverage='Decision coverage';
+            other='Português';
+            scope='Partial or complete scope concerns expected sources only.';
+            rules='Association criteria';
+            reason='Rationale';
+            refs='Official references';
+            gap='Potential gap';
+            ev='Evidence gap';
+            miss='Missing sources';
+            pos='Positive observations only';
+            na='No applicable observations'
+        }
+    }
     $status=@{PotentialGap=$labels.gap;EvidenceGap=$labels.ev;MissingSources=$labels.miss;PositiveObservationsOnly=$labels.pos;NoApplicableObservations=$labels.na}
     $otherLang=if($pt){'en'}else{'pt-BR'}
     $cards=@(@($labels.source,"$($s.presentModules)/$($s.expectedModules)"),@($labels.findings,$s.uniqueFindings),@($labels.controls,$s.candidateControls),@($labels.links,$s.associations),@($labels.coverage, $(if($null -eq $s.decisionCoverage){'N/A'}else{"$($s.decisionCoverage)%"})))
@@ -149,10 +324,35 @@ function Export-ADComplianceAssessment {
     $full=[IO.Path]::GetFullPath($OutputDirectory)
     if($full.StartsWith('\\') -or $full.StartsWith('//') -or (Test-Path -LiteralPath $full) -or -not (Test-Path -LiteralPath ([IO.Path]::GetDirectoryName($full)) -PathType Container)){throw 'New local output directory with existing parent required.'}
     $null=New-Item -ItemType Directory -Path $full -ErrorAction Stop
-    Export-CMCsv $Assessment.associations @('framework','version','controlId','controlKey','module','findingId','subject','status','severity','priorityScore','evidencePriority','basis','sourceSha256','rationaleEn','rationalePt','detailEn','detailPt','recommendationEn','recommendationPt') (Join-Path $full 'finding-mapping.csv')
+    Export-CMCsv $Assessment.associations @('framework',
+        'version',
+        'controlId',
+        'controlKey',
+        'module',
+        'findingId',
+        'subject',
+        'status',
+        'severity',
+        'priorityScore',
+        'evidencePriority',
+        'basis',
+        'sourceSha256',
+        'rationaleEn',
+        'rationalePt',
+        'detailEn',
+        'detailPt',
+        'recommendationEn',
+        'recommendationPt') (Join-Path $full 'finding-mapping.csv')
     Export-CMCsv $Assessment.controls @('controlKey','framework','version','controlId','labelEn','labelPt','basis','reviewStatus','expectedModules','presentModules','missingModules','sourceCoverage','total','pass','fail','unknown','notApplicable','coverage') (Join-Path $full 'control-summary.csv')
     $Assessment|ConvertTo-Json -Depth 12|Set-Content -LiteralPath (Join-Path $full 'mapping.json') -Encoding utf8
     foreach($lang in @('en','pt-BR')){New-CMHtml $Assessment $lang|Set-Content -LiteralPath (Join-Path $full "mapping.$lang.html") -Encoding utf8}
-    [ordered]@{event='compliance_mapping_export_complete';utc=[DateTime]::UtcNow.ToString('o');mode='Fixture';count=$Assessment.summary.uniqueFindings;associations=$Assessment.summary.associations;status='success'}|ConvertTo-Json -Compress|Set-Content -LiteralPath (Join-Path $full 'audit.jsonl') -Encoding utf8
+    [ordered]@{
+        event='compliance_mapping_export_complete';
+        utc=[DateTime]::UtcNow.ToString('o');
+        mode='Fixture';
+        count=$Assessment.summary.uniqueFindings;
+        associations=$Assessment.summary.associations;
+        status='success'
+    }|ConvertTo-Json -Compress|Set-Content -LiteralPath (Join-Path $full 'audit.jsonl') -Encoding utf8
 }
 Export-ModuleMember -Function Get-ADComplianceAssessment,Export-ADComplianceAssessment

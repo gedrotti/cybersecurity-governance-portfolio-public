@@ -92,7 +92,10 @@ function Get-ADAuditSnapshotComparison {
     $summary.scope=if($summary.commonSources -eq 0){'NoCommonSources'}elseif($summary.matched -eq 0){'NoMatchedFindings'}elseif($summary.commonSources -eq $summary.expectedSources -and $summary.unmatched -eq 0){'CompleteMatchedScope'}else{'PartialMatchedScope'}
     if(@($rows|Where-Object {$null -ne $_.baselineRef}).Count -ne $b.summary.total -or @($rows|Where-Object {$null -ne $_.currentRef}).Count -ne $a.summary.total -or
         ($summary.classes.Values|Measure-Object -Sum).Sum -ne $rows.Count -or
-        ($summary.matched -gt 0 -and $summary.matchedFailDelta -ne ($summary.classes.NewFail+$summary.classes.ConfirmedFromUnknown+$summary.classes.NewApplicableFail-$summary.classes.ResolvedFail-$summary.classes.FailToUnknown-$summary.classes.FailToNotApplicable))){throw 'Comparison reconciliation failed.'}
+        ($summary.matched -gt 0 -and
+            $summary.matchedFailDelta -ne ($summary.classes.NewFail+$summary.classes.ConfirmedFromUnknown+$summary.classes.NewApplicableFail-$summary.classes.ResolvedFail-$summary.classes.FailToUnknown-$summary.classes.FailToNotApplicable))){
+            throw 'Comparison reconciliation failed.'
+        }
     [pscustomobject][ordered]@{schemaVersion=1;method='AuditSnapshotComparison-v1';mode='Fixture';domain=$policy.domain;baselineDate=$BaselineDate;currentDate=$CurrentDate;
         dateBasis='CallerDeclaredNotCaptureVerified';identityBasis='ExactModuleIdSubject';approval='PendingHumanApproval';execution='NotPerformed';complianceConclusion='NotAssessed';
         summary=$summary;modules=$modules;changes=$rows}
@@ -101,9 +104,91 @@ function New-SCHtml {
     param($Comparison,[string]$Lang)
     $pt=$Lang -ceq 'pt-BR';$s=$Comparison.summary
     $l=if($pt){
-        @{title='Comparação histórica de auditorias AD';other='English';note='Dados fictícios. Datas declaradas, não comprovam a data de coleta. Apenas correspondências exatas de módulo, ID e objeto são comparáveis. Não é prova de remediação nem conformidade.';scope='Escopo comum';matched='Observações comparáveis';unmatched='Sem correspondência segura';delta='Variação de desvios comparáveis';classes='Classificação das observações';modules='Escopo por módulo';module='Módulo';before='Base';after='Atual';common='Comuns';change='Variação';count='Quantidade';details='Resultado';json='Dados JSON';csv='Alterações CSV';sourceNote='Ausência de fonte, ausência de observação ou alteração do identificador não significa resolução. A redução de desvios pode decorrer de perda de evidência.';classNames=@('Sem alteração','Desvio persistente','Novo desvio','Desvio convertido em aprovação','Confirmado a partir de lacuna','Novo desvio aplicável','Desvio agora indeterminado','Desvio agora não aplicável','Outra mudança de estado','Mudança de criticidade','Conflito de identidade','Observação só na base','Observação só na atual','Fonte só na base','Fonte só na atual');scopeNames=@{Both='Ambas';BaselineOnly='Só base';CurrentOnly='Só atual';Neither='Nenhuma'}}
+        @{
+            title='Comparação histórica de auditorias AD';
+            other='English';
+            note='Dados fictícios. Datas declaradas, não comprovam a data de coleta. Apenas correspondências exatas de módulo, ID e objeto são comparáveis. Não é prova de remediação nem conformidade.';
+            scope='Escopo comum';
+            matched='Observações comparáveis';
+            unmatched='Sem correspondência segura';
+            delta='Variação de desvios comparáveis';
+            classes='Classificação das observações';
+            modules='Escopo por módulo';
+            module='Módulo';
+            before='Base';
+            after='Atual';
+            common='Comuns';
+            change='Variação';
+            count='Quantidade';
+            details='Resultado';
+            json='Dados JSON';
+            csv='Alterações CSV';
+            sourceNote='Ausência de fonte, ausência de observação ou alteração do identificador não significa resolução. A redução de desvios pode decorrer de perda de evidência.';
+            classNames=@('Sem alteração',
+                'Desvio persistente',
+                'Novo desvio',
+                'Desvio convertido em aprovação',
+                'Confirmado a partir de lacuna',
+                'Novo desvio aplicável',
+                'Desvio agora indeterminado',
+                'Desvio agora não aplicável',
+                'Outra mudança de estado',
+                'Mudança de criticidade',
+                'Conflito de identidade',
+                'Observação só na base',
+                'Observação só na atual',
+                'Fonte só na base',
+                'Fonte só na atual');
+            scopeNames=@{
+                Both='Ambas';
+                BaselineOnly='Só base';
+                CurrentOnly='Só atual';
+                Neither='Nenhuma'
+            }
+        }
     }else{
-        @{title='AD audit snapshot comparison';other='Português';note='Synthetic data. Caller-declared dates do not verify capture time. Only exact module, ID and subject matches are comparable. Not proof of remediation or compliance.';scope='Common sources';matched='Comparable observations';unmatched='Without safe match';delta='Comparable deviation delta';classes='Observation classifications';modules='Module scope';module='Module';before='Baseline';after='Current';common='Matched';change='Delta';count='Count';details='Outcome';json='JSON data';csv='Changes CSV';sourceNote='Missing sources, missing observations or changed identities do not imply resolution. A decrease in deviations can reflect loss of evidence.';classNames=@('Unchanged','Persistent deviation','New deviation','Deviation now passed','Confirmed from unknown','New applicable deviation','Deviation now unknown','Deviation now not applicable','Other status change','Severity change','Identity conflict','Baseline-only observation','Current-only observation','Baseline-only source','Current-only source');scopeNames=@{Both='Both';BaselineOnly='Baseline only';CurrentOnly='Current only';Neither='Neither'}}
+        @{
+            title='AD audit snapshot comparison';
+            other='Português';
+            note='Synthetic data. Caller-declared dates do not verify capture time. Only exact module, ID and subject matches are comparable. Not proof of remediation or compliance.';
+            scope='Common sources';
+            matched='Comparable observations';
+            unmatched='Without safe match';
+            delta='Comparable deviation delta';
+            classes='Observation classifications';
+            modules='Module scope';
+            module='Module';
+            before='Baseline';
+            after='Current';
+            common='Matched';
+            change='Delta';
+            count='Count';
+            details='Outcome';
+            json='JSON data';
+            csv='Changes CSV';
+            sourceNote='Missing sources, missing observations or changed identities do not imply resolution. A decrease in deviations can reflect loss of evidence.';
+            classNames=@('Unchanged',
+                'Persistent deviation',
+                'New deviation',
+                'Deviation now passed',
+                'Confirmed from unknown',
+                'New applicable deviation',
+                'Deviation now unknown',
+                'Deviation now not applicable',
+                'Other status change',
+                'Severity change',
+                'Identity conflict',
+                'Baseline-only observation',
+                'Current-only observation',
+                'Baseline-only source',
+                'Current-only source');
+            scopeNames=@{
+                Both='Both';
+                BaselineOnly='Baseline only';
+                CurrentOnly='Current only';
+                Neither='Neither'
+            }
+        }
     }
     $other=if($pt){'en'}else{'pt-BR'}
     $e={param($v)if($null -eq $v){'N/A'}else{[Net.WebUtility]::HtmlEncode([string]$v)}}

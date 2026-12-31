@@ -11,7 +11,15 @@ function Read-CDPolicy {
  $p=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable -DateKind String
  Assert-CDKeys $p @('schemaVersion','mode','domain','fixtureAsOfUtc','maxSnapshotAgeHours','registryComplete','departments','principals','groups','exceptions')
  if($p.schemaVersion -isnot [long] -and $p.schemaVersion -isnot [int]){throw 'Invalid version.'}
- if($p.schemaVersion -ne 1 -or $p.mode -cnotin @('Fixture','AuthorizedLab') -or $p.domain -isnot [string] -or $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com')) -or $p.registryComplete -isnot [bool]){throw 'Invalid policy scope.'}
+ if($p.schemaVersion -ne 1 -or
+     $p.mode -cnotin @('Fixture',
+     'AuthorizedLab') -or
+     $p.domain -isnot [string] -or
+     $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or
+     (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com')) -or
+     $p.registryComplete -isnot [bool]){
+     throw 'Invalid policy scope.'
+ }
  if($p.mode -eq 'Fixture'){$null=Convert-CDDate $p.fixtureAsOfUtc}elseif($null -ne $p.fixtureAsOfUtc){throw 'Lab requires current UTC.'}
  if(($p.maxSnapshotAgeHours -isnot [long] -and $p.maxSnapshotAgeHours -isnot [int]) -or $p.maxSnapshotAgeHours -lt 1 -or $p.maxSnapshotAgeHours -gt 720){throw 'Invalid freshness threshold.'}
  Assert-CDArray $p.departments 100;Assert-CDArray $p.principals 20000;Assert-CDArray $p.groups 500;Assert-CDArray $p.exceptions 50000
@@ -20,7 +28,19 @@ function Read-CDPolicy {
  $dept=@{};$ous=@{};$attrs=@{}
  foreach($d in $p.departments){
   Assert-CDKeys $d @('id','adDepartment','ou')
-  if($d.id -isnot [string] -or $d.id -cnotmatch '^[A-Z][A-Z0-9_]{0,29}$' -or $dept.ContainsKey($d.id) -or -not(Test-CDText $d.adDepartment 80) -or $attrs.ContainsKey($d.adDepartment) -or -not(Test-CDText $d.ou 300) -or $ous.ContainsKey($d.ou) -or -not $d.ou.EndsWith(','+$suffix,[StringComparison]::OrdinalIgnoreCase) -or $d.ou.Substring(0,$d.ou.Length-$suffix.Length-1) -notmatch '^OU=[A-Za-z0-9 _-]+(?:,OU=[A-Za-z0-9 _-]+)*$'){throw 'Invalid or ambiguous department mapping.'}
+  if($d.id -isnot [string] -or
+      $d.id -cnotmatch '^[A-Z][A-Z0-9_]{0,29}$' -or
+      $dept.ContainsKey($d.id) -or
+      -not(Test-CDText $d.adDepartment 80) -or
+      $attrs.ContainsKey($d.adDepartment) -or
+      -not(Test-CDText $d.ou 300) -or
+      $ous.ContainsKey($d.ou) -or
+      -not $d.ou.EndsWith(','+$suffix,
+      [StringComparison]::OrdinalIgnoreCase) -or
+      $d.ou.Substring(0,
+      $d.ou.Length-$suffix.Length-1) -notmatch '^OU=[A-Za-z0-9 _-]+(?:,OU=[A-Za-z0-9 _-]+)*$'){
+      throw 'Invalid or ambiguous department mapping.'
+  }
   $dept[$d.id]=$d;$ous[$d.ou]=1;$attrs[$d.adDepartment]=1
  }
  $people=@{}
@@ -32,7 +52,22 @@ function Read-CDPolicy {
  $groups=@{}
  foreach($g in $p.groups){
   Assert-CDKeys $g @('sid','label','ownerDepartment','allowedDepartments','risk','ownerGuid')
-  if(-not(Test-CDSid $g.sid) -or $groups.ContainsKey($g.sid) -or -not(Test-CDText $g.label 80) -or ($p.mode -eq 'Fixture' -and $g.label -cnotmatch '^LAB-[A-Z0-9-]+$') -or $g.ownerDepartment -isnot [string] -or -not $dept.ContainsKey($g.ownerDepartment) -or $g.risk -cnotin @('Critical','High','Medium','Low') -or -not(Test-CDGuid $g.ownerGuid) -or -not $people.ContainsKey($g.ownerGuid) -or $people[$g.ownerGuid].department -ne $g.ownerDepartment){throw 'Invalid resource catalog.'}
+  if(-not(Test-CDSid $g.sid) -or
+      $groups.ContainsKey($g.sid) -or
+      -not(Test-CDText $g.label 80) -or
+      ($p.mode -eq 'Fixture' -and
+      $g.label -cnotmatch '^LAB-[A-Z0-9-]+$') -or
+      $g.ownerDepartment -isnot [string] -or
+      -not $dept.ContainsKey($g.ownerDepartment) -or
+      $g.risk -cnotin @('Critical',
+      'High',
+      'Medium',
+      'Low') -or
+      -not(Test-CDGuid $g.ownerGuid) -or
+      -not $people.ContainsKey($g.ownerGuid) -or
+      $people[$g.ownerGuid].department -ne $g.ownerDepartment){
+      throw 'Invalid resource catalog.'
+  }
   Assert-CDArray $g.allowedDepartments 100;$seen=@{}
   foreach($a in $g.allowedDepartments){if($a -isnot [string] -or -not $dept.ContainsKey($a) -or $seen.ContainsKey($a)){throw 'Invalid allowed department.'};$seen[$a]=1}
   $groups[$g.sid]=$g
@@ -40,7 +75,21 @@ function Read-CDPolicy {
  $pairs=@{};$ids=@{}
  foreach($e in $p.exceptions){
   Assert-CDKeys $e @('id','accountGuid','groupSid','department','approverGuid','approvedUtc','expiresUtc','reference')
-  if(-not(Test-CDText $e.id 80) -or $ids.ContainsKey($e.id) -or -not(Test-CDGuid $e.accountGuid) -or -not(Test-CDSid $e.groupSid) -or -not $groups.ContainsKey($e.groupSid) -or $e.department -isnot [string] -or -not $dept.ContainsKey($e.department) -or -not(Test-CDGuid $e.approverGuid) -or -not(Test-CDText $e.reference 120) -or ($p.mode -eq 'Fixture' -and ($e.id -cnotmatch '^LAB-[A-Z0-9-]+$' -or $e.reference -cnotmatch '^LAB-[A-Z0-9-]+$')) -or (Convert-CDDate $e.approvedUtc) -ge (Convert-CDDate $e.expiresUtc)){throw 'Invalid exception record.'}
+  if(-not(Test-CDText $e.id 80) -or
+      $ids.ContainsKey($e.id) -or
+      -not(Test-CDGuid $e.accountGuid) -or
+      -not(Test-CDSid $e.groupSid) -or
+      -not $groups.ContainsKey($e.groupSid) -or
+      $e.department -isnot [string] -or
+      -not $dept.ContainsKey($e.department) -or
+      -not(Test-CDGuid $e.approverGuid) -or
+      -not(Test-CDText $e.reference 120) -or
+      ($p.mode -eq 'Fixture' -and
+      ($e.id -cnotmatch '^LAB-[A-Z0-9-]+$' -or
+      $e.reference -cnotmatch '^LAB-[A-Z0-9-]+$')) -or
+      (Convert-CDDate $e.approvedUtc) -ge (Convert-CDDate $e.expiresUtc)){
+      throw 'Invalid exception record.'
+  }
   $pair="$($e.accountGuid)|$($e.groupSid)"
   if($pairs.ContainsKey($pair)){throw 'Ambiguous exception; one record per account/group.'};$pairs[$pair]=1;$ids[$e.id]=1
  }
@@ -55,7 +104,17 @@ function Read-CDFixture {
  Assert-CDArray $x.accounts 20000;$seen=@{}
  foreach($a in $x.accounts){
   Assert-CDKeys $a @('guid','enabled','adDepartment','ou','memberships','complete')
-  if(-not(Test-CDGuid $a.guid) -or $seen.ContainsKey($a.guid) -or ($null -ne $a.enabled -and $a.enabled -isnot [bool]) -or ($null -ne $a.adDepartment -and -not(Test-CDText $a.adDepartment 80)) -or ($null -ne $a.ou -and -not(Test-CDText $a.ou 300)) -or $a.complete -isnot [bool]){throw 'Invalid account.'}
+  if(-not(Test-CDGuid $a.guid) -or
+      $seen.ContainsKey($a.guid) -or
+      ($null -ne $a.enabled -and
+      $a.enabled -isnot [bool]) -or
+      ($null -ne $a.adDepartment -and
+      -not(Test-CDText $a.adDepartment 80)) -or
+      ($null -ne $a.ou -and
+      -not(Test-CDText $a.ou 300)) -or
+      $a.complete -isnot [bool]){
+      throw 'Invalid account.'
+  }
   Assert-CDArray $a.memberships 500;$seen[$a.guid]=1;$ms=@{};$primary=0
   foreach($m in $a.memberships){
    Assert-CDKeys $m @('sid','source')
@@ -72,7 +131,34 @@ function New-CDFinding($id,$status,$risk,$code,$a,$g,$m,$dept,$e,$x,$en,$pt){
  $ref=if($null -ne $e){$e.reference}else{''};$eid=if($null -ne $e){$e.id}else{''};$expires=if($null -ne $e){$e.expiresUtc}else{''}
  $ad=if($null -ne $a){$a.adDepartment}else{''};$ou=if($null -ne $a){$a.ou}else{''}
  $detail="code=$code; registry=$dept; department=$ad; OU=$ou; resource=$label; owner=$owner; membership=$source; SID=$sid; exception=$eid; reference=$ref; expires=$expires; snapshot=$($x.id); captured=$($x.capturedUtc)"
- [pscustomobject][ordered]@{id=$id;module='cross-department';subject=if($guid){"$guid | $sid"}else{'INVENTORY'};status=$status;severity=$risk;detailEn=$detail;detailPt="codigo=$code; cadastro=$dept; departamento=$ad; OU=$ou; recurso=$label; responsavel=$owner; associacao=$source; SID=$sid; excecao=$eid; referencia=$ref; vencimento=$expires; inventario=$($x.id); coleta=$($x.capturedUtc)";recommendationEn=$en;recommendationPt=$pt;code=$code;accountGuid=$guid;groupSid=$sid;membershipSource=$source;registryDepartment=$dept;adDepartment=$ad;ou=$ou;resource=$label;ownerDepartment=$owner;exceptionId=$eid;exceptionReference=$ref;exceptionExpiryUtc=$expires;snapshotId=$x.id}
+ [pscustomobject][ordered]@{
+     id=$id;
+     module='cross-department';
+     subject=if($guid){
+         "$guid | $sid"
+     }else{
+         'INVENTORY'
+     };
+     status=$status;
+     severity=$risk;
+     detailEn=$detail;
+     detailPt="codigo=$code; cadastro=$dept; departamento=$ad; OU=$ou; recurso=$label; responsavel=$owner; associacao=$source; SID=$sid; excecao=$eid; referencia=$ref; vencimento=$expires; inventario=$($x.id); coleta=$($x.capturedUtc)";
+     recommendationEn=$en;
+     recommendationPt=$pt;
+     code=$code;
+     accountGuid=$guid;
+     groupSid=$sid;
+     membershipSource=$source;
+     registryDepartment=$dept;
+     adDepartment=$ad;
+     ou=$ou;
+     resource=$label;
+     ownerDepartment=$owner;
+     exceptionId=$eid;
+     exceptionReference=$ref;
+     exceptionExpiryUtc=$expires;
+     snapshotId=$x.id
+ }
 }
 function Get-CDFinding {
  [CmdletBinding()]param([Parameter(Mandatory)][System.Collections.IDictionary]$Policy,[Parameter(Mandatory)][System.Collections.IDictionary]$Snapshot,[DateTimeOffset]$AsOf=[DateTimeOffset]::UtcNow,[ValidateRange(1,50000)][int]$MaxItems=50000)

@@ -10,11 +10,35 @@ function Read-OAPolicy {
     [CmdletBinding()]param([Parameter(Mandatory)][string]$Path)
     $p=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable
     Assert-OAKeys $p @('schemaVersion','mode','domain','registryComplete','registry')
-    if(($p.schemaVersion -isnot [int] -and $p.schemaVersion -isnot [long]) -or $p.schemaVersion -ne 1 -or $p.mode -cnotin @('Fixture','AuthorizedLab') -or $p.domain -isnot [string] -or $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com')) -or $p.registryComplete -isnot [bool] -or $p.registry -isnot [array] -or $p.registry.Count -gt 20000){throw 'Invalid policy or registry.'}
+    if(($p.schemaVersion -isnot [int] -and
+        $p.schemaVersion -isnot [long]) -or
+        $p.schemaVersion -ne 1 -or
+        $p.mode -cnotin @('Fixture',
+        'AuthorizedLab') -or
+        $p.domain -isnot [string] -or
+        $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or
+        (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com')) -or
+        $p.registryComplete -isnot [bool] -or
+        $p.registry -isnot [array] -or
+        $p.registry.Count -gt 20000){
+        throw 'Invalid policy or registry.'
+    }
     $ids=@{};$employmentByPerson=@{}
     foreach($r in $p.registry){
         Assert-OAKeys $r @('guid','kind','employeeId','employment','ownerGuid','department','approvedNoManager')
-        if(-not(Test-OAGuid $r.guid) -or $ids.ContainsKey($r.guid) -or $r.kind -cnotin @('Human','Service','Shared','Emergency') -or -not(Test-OAText $r.employeeId 64) -or -not(Test-OAText $r.department 128) -or ($null -ne $r.ownerGuid -and -not(Test-OAGuid $r.ownerGuid)) -or $r.approvedNoManager -isnot [bool]){throw 'Invalid or duplicate registry record.'}
+        if(-not(Test-OAGuid $r.guid) -or
+            $ids.ContainsKey($r.guid) -or
+            $r.kind -cnotin @('Human',
+            'Service',
+            'Shared',
+            'Emergency') -or
+            -not(Test-OAText $r.employeeId 64) -or
+            -not(Test-OAText $r.department 128) -or
+            ($null -ne $r.ownerGuid -and
+            -not(Test-OAGuid $r.ownerGuid)) -or
+            $r.approvedNoManager -isnot [bool]){
+            throw 'Invalid or duplicate registry record.'
+        }
         if($r.kind -eq 'Human'){
             if($r.employment -cnotin @('Active','Leave','Separated','Unknown') -or $null -eq $r.employeeId -or ($r.approvedNoManager -and $null -ne $r.ownerGuid)){throw 'Invalid human registry record.'}
             if($employmentByPerson.ContainsKey($r.employeeId) -and $employmentByPerson[$r.employeeId] -cne $r.employment){throw 'Conflicting employment states for same employee ID.'}
@@ -33,8 +57,34 @@ function Read-OAFixture {
     $ids=@{};$guids=@{}
     foreach($a in $x.accounts){
         Assert-OAKeys $a @('id','guid','name','enabled','employeeId','employeeIdRead','department','departmentRead','managerState','managerGuid','complete')
-        if($a.id -isnot [string] -or $a.id -cnotmatch '^LAB-O\d{3,8}$' -or $ids.ContainsKey($a.id) -or -not(Test-OAGuid $a.guid) -or $guids.ContainsKey($a.guid) -or $a.name -isnot [string] -or $a.name -cnotmatch '^LAB-[A-Z0-9-]+$' -or ($null -ne $a.enabled -and $a.enabled -isnot [bool]) -or $a.employeeIdRead -isnot [bool] -or $a.departmentRead -isnot [bool] -or $a.complete -isnot [bool] -or $a.managerState -cnotin @('Resolved','Absent','Unresolved','Unreadable')){throw 'Invalid account.'}
-        if(-not(Test-OAText $a.employeeId 64) -or -not(Test-OAText $a.department 128) -or ($null -ne $a.employeeId -and ($a.employeeId -cnotmatch '^LAB-[A-Z0-9-]+$' -or -not $a.employeeIdRead)) -or ($null -ne $a.department -and ($a.department -cnotmatch '^LAB-[A-Z0-9-]+$' -or -not $a.departmentRead))){throw 'Invalid employee/department evidence.'}
+        if($a.id -isnot [string] -or
+            $a.id -cnotmatch '^LAB-O\d{3,8}$' -or
+            $ids.ContainsKey($a.id) -or
+            -not(Test-OAGuid $a.guid) -or
+            $guids.ContainsKey($a.guid) -or
+            $a.name -isnot [string] -or
+            $a.name -cnotmatch '^LAB-[A-Z0-9-]+$' -or
+            ($null -ne $a.enabled -and
+            $a.enabled -isnot [bool]) -or
+            $a.employeeIdRead -isnot [bool] -or
+            $a.departmentRead -isnot [bool] -or
+            $a.complete -isnot [bool] -or
+            $a.managerState -cnotin @('Resolved',
+            'Absent',
+            'Unresolved',
+            'Unreadable')){
+            throw 'Invalid account.'
+        }
+        if(-not(Test-OAText $a.employeeId 64) -or
+            -not(Test-OAText $a.department 128) -or
+            ($null -ne $a.employeeId -and
+            ($a.employeeId -cnotmatch '^LAB-[A-Z0-9-]+$' -or
+            -not $a.employeeIdRead)) -or
+            ($null -ne $a.department -and
+            ($a.department -cnotmatch '^LAB-[A-Z0-9-]+$' -or
+            -not $a.departmentRead))){
+            throw 'Invalid employee/department evidence.'
+        }
         if(($a.managerState -eq 'Resolved' -and -not(Test-OAGuid $a.managerGuid)) -or ($a.managerState -ne 'Resolved' -and $null -ne $a.managerGuid)){throw 'Invalid manager evidence.'}
         $ids[$a.id]=1;$guids[$a.guid]=1
     }
@@ -110,10 +160,34 @@ function Get-OAAuditFinding {
             }
             if(-not $complete){$unknown.Add('SCOPE_OR_ACCOUNT_INCOMPLETE')}
             if($issues.Count){
-                $severity=if($issues.Contains('SEPARATED_PERSON')){'Critical'}elseif(@($issues|Where-Object {$_ -in @('UNREGISTERED_IDENTITY','OWNER_NOT_REGISTERED','OWNER_DISABLED','OWNER_SEPARATED','OWNER_NOT_HUMAN','OWNER_EMPLOYEE_ID_MISMATCH','SELF_OWNER','SELF_MANAGER','MANAGER_DISABLED')}).Count){'High'}else{'Medium'}
+                $severity=if($issues.Contains('SEPARATED_PERSON')){
+                    'Critical'
+                }elseif(@($issues|Where-Object {
+                    $_ -in @('UNREGISTERED_IDENTITY',
+                        'OWNER_NOT_REGISTERED',
+                        'OWNER_DISABLED',
+                        'OWNER_SEPARATED',
+                        'OWNER_NOT_HUMAN',
+                        'OWNER_EMPLOYEE_ID_MISMATCH',
+                        'SELF_OWNER',
+                        'SELF_MANAGER',
+                        'MANAGER_DISABLED')
+                }).Count){
+                    'High'
+                }else{
+                    'Medium'
+                }
                 if($complete){$status='Fail'}
-                if($issues.Contains('SEPARATED_PERSON')){$recEn='Confirm separation with HR, validate alternate identity or retention requirements, and initiate approved offboarding review.';$recPt='Confirmar desligamento com RH, validar identidade alternativa ou requisitos de retenção e iniciar revisão autorizada de offboarding.'}
-                elseif($issues.Contains('OWNER_NOT_REGISTERED') -or $issues.Contains('OWNER_DISABLED') -or $issues.Contains('OWNER_SEPARATED')){$recEn='Assign or revalidate an accountable human owner via approved change; confirm dependencies before treatment.';$recPt='Atribuir ou revalidar responsável humano mediante mudança aprovada; confirmar dependências antes do tratamento.'}
+                if($issues.Contains('SEPARATED_PERSON')){
+                    $recEn='Confirm separation with HR, validate alternate identity or retention requirements, and initiate approved offboarding review.';
+                    $recPt='Confirmar desligamento com RH, validar identidade alternativa ou requisitos de retenção e iniciar revisão autorizada de offboarding.'
+                }
+                elseif($issues.Contains('OWNER_NOT_REGISTERED') -or
+                    $issues.Contains('OWNER_DISABLED') -or
+                    $issues.Contains('OWNER_SEPARATED')){
+                    $recEn='Assign or revalidate an accountable human owner via approved change; confirm dependencies before treatment.';
+                    $recPt='Atribuir ou revalidar responsável humano mediante mudança aprovada; confirmar dependências antes do tratamento.'
+                }
             }elseif($unknown.Count -eq 0){$status='Pass';$severity='Low';$issues.Add('SCOPED_REGISTRY_MATCH')}
         }
         $rules=@($issues)+@($unknown);if($status -eq 'Unknown' -and $rules.Count -eq 0){$rules=@('EVIDENCE_INCOMPLETE')}

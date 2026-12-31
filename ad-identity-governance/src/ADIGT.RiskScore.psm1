@@ -95,7 +95,27 @@ function Get-RiskStats {
     $maxPriority=if($fail){foreach($l in $script:levels){if($failLevels[$l]){[math]::Round(100.0*$Weights[$l]/$max,2);break}}}else{$null}
     [ordered]@{total=$Rows.Count;pass=$pass;fail=$fail;unknown=$unknown;notApplicable=$na;applicable=$applicable;decided=$decided;coverage=$coverage;
         passAmongDecided=if($decided){[math]::Round(100.0*$pass/$decided,2)}else{$null}
-        confirmedPoints=$points;applicableWeight=$applicableWeight;unknownWeight=$unknownWeight;weightedConfirmedIndex=if($applicableWeight){[math]::Round(100.0*$points/$applicableWeight,2)}else{$null};weightedPotentialCeiling=if($applicableWeight){[math]::Round(100.0*($points+$unknownWeight)/$applicableWeight,2)}else{$null};observedLower=$lower;observedUpper=$upper;maxConfirmedPriority=$maxPriority;failBySeverity=$failLevels;unknownBySeverity=$unknownLevels}
+        confirmedPoints=$points;
+        applicableWeight=$applicableWeight;
+        unknownWeight=$unknownWeight;
+        weightedConfirmedIndex=if($applicableWeight){
+            [math]::Round(100.0*$points/$applicableWeight,
+                2)
+        }else{
+            $null
+        };
+        weightedPotentialCeiling=if($applicableWeight){
+            [math]::Round(100.0*($points+$unknownWeight)/$applicableWeight,
+                2)
+        }else{
+            $null
+        };
+        observedLower=$lower;
+        observedUpper=$upper;
+        maxConfirmedPriority=$maxPriority;
+        failBySeverity=$failLevels;
+        unknownBySeverity=$unknownLevels
+        }
 }
 function Read-RiskSource {
     param([string]$Path,$Policy)
@@ -196,7 +216,65 @@ function Export-RiskCsv {
 function New-RiskHtml {
     param($Assessment,[string]$Language)
     $pt=$Language -eq 'pt-BR';$s=$Assessment.summary
-    $labels=if($pt){@('Priorização de riscos AD','Dados fictícios. Índice de exposição observada, não probabilidade, risco residual ou conformidade. Fontes ausentes e achados indeterminados não são aprovações.','Fontes presentes','Cobertura decisória','Falhas confirmadas','Evidências pendentes','Faixa de exposição observada','Módulos','Riscos confirmados','Lacunas de evidência','Módulo','Disponibilidade','Falhas','Indeterminados','Cobertura','Faixa','ID','Objeto','Criticidade','Prioridade','Evidência','Recomendação','Presente','Ausente','Crítica','Alta','Média','Baixa')}else{@('AD risk prioritization','Synthetic data. Observed exposure index, not probability, residual risk or compliance. Missing sources and unknown findings are not passes.','Sources present','Decision coverage','Confirmed failures','Evidence gaps','Observed exposure range','Modules','Confirmed risks','Evidence gaps','Module','Availability','Failures','Unknown','Coverage','Range','ID','Subject','Severity','Priority','Evidence','Recommendation','Present','Missing','Critical','High','Medium','Low')}
+    $labels=if($pt){
+        @('Priorização de riscos AD',
+            'Dados fictícios. Índice de exposição observada, não probabilidade, risco residual ou conformidade. Fontes ausentes e achados indeterminados não são aprovações.',
+            'Fontes presentes',
+            'Cobertura decisória',
+            'Falhas confirmadas',
+            'Evidências pendentes',
+            'Faixa de exposição observada',
+            'Módulos',
+            'Riscos confirmados',
+            'Lacunas de evidência',
+            'Módulo',
+            'Disponibilidade',
+            'Falhas',
+            'Indeterminados',
+            'Cobertura',
+            'Faixa',
+            'ID',
+            'Objeto',
+            'Criticidade',
+            'Prioridade',
+            'Evidência',
+            'Recomendação',
+            'Presente',
+            'Ausente',
+            'Crítica',
+            'Alta',
+            'Média',
+            'Baixa')
+    }else{
+        @('AD risk prioritization',
+            'Synthetic data. Observed exposure index, not probability, residual risk or compliance. Missing sources and unknown findings are not passes.',
+            'Sources present',
+            'Decision coverage',
+            'Confirmed failures',
+            'Evidence gaps',
+            'Observed exposure range',
+            'Modules',
+            'Confirmed risks',
+            'Evidence gaps',
+            'Module',
+            'Availability',
+            'Failures',
+            'Unknown',
+            'Coverage',
+            'Range',
+            'ID',
+            'Subject',
+            'Severity',
+            'Priority',
+            'Evidence',
+            'Recommendation',
+            'Present',
+            'Missing',
+            'Critical',
+            'High',
+            'Medium',
+            'Low')
+    }
     $enc={param($x) if($null -eq $x){'N/A'}else{[System.Net.WebUtility]::HtmlEncode([string]$x)}}
     $pct={param($x) if($null -eq $x){'N/A'}else{"$x%"}}
     $range={param($x,$y) if($null -eq $x -or $null -eq $y){'N/A'}else{"$x% – $y%"}}
@@ -221,7 +299,19 @@ function New-RiskHtml {
     $gapRows=(& $rowBuilder $Assessment.evidenceGaps $true) -join ''
     $other=if($pt){'English'}else{'Português'}
     $otherLang=if($pt){'en'}else{'pt-BR'}
-    $scope=if($s.scope -eq 'PartialSources'){if($pt){'Escopo parcial: a faixa se limita às fontes fornecidas.'}else{'Partial scope: the range applies only to supplied sources.'}}else{if($pt){'Todas as fontes esperadas foram fornecidas; cobertura real não comprovada.'}else{'All expected sources supplied; real coverage is unverified.'}}
+    $scope=if($s.scope -eq 'PartialSources'){
+        if($pt){
+            'Escopo parcial: a faixa se limita às fontes fornecidas.'
+        }else{
+            'Partial scope: the range applies only to supplied sources.'
+        }
+    }else{
+        if($pt){
+            'Todas as fontes esperadas foram fornecidas; cobertura real não comprovada.'
+        }else{
+            'All expected sources supplied; real coverage is unverified.'
+        }
+    }
     $weightedLabel=if($pt){'Índice ponderado de referência (rascunho anterior)'}else{'Reference weighted index (previous draft)'}
     $weightedDisplay=& $range $s.weightedConfirmedIndex $s.weightedPotentialCeiling
     @"

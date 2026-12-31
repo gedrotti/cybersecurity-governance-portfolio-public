@@ -27,7 +27,18 @@ function Read-SMBPolicy {
  [CmdletBinding()]param([Parameter(Mandatory)][string]$Path)
  $p=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable -DateKind String
  Assert-SMBKeys $p @('schemaVersion','mode','domain','domainSid','server','fixtureAsOfUtc','maxSnapshotAgeHours','targets')
- if(-not(Test-SMBInt $p.schemaVersion 1 1) -or $p.mode -cnotin @('Fixture','AuthorizedLab') -or $p.domain -isnot [string] -or $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or $p.domainSid -isnot [string] -or $p.domainSid -notmatch '^S-1-5-21-\d{1,10}-\d{1,10}-\d{1,10}$' -or -not(Test-SMBSid ($p.domainSid+'-1') $p.domainSid) -or $p.server -isnot [string] -or $p.server -cnotmatch '^LAB-[A-Z0-9-]{1,11}$'){throw 'Invalid policy scope.'}
+ if(-not(Test-SMBInt $p.schemaVersion 1 1) -or
+     $p.mode -cnotin @('Fixture',
+     'AuthorizedLab') -or
+     $p.domain -isnot [string] -or
+     $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or
+     $p.domainSid -isnot [string] -or
+     $p.domainSid -notmatch '^S-1-5-21-\d{1,10}-\d{1,10}-\d{1,10}$' -or
+     -not(Test-SMBSid ($p.domainSid+'-1') $p.domainSid) -or
+     $p.server -isnot [string] -or
+     $p.server -cnotmatch '^LAB-[A-Z0-9-]{1,11}$'){
+     throw 'Invalid policy scope.'
+ }
  if($p.mode -eq 'Fixture'){
   if($p.domain -cne 'corp.example.com' -or $p.domainSid -cne 'S-1-5-21-100-200-300' -or $p.server -cne 'LAB-FS01'){throw 'Synthetic scope required.'}
   $null=Convert-SMBDate $p.fixtureAsOfUtc
@@ -36,7 +47,20 @@ function Read-SMBPolicy {
  $ids=@{};$names=@{}
  foreach($t in $p.targets){
   Assert-SMBKeys $t @('id','name','path','department','sensitive','approvedOwnerSid','grants','requireEncryption')
-  if($t.id -isnot [string] -or $t.id -cnotmatch '^LAB-[A-Z0-9-]{1,80}$' -or $ids.ContainsKey($t.id) -or $t.name -isnot [string] -or $t.name -cnotmatch '^LAB-[A-Z0-9-]{1,60}\$?$' -or $names.ContainsKey($t.name) -or -not(Test-SMBPath $t.path) -or $t.department -cnotin $script:dept -or $t.sensitive -isnot [bool] -or $t.requireEncryption -isnot [bool] -or -not(Test-SMBSid $t.approvedOwnerSid $p.domainSid) -or (Test-SMBBroad $t.approvedOwnerSid $p.domainSid)){throw 'Invalid or duplicate share policy.'}
+  if($t.id -isnot [string] -or
+      $t.id -cnotmatch '^LAB-[A-Z0-9-]{1,80}$' -or
+      $ids.ContainsKey($t.id) -or
+      $t.name -isnot [string] -or
+      $t.name -cnotmatch '^LAB-[A-Z0-9-]{1,60}\$?$' -or
+      $names.ContainsKey($t.name) -or
+      -not(Test-SMBPath $t.path) -or
+      $t.department -cnotin $script:dept -or
+      $t.sensitive -isnot [bool] -or
+      $t.requireEncryption -isnot [bool] -or
+      -not(Test-SMBSid $t.approvedOwnerSid $p.domainSid) -or
+      (Test-SMBBroad $t.approvedOwnerSid $p.domainSid)){
+      throw 'Invalid or duplicate share policy.'
+  }
   if($p.mode -eq 'Fixture' -and $t.path -cnotmatch '^X:\\LAB\\LAB-[A-Z0-9-]+$'){throw 'Nonfixture path.'}
   $ids[$t.id]=1;$names[$t.name]=1
   if($t.grants -isnot [array] -or $t.grants.Count -gt 200){throw 'Invalid grants.'}
@@ -53,17 +77,57 @@ function Read-SMBFixture {
  if($Policy.mode -cne 'Fixture'){throw 'Fixture required.'}
  $x=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable -DateKind String
  Assert-SMBKeys $x @('id','server','capturedUtc','inventoryComplete','ownerRegistryComplete','ntfsSnapshotId','shares')
- if($x.id -isnot [string] -or $x.id -cnotmatch '^LAB-[A-Z0-9-]+$' -or $x.server -cne $Policy.server -or $x.inventoryComplete -isnot [bool] -or $x.ownerRegistryComplete -isnot [bool] -or $x.ntfsSnapshotId -isnot [string] -or $x.ntfsSnapshotId -cnotmatch '^LAB-[A-Z0-9-]+$' -or $x.shares -isnot [array] -or $x.shares.Count -gt 100){throw 'Invalid share snapshot.'}
+ if($x.id -isnot [string] -or
+     $x.id -cnotmatch '^LAB-[A-Z0-9-]+$' -or
+     $x.server -cne $Policy.server -or
+     $x.inventoryComplete -isnot [bool] -or
+     $x.ownerRegistryComplete -isnot [bool] -or
+     $x.ntfsSnapshotId -isnot [string] -or
+     $x.ntfsSnapshotId -cnotmatch '^LAB-[A-Z0-9-]+$' -or
+     $x.shares -isnot [array] -or
+     $x.shares.Count -gt 100){
+     throw 'Invalid share snapshot.'
+ }
  $null=Convert-SMBDate $x.capturedUtc
  $known=@{};foreach($t in $Policy.targets){$known[$t.id]=$t}
  $seen=@{};$total=0
  foreach($s in $x.shares){
   Assert-SMBKeys $s @('id','name','path','aclReadable','special','encryptData','ownerSid','aces')
-  if($s.id -isnot [string] -or -not $known.ContainsKey($s.id) -or $seen.ContainsKey($s.id) -or $s.name -cne $known[$s.id].name -or -not(Test-SMBPath $s.path) -or $s.path -cnotmatch '^X:\\LAB\\LAB-[A-Z0-9-]+$' -or $s.aclReadable -isnot [bool] -or $s.special -isnot [bool] -or ($null -ne $s.encryptData -and $s.encryptData -isnot [bool]) -or ($null -ne $s.ownerSid -and -not(Test-SMBSid $s.ownerSid $Policy.domainSid)) -or $s.aces -isnot [array] -or $s.aces.Count -gt 2000 -or (-not $s.aclReadable -and $s.aces.Count -gt 0)){throw 'Invalid share evidence.'}
+  if($s.id -isnot [string] -or
+      -not $known.ContainsKey($s.id) -or
+      $seen.ContainsKey($s.id) -or
+      $s.name -cne $known[$s.id].name -or
+      -not(Test-SMBPath $s.path) -or
+      $s.path -cnotmatch '^X:\\LAB\\LAB-[A-Z0-9-]+$' -or
+      $s.aclReadable -isnot [bool] -or
+      $s.special -isnot [bool] -or
+      ($null -ne $s.encryptData -and
+      $s.encryptData -isnot [bool]) -or
+      ($null -ne $s.ownerSid -and
+      -not(Test-SMBSid $s.ownerSid $Policy.domainSid)) -or
+      $s.aces -isnot [array] -or
+      $s.aces.Count -gt 2000 -or
+      (-not $s.aclReadable -and
+      $s.aces.Count -gt 0)){
+      throw 'Invalid share evidence.'
+  }
   $seen[$s.id]=1;$total+=$s.aces.Count;if($total -gt 20000){throw 'ACE limit.'}
   foreach($a in $s.aces){
    Assert-SMBKeys $a @('sid','accountName','type','right')
-   if(($null -ne $a.sid -and -not(Test-SMBSid $a.sid $Policy.domainSid)) -or ($null -ne $a.accountName -and ($a.accountName -isnot [string] -or $a.accountName -cnotmatch '^LAB-[A-Z0-9-]{1,100}$')) -or $a.type -cnotin @('Allow','Deny','Unknown') -or $a.right -cnotin @('Read','Change','Full','Unknown')){throw 'Invalid ACE.'}
+   if(($null -ne $a.sid -and
+       -not(Test-SMBSid $a.sid $Policy.domainSid)) -or
+       ($null -ne $a.accountName -and
+       ($a.accountName -isnot [string] -or
+       $a.accountName -cnotmatch '^LAB-[A-Z0-9-]{1,100}$')) -or
+       $a.type -cnotin @('Allow',
+       'Deny',
+       'Unknown') -or
+       $a.right -cnotin @('Read',
+       'Change',
+       'Full',
+       'Unknown')){
+       throw 'Invalid ACE.'
+   }
   }
  }
  $x
@@ -71,7 +135,38 @@ function Read-SMBFixture {
 function New-SMBRow($id,$status,$severity,$code,$t,$s,$a,$p,$x,$rowType,$max,$ntfsMask,$en,$pt){
  $sid=if($a){$a.sid};$name=if($a){$a.accountName};$type=if($a){$a.type};$right=if($a){$a.right}
  $owner=if($s){$s.ownerSid};$observed=if($s){$s.path};$enc=if($s){$s.encryptData};$department=if($p){$p.department};$resolution=if($p){$p.resolution}else{'Unknown'}
- [pscustomobject][ordered]@{id=$id;module='share-permissions';subject="$($x.server)/$($t.name)";status=$status;severity=$severity;detailEn="code=$code; share=$($t.name); expectedPath=$($t.path); observedPath=$observed; ownerRegistrySid=$owner; encryption=$enc; SID=$sid; account=$name; type=$type; right=$right; maxRight=$max; dept=$department; resolution=$resolution; sameSidNtfsAllowMask=$ntfsMask";detailPt="codigo=$code; compartilhamento=$($t.name); caminhoEsperado=$($t.path); caminhoObservado=$observed; SIDResponsavelRegistro=$owner; criptografia=$enc; SID=$sid; conta=$name; tipo=$type; direito=$right; direitoMax=$max; dept=$department; resolucao=$resolution; mascaraNtfsMesmoSid=$ntfsMask";recommendationEn=$en;recommendationPt=$pt;code=$code;rowType=$rowType;server=$x.server;targetId=$t.id;shareName=$t.name;expectedPath=$t.path;observedPath=$observed;resourceDepartment=$t.department;ownerRegistrySid=$owner;approvedOwnerSid=$t.approvedOwnerSid;encryptData=$enc;principalSid=$sid;accountName=$name;aceType=$type;shareRight=$right;policyMaxRight=$max;principalDepartment=$department;principalResolution=$resolution;ntfsSameSidAllowMask=$ntfsMask;snapshotId=$x.id;capturedUtc=$x.capturedUtc}
+ [pscustomobject][ordered]@{
+     id=$id;
+     module='share-permissions';
+     subject="$($x.server)/$($t.name)";
+     status=$status;
+     severity=$severity;
+     detailEn="code=$code; share=$($t.name); expectedPath=$($t.path); observedPath=$observed; ownerRegistrySid=$owner; encryption=$enc; SID=$sid; account=$name; type=$type; right=$right; maxRight=$max; dept=$department; resolution=$resolution; sameSidNtfsAllowMask=$ntfsMask";
+     detailPt="codigo=$code; compartilhamento=$($t.name); caminhoEsperado=$($t.path); caminhoObservado=$observed; SIDResponsavelRegistro=$owner; criptografia=$enc; SID=$sid; conta=$name; tipo=$type; direito=$right; direitoMax=$max; dept=$department; resolucao=$resolution; mascaraNtfsMesmoSid=$ntfsMask";
+     recommendationEn=$en;
+     recommendationPt=$pt;
+     code=$code;
+     rowType=$rowType;
+     server=$x.server;
+     targetId=$t.id;
+     shareName=$t.name;
+     expectedPath=$t.path;
+     observedPath=$observed;
+     resourceDepartment=$t.department;
+     ownerRegistrySid=$owner;
+     approvedOwnerSid=$t.approvedOwnerSid;
+     encryptData=$enc;
+     principalSid=$sid;
+     accountName=$name;
+     aceType=$type;
+     shareRight=$right;
+     policyMaxRight=$max;
+     principalDepartment=$department;
+     principalResolution=$resolution;
+     ntfsSameSidAllowMask=$ntfsMask;
+     snapshotId=$x.id;
+     capturedUtc=$x.capturedUtc
+ }
 }
 function Get-SMBFinding {
  [CmdletBinding()]param([Parameter(Mandatory)][System.Collections.IDictionary]$Policy,[Parameter(Mandatory)][System.Collections.IDictionary]$Snapshot,[System.Collections.IDictionary]$NTFS)
@@ -142,7 +237,25 @@ function Get-SMBFinding {
    if($a.type -ne 'Allow'){continue}
    $st='Unknown';$co='NTFS_COMPARISON_UNVERIFIED';$mask=$null;$en='Collect complete, contemporaneous root NTFS evidence; compare same SID only.';$pt='Coletar evidência NTFS contemporânea e completa da raiz; comparar apenas mesmo SID.'
    $f=if($ntfScope -and $folders.ContainsKey($t.path)){$folders[$t.path]}else{$null}
-   if($acl -and $a.sid -and $a.right -in @('Read','Change','Full') -and $f -and $f.aclReadable -and $f.daclState -eq 'Present' -and $f.canonical -eq $true -and $f.aces.Count -gt 0 -and -not @($f.aces|Where-Object { -not $_.supported -or $_.type -ne 'Allow' -or ($_.flags -band 8) -ne 0 -or (($_.flags -band 4) -ne 0 -and ($_.flags -band 3) -eq 0) -or $_.mask -le 0 -or ($_.mask -band (-bnot 2032127L)) -ne 0 }).Count){
+   if($acl -and
+       $a.sid -and
+       $a.right -in @('Read',
+       'Change',
+       'Full') -and
+       $f -and
+       $f.aclReadable -and
+       $f.daclState -eq 'Present' -and
+       $f.canonical -eq $true -and
+       $f.aces.Count -gt 0 -and
+       -not @($f.aces|Where-Object {
+       -not $_.supported -or
+           $_.type -ne 'Allow' -or
+           ($_.flags -band 8) -ne 0 -or
+           (($_.flags -band 4) -ne 0 -and
+           ($_.flags -band 3) -eq 0) -or
+           $_.mask -le 0 -or
+           ($_.mask -band (-bnot 2032127L)) -ne 0
+   }).Count){
     $same=@($f.aces|Where-Object sid -eq $a.sid)
     if($same.Count){
      $mask=0L;foreach($entry in $same){$mask=$mask -bor $entry.mask}

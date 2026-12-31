@@ -257,7 +257,16 @@ function Invoke-ADIGTAuditRun {
         $run.files=Get-GAInventory $full
         $run.finishedUtc=[DateTime]::UtcNow.ToString('o');$run.status='Succeeded'
         Write-GAJson (Join-Path $full 'run.json') $run
-        Write-GAJson (Join-Path $full 'audit.jsonl') ([ordered]@{event='governance_audit_run_complete';utc=$run.finishedUtc;mode='Fixture';status='success';runSha256=Get-GASha (Join-Path $full 'run.json');count=$s.total;succeededStages=@($stages|Where-Object status -ceq 'Succeeded').Count;execution='NotPerformed'})
+        Write-GAJson (Join-Path $full 'audit.jsonl') ([ordered]@{
+            event='governance_audit_run_complete';
+            utc=$run.finishedUtc;
+            mode='Fixture';
+            status='success';
+            runSha256=Get-GASha (Join-Path $full 'run.json');
+            count=$s.total;
+            succeededStages=@($stages|Where-Object status -ceq 'Succeeded').Count;
+            execution='NotPerformed'
+        })
         [pscustomobject]$run.summary
     }catch{
         if($null -ne $active -and $active.status -ceq 'Running'){$active.status='Failed';$active.finishedUtc=[DateTime]::UtcNow.ToString('o');$active.reason='StageError'}

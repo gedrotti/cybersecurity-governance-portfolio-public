@@ -42,8 +42,32 @@ function Read-SDFixture {
     $sids=[System.Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)
     foreach($o in $x.objects){
         Assert-SDKeys $o @('id','sid','name','kind','parents','adminCount','adminCountRead','inheritanceProtected','daclHash','complete')
-        if($o.id -isnot [string] -or $o.id -cnotmatch '^LAB-O\d{3,8}$' -or -not $ids.Add($o.id) -or -not(Test-SDSid $o.sid) -or -not $sids.Add($o.sid) -or $o.name -isnot [string] -or $o.name -cnotmatch '^LAB-[A-Z0-9-]+$' -or $o.kind -cnotin @('User','Group','Computer') -or $o.complete -isnot [bool] -or $o.adminCountRead -isnot [bool]){throw 'Invalid or duplicate object.'}
-        if(($null -ne $o.adminCount -and (($o.adminCount -isnot [long] -and $o.adminCount -isnot [int]) -or $o.adminCount -notin @(0,1))) -or (-not $o.adminCountRead -and $null -ne $o.adminCount) -or ($null -ne $o.inheritanceProtected -and $o.inheritanceProtected -isnot [bool]) -or -not(Test-SDHash $o.daclHash)){throw 'Invalid adminCount or ACL evidence.'}
+        if($o.id -isnot [string] -or
+            $o.id -cnotmatch '^LAB-O\d{3,8}$' -or
+            -not $ids.Add($o.id) -or
+            -not(Test-SDSid $o.sid) -or
+            -not $sids.Add($o.sid) -or
+            $o.name -isnot [string] -or
+            $o.name -cnotmatch '^LAB-[A-Z0-9-]+$' -or
+            $o.kind -cnotin @('User',
+            'Group',
+            'Computer') -or
+            $o.complete -isnot [bool] -or
+            $o.adminCountRead -isnot [bool]){
+            throw 'Invalid or duplicate object.'
+        }
+        if(($null -ne $o.adminCount -and
+            (($o.adminCount -isnot [long] -and
+            $o.adminCount -isnot [int]) -or
+            $o.adminCount -notin @(0,
+            1))) -or
+            (-not $o.adminCountRead -and
+            $null -ne $o.adminCount) -or
+            ($null -ne $o.inheritanceProtected -and
+            $o.inheritanceProtected -isnot [bool]) -or
+            -not(Test-SDHash $o.daclHash)){
+            throw 'Invalid adminCount or ACL evidence.'
+        }
         Assert-SDSidArray $o.parents
     }
     $x
@@ -54,7 +78,10 @@ function Initialize-SDAD {
 }
 function Read-SDADDomain($Domain,$Server){Get-ADDomain -Identity $Domain -Server $Server -ErrorAction Stop}
 function Read-SDADTemplate($DN,$Server){Get-ADObject -Identity $DN -Server $Server -Properties nTSecurityDescriptor -ErrorAction Stop}
-function Read-SDADObjects($SearchBase,$Server){Get-ADObject -LDAPFilter '(|(objectClass=user)(objectClass=group)(objectClass=computer))' -SearchBase $SearchBase -SearchScope Subtree -Server $Server -Properties objectSid,memberOf,primaryGroupID,adminCount,nTSecurityDescriptor,groupType -ResultPageSize 500 -ErrorAction Stop}
+function Read-SDADObjects($SearchBase,
+    $Server){
+    Get-ADObject -LDAPFilter '(|(objectClass=user)(objectClass=group)(objectClass=computer))' -SearchBase $SearchBase -SearchScope Subtree -Server $Server -Properties objectSid,memberOf,primaryGroupID,adminCount,nTSecurityDescriptor,groupType -ResultPageSize 500 -ErrorAction Stop
+}
 function Read-SDADGroup($Sid,$Server){Get-ADGroup -Identity $Sid -Server $Server -Properties memberOf,GroupCategory -ErrorAction Stop}
 function Convert-SDSidValue($Value){
     if($Value -is [byte[]]){return [string][Security.Principal.SecurityIdentifier]::new($Value,0)}
@@ -169,12 +196,48 @@ function Get-SDAuditFinding {
             if($o.adminCountRead -and $o.adminCount -ne 1){$issues.Add('PROTECTED_FLAG_NOT_1')}
             if($null -ne $o.inheritanceProtected -and -not $o.inheritanceProtected){$issues.Add('PROTECTED_INHERITS')}
             if($null -ne $o.daclHash -and $null -ne $t.daclHash -and $o.daclHash -cne $t.daclHash){$issues.Add('PROTECTED_DACL_DRIFT')}
-            if($issues.Count){$status='Fail';$sev='High';$rule=$issues -join ',';$recEn='Review current protection, replication/SDProp timing and authorized ACL changes with the directory owner.';$recPt='Revisar proteção, tempo de replicação/SDProp e mudanças autorizadas de ACL com o responsável pelo diretório.'}
-            elseif(-not $incomplete -and -not $bounded -and $ts -eq 'Pass' -and $o.adminCountRead -and $o.adminCount -eq 1 -and $o.inheritanceProtected -eq $true -and $null -ne $o.daclHash){$status='Pass';$sev='Low';$rule='PROTECTED_BASELINE_MATCH';$recEn='Retain evidence; do not restore inheritance on protected objects.';$recPt='Manter evidência; não restaurar herança em objetos protegidos.'}
+            if($issues.Count){
+                $status='Fail';
+                $sev='High';
+                $rule=$issues -join ',';
+                $recEn='Review current protection, replication/SDProp timing and authorized ACL changes with the directory owner.';
+                $recPt='Revisar proteção, tempo de replicação/SDProp e mudanças autorizadas de ACL com o responsável pelo diretório.'
+            }
+            elseif(-not $incomplete -and
+                -not $bounded -and
+                $ts -eq 'Pass' -and
+                $o.adminCountRead -and
+                $o.adminCount -eq 1 -and
+                $o.inheritanceProtected -eq $true -and
+                $null -ne $o.daclHash){
+                $status='Pass';
+                $sev='Low';
+                $rule='PROTECTED_BASELINE_MATCH';
+                $recEn='Retain evidence; do not restore inheritance on protected objects.';
+                $recPt='Manter evidência; não restaurar herança em objetos protegidos.'
+            }
         }elseif($membership -eq 'NotProtected'){
-            if($o.adminCountRead -and $o.adminCount -eq 1){$status='Fail';$sev='Medium';$rule=if($o.inheritanceProtected -eq $true){'POSSIBLE_RESIDUAL_PROTECTION'}else{'POSSIBLE_RESIDUAL_ADMINCOUNT'};$recEn='Verify former membership, delegated access and approved exceptions; review remediation with the owner, not automatically.';$recPt='Verificar associação anterior, delegações e exceções aprovadas; revisar tratamento com o responsável, sem automatizar.'}
+            if($o.adminCountRead -and
+                $o.adminCount -eq 1){
+                $status='Fail';
+                $sev='Medium';
+                $rule=if($o.inheritanceProtected -eq $true){
+                    'POSSIBLE_RESIDUAL_PROTECTION'
+                }else{
+                    'POSSIBLE_RESIDUAL_ADMINCOUNT'
+                };
+                $recEn='Verify former membership, delegated access and approved exceptions; review remediation with the owner, not automatically.';
+                $recPt='Verificar associação anterior, delegações e exceções aprovadas; revisar tratamento com o responsável, sem automatizar.'
+            }
             elseif($o.inheritanceProtected -eq $true){$status='Unknown';$rule='BLOCKED_INHERITANCE_REVIEW';$recEn='Blocked inheritance may be intentional; verify approved exceptions.';$recPt='Herança bloqueada pode ser intencional; verificar exceções aprovadas.'}
-            elseif($o.adminCountRead -and $o.inheritanceProtected -eq $false){$status='NotApplicable';$sev='Low';$rule='NO_PROTECTED_INDICATOR';$recEn='No indicator in this complete fixture; do not infer absence of administrative access.';$recPt='Sem indicador nesta amostra completa; não inferir ausência de acesso administrativo.'}
+            elseif($o.adminCountRead -and
+                $o.inheritanceProtected -eq $false){
+                $status='NotApplicable';
+                $sev='Low';
+                $rule='NO_PROTECTED_INDICATOR';
+                $recEn='No indicator in this complete fixture; do not infer absence of administrative access.';
+                $recPt='Sem indicador nesta amostra completa; não inferir ausência de acesso administrativo.'
+            }
         }
         $detail="[$rule] Object=$($o.name); type=$($o.kind); SID=$($o.sid); membership=$membership; root=$root; adminCount=$($o.adminCount); read=$($o.adminCountRead); inheritanceProtected=$($o.inheritanceProtected); DACL=$($o.daclHash); limit=$bounded."
         $pt="[$rule] Objeto=$($o.name); tipo=$($o.kind); SID=$($o.sid); associação=$membership; raiz=$root; adminCount=$($o.adminCount); lido=$($o.adminCountRead); herança protegida=$($o.inheritanceProtected); DACL=$($o.daclHash); limite=$bounded."

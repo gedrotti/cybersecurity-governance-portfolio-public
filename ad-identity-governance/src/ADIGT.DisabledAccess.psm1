@@ -9,7 +9,16 @@ function Read-DAPolicy {
     [CmdletBinding()]param([Parameter(Mandatory)][string]$Path)
     $p=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable
     Assert-DAKeys $p @('schemaVersion','mode','domain','fixtureAsOfDate','groups','resources','exceptions')
-    if(($p.schemaVersion -isnot [int] -and $p.schemaVersion -isnot [long]) -or $p.schemaVersion -ne 1 -or $p.mode -cnotin @('Fixture','AuthorizedLab') -or $p.domain -isnot [string] -or $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com'))){throw 'Invalid policy scope.'}
+    if(($p.schemaVersion -isnot [int] -and
+        $p.schemaVersion -isnot [long]) -or
+        $p.schemaVersion -ne 1 -or
+        $p.mode -cnotin @('Fixture',
+        'AuthorizedLab') -or
+        $p.domain -isnot [string] -or
+        $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or
+        (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com'))){
+        throw 'Invalid policy scope.'
+    }
     if($p.mode -eq 'Fixture'){$null=Convert-DADate $p.fixtureAsOfDate}elseif($null -ne $p.fixtureAsOfDate){throw 'Lab reference must be current UTC.'}
     if($p.groups -isnot [array] -or $p.groups.Count -lt 1 -or $p.groups.Count -gt 5000 -or $p.resources -isnot [array] -or $p.resources.Count -gt 1000 -or $p.exceptions -isnot [array] -or $p.exceptions.Count -gt 10000){throw 'Invalid catalog.'}
     $g=@{};foreach($x in $p.groups){Assert-DAKeys $x @('sid','risk');if(-not(Test-DASid $x.sid) -or $g.ContainsKey($x.sid) -or $x.risk -cnotin @('Baseline','Medium','High','Critical')){throw 'Invalid group catalog.'};$g[$x.sid]=$x.risk}
@@ -17,7 +26,20 @@ function Read-DAPolicy {
     $ex=@{};foreach($e in $p.exceptions){
         Assert-DAKeys $e @('accountSid','groupSid','approved','expiresDate','owner','reason')
         $k="$($e.accountSid)|$($e.groupSid)"
-        if(-not(Test-DAUserSid $e.accountSid) -or -not(Test-DASid $e.groupSid) -or $ex.ContainsKey($k) -or -not $g.ContainsKey($e.groupSid) -or $g[$e.groupSid] -eq 'Baseline' -or $e.approved -isnot [bool] -or $e.owner -isnot [string] -or [string]::IsNullOrWhiteSpace($e.owner) -or $e.owner.Length -gt 120 -or $e.reason -isnot [string] -or [string]::IsNullOrWhiteSpace($e.reason) -or $e.reason.Length -gt 300){throw 'Invalid group exception.'}
+        if(-not(Test-DAUserSid $e.accountSid) -or
+            -not(Test-DASid $e.groupSid) -or
+            $ex.ContainsKey($k) -or
+            -not $g.ContainsKey($e.groupSid) -or
+            $g[$e.groupSid] -eq 'Baseline' -or
+            $e.approved -isnot [bool] -or
+            $e.owner -isnot [string] -or
+            [string]::IsNullOrWhiteSpace($e.owner) -or
+            $e.owner.Length -gt 120 -or
+            $e.reason -isnot [string] -or
+            [string]::IsNullOrWhiteSpace($e.reason) -or
+            $e.reason.Length -gt 300){
+            throw 'Invalid group exception.'
+        }
         if($p.mode -eq 'Fixture' -and ($e.owner -cnotmatch '^LAB-[A-Z0-9-]+$' -or $e.reason -cnotmatch '^LAB-[A-Z0-9-]+$')){throw 'Synthetic exception required.'}
         $null=Convert-DADate $e.expiresDate;$ex[$k]=1
     }
@@ -27,7 +49,16 @@ function Read-DAFixture {
     [CmdletBinding()]param([Parameter(Mandatory)][string]$Path)
     $x=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable
     Assert-DAKeys $x @('inventoryComplete','grantCoverageComplete','groups','accounts','directGrants')
-    if($x.inventoryComplete -isnot [bool] -or $x.grantCoverageComplete -isnot [bool] -or $x.groups -isnot [array] -or $x.groups.Count -gt 5000 -or $x.accounts -isnot [array] -or $x.accounts.Count -gt 20000 -or $x.directGrants -isnot [array] -or $x.directGrants.Count -gt 50000){throw 'Invalid inventory.'}
+    if($x.inventoryComplete -isnot [bool] -or
+        $x.grantCoverageComplete -isnot [bool] -or
+        $x.groups -isnot [array] -or
+        $x.groups.Count -gt 5000 -or
+        $x.accounts -isnot [array] -or
+        $x.accounts.Count -gt 20000 -or
+        $x.directGrants -isnot [array] -or
+        $x.directGrants.Count -gt 50000){
+        throw 'Invalid inventory.'
+    }
     $gids=@{};foreach($g in $x.groups){
         Assert-DAKeys $g @('sid','name','category','parents','complete')
         if(-not(Test-DASid $g.sid) -or $gids.ContainsKey($g.sid) -or $g.name -isnot [string] -or $g.name -cnotmatch '^LAB-[A-Z0-9-]+$' -or $g.category -cnotin @('Security','Distribution') -or $g.complete -isnot [bool]){throw 'Invalid group.'}
@@ -35,13 +66,39 @@ function Read-DAFixture {
     }
     $ids=@{};$sids=@{};foreach($a in $x.accounts){
         Assert-DAKeys $a @('id','sid','name','enabled','directGroups','primaryGroupSid','complete')
-        if($a.id -isnot [string] -or $a.id -cnotmatch '^LAB-D\d{3,8}$' -or $ids.ContainsKey($a.id) -or -not(Test-DAUserSid $a.sid) -or $sids.ContainsKey($a.sid) -or $a.name -isnot [string] -or $a.name -cnotmatch '^LAB-[A-Z0-9-]+$' -or ($null -ne $a.enabled -and $a.enabled -isnot [bool]) -or $a.complete -isnot [bool]){throw 'Invalid account.'}
+        if($a.id -isnot [string] -or
+            $a.id -cnotmatch '^LAB-D\d{3,8}$' -or
+            $ids.ContainsKey($a.id) -or
+            -not(Test-DAUserSid $a.sid) -or
+            $sids.ContainsKey($a.sid) -or
+            $a.name -isnot [string] -or
+            $a.name -cnotmatch '^LAB-[A-Z0-9-]+$' -or
+            ($null -ne $a.enabled -and
+            $a.enabled -isnot [bool]) -or
+            $a.complete -isnot [bool]){
+            throw 'Invalid account.'
+        }
         if($null -ne $a.primaryGroupSid -and (-not(Test-DAUserSid $a.primaryGroupSid) -or ($a.primaryGroupSid -replace '-\d+$','') -ne ($a.sid -replace '-\d+$',''))){throw 'Invalid primary group SID.'}
         Assert-DASids $a.directGroups;$ids[$a.id]=1;$sids[$a.sid]=1
     }
     $gr=@{};foreach($a in $x.directGrants){
         Assert-DAKeys $a @('id','accountSid','resourceId','accessType','permission')
-        if($a.id -isnot [string] -or $a.id -cnotmatch '^LAB-GR\d{3,8}$' -or $gr.ContainsKey($a.id) -or -not(Test-DAUserSid $a.accountSid) -or -not $sids.ContainsKey($a.accountSid) -or $a.resourceId -isnot [string] -or $a.resourceId -cnotmatch '^LAB-[A-Z0-9-]+$' -or $a.accessType -cnotin @('Allow','Deny') -or $a.permission -cnotin @('Read','Write','Modify','FullControl')){throw 'Invalid direct ACL evidence.'};$gr[$a.id]=1
+        if($a.id -isnot [string] -or
+            $a.id -cnotmatch '^LAB-GR\d{3,8}$' -or
+            $gr.ContainsKey($a.id) -or
+            -not(Test-DAUserSid $a.accountSid) -or
+            -not $sids.ContainsKey($a.accountSid) -or
+            $a.resourceId -isnot [string] -or
+            $a.resourceId -cnotmatch '^LAB-[A-Z0-9-]+$' -or
+            $a.accessType -cnotin @('Allow',
+            'Deny') -or
+            $a.permission -cnotin @('Read',
+            'Write',
+            'Modify',
+            'FullControl')){
+            throw 'Invalid direct ACL evidence.'
+        };
+        $gr[$a.id]=1
     }
     $x
 }
@@ -59,7 +116,9 @@ function Get-DAAuditFinding {
     $exceptions=@{};foreach($e in $Policy.exceptions){$exceptions["$($e.accountSid)|$($e.groupSid)"]=$e}
     $catalogMissing=@($risk.Keys|Where-Object {-not $index.ContainsKey($_)}).Count -gt 0
     $scopeComplete=$Policy.mode -eq 'Fixture' -and $Snapshot.inventoryComplete -and $Snapshot.grantCoverageComplete -and -not $catalogMissing
-    if(-not $scopeComplete){New-DAFinding 'DA-SCOPE' 'INVENTORY' Unknown Medium 'Inventory, catalog or scoped ACL evidence incomplete.' 'Inventário, catálogo ou evidência ACL delimitada incompletos.' 'Confirm scope, group resolution and independent ACL evidence.' 'Confirmar escopo, resolução de grupos e evidência ACL independente.'}
+    if(-not $scopeComplete){
+        New-DAFinding 'DA-SCOPE' 'INVENTORY' Unknown Medium 'Inventory, catalog or scoped ACL evidence incomplete.' 'Inventário, catálogo ou evidência ACL delimitada incompletos.' 'Confirm scope, group resolution and independent ACL evidence.' 'Confirmar escopo, resolução de grupos e evidência ACL independente.'
+    }
     elseif($Snapshot.accounts.Count -eq 0){New-DAFinding 'DA-SCOPE' 'INVENTORY' NotApplicable Low 'Empty complete synthetic inventory.' 'Inventário fictício completo e vazio.' 'Confirm expected population.' 'Confirmar população esperada.'}
     $rank=@{Low=0;Medium=1;High=2;Critical=3}
     $i=0

@@ -13,10 +13,34 @@ function Read-ARPolicy {
  [CmdletBinding()]param([Parameter(Mandatory)][string]$Path)
  $p=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable -DateKind String
  Assert-ARKeys $p @('schemaVersion','mode','domain','fixtureAsOfUtc','campaignId','startUtc','dueUtc','maxSnapshotAgeHours','registryComplete','principals','groups')
- if(($p.schemaVersion -isnot [int] -and $p.schemaVersion -isnot [long]) -or $p.schemaVersion -ne 1 -or $p.mode -cnotin @('Fixture','AuthorizedLab') -or $p.domain -isnot [string] -or $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com'))){throw 'Invalid policy scope.'}
+ if(($p.schemaVersion -isnot [int] -and
+     $p.schemaVersion -isnot [long]) -or
+     $p.schemaVersion -ne 1 -or
+     $p.mode -cnotin @('Fixture',
+     'AuthorizedLab') -or
+     $p.domain -isnot [string] -or
+     $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or
+     (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com'))){
+     throw 'Invalid policy scope.'
+ }
  $fixture=$p.mode -eq 'Fixture'
  if($fixture){$null=Convert-ARDate $p.fixtureAsOfUtc}elseif($null -ne $p.fixtureAsOfUtc){throw 'Lab requires current UTC.'}
- if(-not(Test-ARText $p.campaignId 80) -or ($fixture -and $p.campaignId -cnotmatch '^LAB-[A-Z0-9-]+$') -or (Convert-ARDate $p.startUtc) -ge (Convert-ARDate $p.dueUtc) -or ($p.maxSnapshotAgeHours -isnot [int] -and $p.maxSnapshotAgeHours -isnot [long]) -or $p.maxSnapshotAgeHours -lt 1 -or $p.maxSnapshotAgeHours -gt 720 -or $p.registryComplete -isnot [bool] -or $p.principals -isnot [array] -or $p.principals.Count -gt 20000 -or $p.groups -isnot [array] -or $p.groups.Count -lt 1 -or $p.groups.Count -gt 100){throw 'Invalid campaign policy.'}
+ if(-not(Test-ARText $p.campaignId 80) -or
+     ($fixture -and
+     $p.campaignId -cnotmatch '^LAB-[A-Z0-9-]+$') -or
+     (Convert-ARDate $p.startUtc) -ge (Convert-ARDate $p.dueUtc) -or
+     ($p.maxSnapshotAgeHours -isnot [int] -and
+     $p.maxSnapshotAgeHours -isnot [long]) -or
+     $p.maxSnapshotAgeHours -lt 1 -or
+     $p.maxSnapshotAgeHours -gt 720 -or
+     $p.registryComplete -isnot [bool] -or
+     $p.principals -isnot [array] -or
+     $p.principals.Count -gt 20000 -or
+     $p.groups -isnot [array] -or
+     $p.groups.Count -lt 1 -or
+     $p.groups.Count -gt 100){
+     throw 'Invalid campaign policy.'
+ }
  $principals=@{};$people=@{};foreach($r in $p.principals){
   Assert-ARKeys $r @('guid','kind','personId','state')
   if(-not(Test-ARGuid $r.guid) -or $principals.ContainsKey($r.guid) -or $r.kind -cnotin @('Human','Service','Unknown') -or $r.state -cnotin @('Active','Separated','Unknown')){throw 'Invalid principal registry.'}
@@ -54,7 +78,20 @@ function Read-ARDecisions {
  if($d.decisions -isnot [array] -or $d.decisions.Count -gt 50000){throw 'Invalid decisions.'}
  $seen=@{};$pairs=@{};foreach($r in $d.decisions){
   Assert-ARKeys $r @('id','campaignId','snapshotId','accountGuid','groupSid','reviewerGuid','decision','decisionUtc','reason','evidenceRef')
-  if(-not(Test-ARText $r.id 80) -or $seen.ContainsKey($r.id) -or -not(Test-ARText $r.campaignId 80) -or -not(Test-ARText $r.snapshotId 80) -or -not(Test-ARGuid $r.accountGuid) -or -not(Test-ARSid $r.groupSid) -or -not(Test-ARGuid $r.reviewerGuid) -or $r.decision -cnotin @('Keep','Revoke','Unsure') -or -not(Test-ARText $r.reason 300) -or -not(Test-ARText $r.evidenceRef 120)){throw 'Invalid decision.'}
+  if(-not(Test-ARText $r.id 80) -or
+      $seen.ContainsKey($r.id) -or
+      -not(Test-ARText $r.campaignId 80) -or
+      -not(Test-ARText $r.snapshotId 80) -or
+      -not(Test-ARGuid $r.accountGuid) -or
+      -not(Test-ARSid $r.groupSid) -or
+      -not(Test-ARGuid $r.reviewerGuid) -or
+      $r.decision -cnotin @('Keep',
+      'Revoke',
+      'Unsure') -or
+      -not(Test-ARText $r.reason 300) -or
+      -not(Test-ARText $r.evidenceRef 120)){
+      throw 'Invalid decision.'
+  }
   if($Policy.mode -eq 'Fixture'){foreach($v in @($r.id,$r.campaignId,$r.snapshotId,$r.reason,$r.evidenceRef)){if($v -cnotmatch '^LAB-[A-Z0-9-]+$'){throw 'Synthetic decision references required.'}}}
   $null=Convert-ARDate $r.decisionUtc
   $pair="$($r.accountGuid)|$($r.groupSid)"
@@ -70,10 +107,36 @@ function New-ARFinding($id,$subject,$status,$severity,$en,$pt,$recEn,$recPt,$cam
  $utc=if($null -ne $decision){$decision.decisionUtc}else{''}
  $ref=if($null -ne $decision){$decision.evidenceRef}else{''}
  $reason=if($null -ne $decision){$decision.reason}else{''}
- [pscustomobject][ordered]@{id=$id;module='access-review';subject=$subject;status=$status;severity=$severity;detailEn=$en;detailPt=$pt;recommendationEn=$recEn;recommendationPt=$recPt;campaignId=$campaign;snapshotId=$snapshot;accountGuid=$account;groupSid=$group;decision=$d;decisionId=$did;reviewerGuid=$rev;decisionUtc=$utc;evidenceRef=$ref;decisionReason=$reason;proposal=$proposal}
+ [pscustomobject][ordered]@{
+     id=$id;
+     module='access-review';
+     subject=$subject;
+     status=$status;
+     severity=$severity;
+     detailEn=$en;
+     detailPt=$pt;
+     recommendationEn=$recEn;
+     recommendationPt=$recPt;
+     campaignId=$campaign;
+     snapshotId=$snapshot;
+     accountGuid=$account;
+     groupSid=$group;
+     decision=$d;
+     decisionId=$did;
+     reviewerGuid=$rev;
+     decisionUtc=$utc;
+     evidenceRef=$ref;
+     decisionReason=$reason;
+     proposal=$proposal
+ }
 }
 function Get-ARFinding {
- [CmdletBinding()]param([Parameter(Mandatory)][System.Collections.IDictionary]$Policy,[Parameter(Mandatory)][System.Collections.IDictionary]$Snapshot,[Parameter(Mandatory)][System.Collections.IDictionary]$Decisions,[DateTimeOffset]$AsOf=[DateTimeOffset]::UtcNow,[ValidateRange(1,50000)][int]$MaxItems=50000)
+ [CmdletBinding()]param([Parameter(Mandatory)][System.Collections.IDictionary]$Policy,
+     [Parameter(Mandatory)][System.Collections.IDictionary]$Snapshot,
+     [Parameter(Mandatory)][System.Collections.IDictionary]$Decisions,
+     [DateTimeOffset]$AsOf=[DateTimeOffset]::UtcNow,
+     [ValidateRange(1,
+     50000)][int]$MaxItems=50000)
  $fixture=$Policy.mode -eq 'Fixture';if($fixture){$AsOf=Convert-ARDate $Policy.fixtureAsOfUtc};$AsOf=$AsOf.ToUniversalTime()
  $start=Convert-ARDate $Policy.startUtc;$due=Convert-ARDate $Policy.dueUtc;$cap=Convert-ARDate $Snapshot.capturedUtc
  $fresh=$cap -ge $start -and $cap -le $AsOf -and ($AsOf-$cap).TotalHours -le $Policy.maxSnapshotAgeHours
@@ -85,7 +148,9 @@ function Get-ARFinding {
  $observed=@{};$items=[System.Collections.Generic.List[object]]::new()
  foreach($a in $Snapshot.accounts){foreach($s in $a.groups){if($groups.ContainsKey($s)){$key="$($a.guid)|$s";if($items.Count -ge $MaxItems){throw 'Campaign item limit exceeded.'};$observed[$key]=1;$items.Add(@{account=$a;guid=$a.guid;sid=$s;decision=$dec[$key]})}}}
  foreach($d in $Decisions.decisions){$key="$($d.accountGuid)|$($d.groupSid)";if(-not $observed.ContainsKey($key)){if($items.Count -ge $MaxItems){throw 'Campaign item limit exceeded.'};$items.Add(@{account=$null;guid=$d.accountGuid;sid=$d.groupSid;decision=$d})}}
- if(-not $scope){New-ARFinding 'AR-SCOPE' 'INVENTORY' Unknown Medium 'Campaign snapshot or registry incomplete/stale; no assurance of coverage.' 'Inventário ou cadastro incompleto/desatualizado; cobertura não comprovada.' 'Validate snapshot and registry before decisions.' 'Validar inventário e cadastro antes de decidir.' $Policy.campaignId $Snapshot.id '' '' $null 'Investigate'}
+ if(-not $scope){
+     New-ARFinding 'AR-SCOPE' 'INVENTORY' Unknown Medium 'Campaign snapshot or registry incomplete/stale; no assurance of coverage.' 'Inventário ou cadastro incompleto/desatualizado; cobertura não comprovada.' 'Validate snapshot and registry before decisions.' 'Validar inventário e cadastro antes de decidir.' $Policy.campaignId $Snapshot.id '' '' $null 'Investigate'
+ }
  elseif($items.Count -eq 0){New-ARFinding 'AR-SCOPE' 'INVENTORY' NotApplicable Low 'No scoped memberships or decision records.' 'Nenhuma associação ou decisão no escopo.' 'Confirm intended campaign population.' 'Confirmar população da campanha.' $Policy.campaignId $Snapshot.id '' '' $null 'None'}
  $i=0;$rank=@{Critical=3;High=2;Medium=1;Low=0}
  $ordered=@($items|Sort-Object @{Expression={if($groups.ContainsKey($_.sid)){$rank[$groups[$_.sid].risk]}else{1}};Descending=$true},guid,sid)

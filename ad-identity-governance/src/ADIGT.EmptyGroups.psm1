@@ -12,7 +12,16 @@ function Read-EGPolicy {
  [CmdletBinding()]param([Parameter(Mandatory)][string]$Path)
  $p=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable -DateKind String
  Assert-EGKeys $p @('schemaVersion','mode','domain','domainSid','fixtureAsOfUtc','minimumAgeDays','minimumUnchangedDays','maxSnapshotAgeHours','protectedSids')
- if(-not(Test-EGInt $p.schemaVersion 1 1) -or $p.mode -cnotin @('Fixture','AuthorizedLab') -or $p.domain -isnot [string] -or $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com')) -or $p.domainSid -isnot [string] -or $p.domainSid -notmatch '^S-1-5-21-\d{1,10}-\d{1,10}-\d{1,10}$'){throw 'Invalid policy scope.'}
+ if(-not(Test-EGInt $p.schemaVersion 1 1) -or
+     $p.mode -cnotin @('Fixture',
+     'AuthorizedLab') -or
+     $p.domain -isnot [string] -or
+     $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or
+     (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com')) -or
+     $p.domainSid -isnot [string] -or
+     $p.domainSid -notmatch '^S-1-5-21-\d{1,10}-\d{1,10}-\d{1,10}$'){
+     throw 'Invalid policy scope.'
+ }
  if($p.mode -eq 'Fixture'){if($p.domainSid -cne 'S-1-5-21-100-200-300'){throw 'Invalid fixture SID.'};$null=Convert-EGDate $p.fixtureAsOfUtc}elseif($null -ne $p.fixtureAsOfUtc){throw 'Lab requires current UTC.'}
  if(-not(Test-EGInt $p.minimumAgeDays 1 3650) -or -not(Test-EGInt $p.minimumUnchangedDays 1 3650) -or -not(Test-EGInt $p.maxSnapshotAgeHours 1 720)){throw 'Invalid policy threshold.'}
  Assert-EGArray $p.protectedSids 1000;$seen=@{}
@@ -28,7 +37,21 @@ function Read-EGFixture {
  Assert-EGArray $x.groups 20000;$ids=@{};$sids=@{}
  foreach($g in $x.groups){
   Assert-EGKeys $g @('guid','sid','name','category','scope','createdUtc','changedUtc','adminCount','protectedFromAccidentalDeletion','criticalSystemObject','directCount','primaryCount','parentCount','membersComplete','dependenciesComplete','references')
-  if(-not(Test-EGGuid $g.guid) -or $ids.ContainsKey($g.guid) -or -not(Test-EGGroupSid $g.sid $Policy.domainSid) -or $sids.ContainsKey($g.sid) -or $g.name -isnot [string] -or $g.name -cnotmatch '^LAB-[A-Z0-9-]{1,100}$' -or $g.category -cnotin @('Security','Distribution') -or $g.scope -cnotin @('Global','Universal','DomainLocal') -or $g.membersComplete -isnot [bool] -or $g.dependenciesComplete -isnot [bool]){throw 'Invalid group.'}
+  if(-not(Test-EGGuid $g.guid) -or
+      $ids.ContainsKey($g.guid) -or
+      -not(Test-EGGroupSid $g.sid $Policy.domainSid) -or
+      $sids.ContainsKey($g.sid) -or
+      $g.name -isnot [string] -or
+      $g.name -cnotmatch '^LAB-[A-Z0-9-]{1,100}$' -or
+      $g.category -cnotin @('Security',
+      'Distribution') -or
+      $g.scope -cnotin @('Global',
+      'Universal',
+      'DomainLocal') -or
+      $g.membersComplete -isnot [bool] -or
+      $g.dependenciesComplete -isnot [bool]){
+      throw 'Invalid group.'
+  }
   $ids[$g.guid]=1;$sids[$g.sid]=1
   foreach($v in @($g.adminCount,$g.directCount,$g.primaryCount,$g.parentCount)){if($null -ne $v -and -not(Test-EGInt $v 0 1000000)){throw 'Invalid count.'}}
   foreach($v in @($g.protectedFromAccidentalDeletion,$g.criticalSystemObject)){if($null -ne $v -and $v -isnot [bool]){throw 'Invalid protection flag.'}}
@@ -48,7 +71,37 @@ function New-EGFinding($id,$status,$risk,$code,$g,$x,$en,$pt,$action){
  $ref=if($g){(@($g.references|ForEach-Object {"$($_.kind):$($_.reference)"})|Sort-Object) -join ';'}else{''}
  $admin=if($g){$g.adminCount}else{$null};$protect=if($g){$g.protectedFromAccidentalDeletion}else{$null};$critical=if($g){$g.criticalSystemObject}else{$null}
  $mc=if($g){$g.membersComplete}else{$false};$dc=if($g){$g.dependenciesComplete}else{$false}
- [pscustomobject][ordered]@{id=$id;module='empty-groups';subject="$name";status=$status;severity=$risk;detailEn="code=$code; SID=$sid; category=$category; scope=$scope; direct=$direct; primary=$primary; parents=$parents; memberEvidenceComplete=$mc; dependencyEvidenceComplete=$dc; created=$created; changed=$changed; adminCount=$admin; protected=$protect; critical=$critical; knownReferences=$ref; action=$action";detailPt="codigo=$code; SID=$sid; categoria=$category; escopo=$scope; diretos=$direct; primarios=$primary; gruposPai=$parents; membrosCompletos=$mc; dependenciasCompletas=$dc; criacao=$created; alteracao=$changed; adminCount=$admin; protegido=$protect; critico=$critical; referenciasConhecidas=$ref; acao=$action";recommendationEn=$en;recommendationPt=$pt;code=$code;groupGuid=$guid;groupSid=$sid;groupName=$name;category=$category;groupScope=$scope;directMemberCount=$direct;primaryMemberCount=$primary;parentGroupCount=$parents;createdUtc=$created;changedUtc=$changed;adminCount=$admin;protectedFromAccidentalDeletion=$protect;criticalSystemObject=$critical;membersComplete=$mc;dependenciesComplete=$dc;knownReferences=$ref;proposal=$action;snapshotId=$x.id;capturedUtc=$x.capturedUtc}
+ [pscustomobject][ordered]@{
+     id=$id;
+     module='empty-groups';
+     subject="$name";
+     status=$status;
+     severity=$risk;
+     detailEn="code=$code; SID=$sid; category=$category; scope=$scope; direct=$direct; primary=$primary; parents=$parents; memberEvidenceComplete=$mc; dependencyEvidenceComplete=$dc; created=$created; changed=$changed; adminCount=$admin; protected=$protect; critical=$critical; knownReferences=$ref; action=$action";
+     detailPt="codigo=$code; SID=$sid; categoria=$category; escopo=$scope; diretos=$direct; primarios=$primary; gruposPai=$parents; membrosCompletos=$mc; dependenciasCompletas=$dc; criacao=$created; alteracao=$changed; adminCount=$admin; protegido=$protect; critico=$critical; referenciasConhecidas=$ref; acao=$action";
+     recommendationEn=$en;
+     recommendationPt=$pt;
+     code=$code;
+     groupGuid=$guid;
+     groupSid=$sid;
+     groupName=$name;
+     category=$category;
+     groupScope=$scope;
+     directMemberCount=$direct;
+     primaryMemberCount=$primary;
+     parentGroupCount=$parents;
+     createdUtc=$created;
+     changedUtc=$changed;
+     adminCount=$admin;
+     protectedFromAccidentalDeletion=$protect;
+     criticalSystemObject=$critical;
+     membersComplete=$mc;
+     dependenciesComplete=$dc;
+     knownReferences=$ref;
+     proposal=$action;
+     snapshotId=$x.id;
+     capturedUtc=$x.capturedUtc
+ }
 }
 function Get-EGFinding {
  [CmdletBinding()]param([Parameter(Mandatory)][System.Collections.IDictionary]$Policy,[Parameter(Mandatory)][System.Collections.IDictionary]$Snapshot,[DateTimeOffset]$AsOf=[DateTimeOffset]::UtcNow)
@@ -73,8 +126,23 @@ function Get-EGFinding {
    else{
     $created=Convert-EGDate $g.createdUtc;$changed=Convert-EGDate $g.changedUtc
     if($created -gt $changed -or $changed -gt $cap){$code='AGE_UNVERIFIED'}
-    elseif(($cap-$created).TotalDays -lt $Policy.minimumAgeDays -or ($cap-$changed).TotalDays -lt $Policy.minimumUnchangedDays){$status='NotApplicable';$risk='Low';$code='RECENT_GROUP_HOLD';$action='Wait';$en='Recently created or changed; review again after policy window.';$pt='Criado ou alterado recentemente; revisar após prazo de política.'}
-    else{$status='Fail';$risk='Medium';$code='EMPTY_REVIEW_CANDIDATE';$action='ReviewOnly';$en='Candidate for owner review only; independently verify ACLs, GPOs, applications, mail, dependencies and recovery before approved retirement.';$pt='Candidato somente à revisão; validar ACLs, GPOs, aplicações, e-mail, dependências e recuperação antes de retirada aprovada.'}
+    elseif(($cap-$created).TotalDays -lt $Policy.minimumAgeDays -or
+        ($cap-$changed).TotalDays -lt $Policy.minimumUnchangedDays){
+        $status='NotApplicable';
+        $risk='Low';
+        $code='RECENT_GROUP_HOLD';
+        $action='Wait';
+        $en='Recently created or changed; review again after policy window.';
+        $pt='Criado ou alterado recentemente; revisar após prazo de política.'
+    }
+    else{
+        $status='Fail';
+        $risk='Medium';
+        $code='EMPTY_REVIEW_CANDIDATE';
+        $action='ReviewOnly';
+        $en='Candidate for owner review only; independently verify ACLs, GPOs, applications, mail, dependencies and recovery before approved retirement.';
+        $pt='Candidato somente à revisão; validar ACLs, GPOs, aplicações, e-mail, dependências e recuperação antes de retirada aprovada.'
+    }
    }
   }
   New-EGFinding ('EG-{0:D5}' -f $i) $status $risk $code $g $Snapshot $en $pt $action
@@ -109,7 +177,24 @@ function Get-EGLabSnapshot {
   $admin=Get-EGValue $o 'adminCount';if(-not(Test-EGInt $admin 0 1000000)){$admin=$null}
   $protected=Get-EGValue $o 'ProtectedFromAccidentalDeletion';if($protected -isnot [bool]){$protected=$null}
   $critical=Get-EGValue $o 'isCriticalSystemObject';if($critical -isnot [bool]){$critical=$null}
-  @{guid=$guid;sid=$sid;name=$name;category=$category;scope=$gs;createdUtc=(Get-EGDateProperty $o 'whenCreated');changedUtc=(Get-EGDateProperty $o 'whenChanged');adminCount=$admin;protectedFromAccidentalDeletion=$protected;criticalSystemObject=$critical;directCount=$member;primaryCount=$primary;parentCount=$parents;membersComplete=$false;dependenciesComplete=$false;references=@()}
+  @{
+      guid=$guid;
+      sid=$sid;
+      name=$name;
+      category=$category;
+      scope=$gs;
+      createdUtc=(Get-EGDateProperty $o 'whenCreated');
+      changedUtc=(Get-EGDateProperty $o 'whenChanged');
+      adminCount=$admin;
+      protectedFromAccidentalDeletion=$protected;
+      criticalSystemObject=$critical;
+      directCount=$member;
+      primaryCount=$primary;
+      parentCount=$parents;
+      membersComplete=$false;
+      dependenciesComplete=$false;
+      references=@()
+  }
  })
  @{id=[guid]::NewGuid().ToString();capturedUtc=[DateTime]::UtcNow.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'");inventoryComplete=$false;groups=$groups}
 }

@@ -11,7 +11,16 @@ function Read-GOPolicy {
  [CmdletBinding()]param([Parameter(Mandatory)][string]$Path)
  $p=Get-Content -LiteralPath $Path -Raw|ConvertFrom-Json -AsHashtable -DateKind String
  Assert-GOKeys $p @('schemaVersion','mode','domain','domainSid','fixtureAsOfUtc','maxSnapshotAgeHours','maxAttestationAgeDays','privilegedSids')
- if(-not(Test-GOInt $p.schemaVersion 1 1) -or $p.mode -cnotin @('Fixture','AuthorizedLab') -or $p.domain -isnot [string] -or $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com')) -or $p.domainSid -isnot [string] -or $p.domainSid -notmatch '^S-1-5-21-\d{1,10}-\d{1,10}-\d{1,10}$'){throw 'Invalid policy scope.'}
+ if(-not(Test-GOInt $p.schemaVersion 1 1) -or
+     $p.mode -cnotin @('Fixture',
+     'AuthorizedLab') -or
+     $p.domain -isnot [string] -or
+     $p.domain -notmatch '^[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9]+(?:[a-z0-9-]*[a-z0-9])?)+$' -or
+     (($p.mode -eq 'Fixture') -ne ($p.domain -ceq 'corp.example.com')) -or
+     $p.domainSid -isnot [string] -or
+     $p.domainSid -notmatch '^S-1-5-21-\d{1,10}-\d{1,10}-\d{1,10}$'){
+     throw 'Invalid policy scope.'
+ }
  if($p.mode -eq 'Fixture'){if($p.domainSid -cne 'S-1-5-21-100-200-300'){throw 'Invalid fixture SID.'};$null=Convert-GODate $p.fixtureAsOfUtc}elseif($null -ne $p.fixtureAsOfUtc){throw 'Lab requires current UTC.'}
  if(-not(Test-GOInt $p.maxSnapshotAgeHours 1 720) -or -not(Test-GOInt $p.maxAttestationAgeDays 1 3650) -or $p.privilegedSids -isnot [array] -or $p.privilegedSids.Count -gt 1000){throw 'Invalid policy threshold.'}
  $seen=@{};foreach($s in $p.privilegedSids){if(-not(Test-GOSid $s $p.domainSid) -or $seen.ContainsKey($s)){throw 'Invalid or duplicate privileged SID.'};$seen[$s]=1}
@@ -26,7 +35,20 @@ function Read-GOFixture {
  $ids=@{};$sids=@{}
  foreach($g in $x.groups){
   Assert-GOKeys $g @('guid','sid','name','category','adminCount','privilegeEvidenceComplete','managedByReadable','managedBy','lookup','ownerGuid','ownerClass','ownerEnabled','registryComplete','expectedOwnerGuid','attestedUtc')
-  if(-not(Test-GOGuid $g.guid) -or $ids.ContainsKey($g.guid) -or -not(Test-GOSid $g.sid $Policy.domainSid) -or $sids.ContainsKey($g.sid) -or $g.name -isnot [string] -or $g.name -cnotmatch '^LAB-[A-Z0-9-]{1,100}$' -or $g.category -cnotin @('Security','Distribution') -or $g.lookup -cnotin @('NotAttempted','Found','NotFound','Unknown')){throw 'Invalid group.'}
+  if(-not(Test-GOGuid $g.guid) -or
+      $ids.ContainsKey($g.guid) -or
+      -not(Test-GOSid $g.sid $Policy.domainSid) -or
+      $sids.ContainsKey($g.sid) -or
+      $g.name -isnot [string] -or
+      $g.name -cnotmatch '^LAB-[A-Z0-9-]{1,100}$' -or
+      $g.category -cnotin @('Security',
+      'Distribution') -or
+      $g.lookup -cnotin @('NotAttempted',
+      'Found',
+      'NotFound',
+      'Unknown')){
+      throw 'Invalid group.'
+  }
   $ids[$g.guid]=1;$sids[$g.sid]=1
   foreach($v in @($g.privilegeEvidenceComplete,$g.managedByReadable,$g.registryComplete)){if($v -isnot [bool]){throw 'Invalid completeness flag.'}}
   if($null -ne $g.adminCount -and -not(Test-GOInt $g.adminCount 0 1000000)){throw 'Invalid adminCount.'}
@@ -36,14 +58,61 @@ function Read-GOFixture {
   if($null -ne $g.ownerClass -and $g.ownerClass -cnotin @('user','group','computer','contact','serviceAccount','other')){throw 'Invalid owner class.'}
   if($null -ne $g.ownerEnabled -and $g.ownerEnabled -isnot [bool]){throw 'Invalid owner enabled.'}
   if($null -ne $g.attestedUtc){$null=Convert-GODate $g.attestedUtc}
-  if(($g.lookup -eq 'Found' -and ($null -eq $g.managedBy -or $null -eq $g.ownerGuid -or $null -eq $g.ownerClass)) -or ($g.lookup -ne 'Found' -and ($null -ne $g.ownerGuid -or $null -ne $g.ownerClass -or $null -ne $g.ownerEnabled)) -or ($null -eq $g.managedBy -and $g.lookup -ne 'NotAttempted') -or ($null -ne $g.managedBy -and $g.lookup -eq 'NotAttempted') -or ($g.ownerClass -ne 'user' -and $null -ne $g.ownerEnabled) -or ($null -eq $g.expectedOwnerGuid -and $null -ne $g.attestedUtc)){throw 'Contradictory owner evidence.'}
+  if(($g.lookup -eq 'Found' -and
+      ($null -eq $g.managedBy -or
+      $null -eq $g.ownerGuid -or
+      $null -eq $g.ownerClass)) -or
+      ($g.lookup -ne 'Found' -and
+      ($null -ne $g.ownerGuid -or
+      $null -ne $g.ownerClass -or
+      $null -ne $g.ownerEnabled)) -or
+      ($null -eq $g.managedBy -and
+      $g.lookup -ne 'NotAttempted') -or
+      ($null -ne $g.managedBy -and
+      $g.lookup -eq 'NotAttempted') -or
+      ($g.ownerClass -ne 'user' -and
+      $null -ne $g.ownerEnabled) -or
+      ($null -eq $g.expectedOwnerGuid -and
+      $null -ne $g.attestedUtc)){
+      throw 'Contradictory owner evidence.'
+  }
  }
  $x
 }
 function New-GOFinding($id,$status,$risk,$code,$g,$x,$sensitive,$en,$pt,$action){
  $name=if($g){$g.name}else{'INVENTORY'}
  $v=@{};foreach($k in @('guid','sid','category','adminCount','privilegeEvidenceComplete','managedByReadable','managedBy','lookup','ownerGuid','ownerClass','ownerEnabled','registryComplete','expectedOwnerGuid','attestedUtc')){$v[$k]=if($g){$g[$k]}else{$null}}
- [pscustomobject][ordered]@{id=$id;module='group-ownership';subject=$name;status=$status;severity=$risk;detailEn="code=$code; SID=$($v.sid); elevatedIndicator=$sensitive; managedBy=$($v.managedBy); lookup=$($v.lookup); ownerGuid=$($v.ownerGuid); class=$($v.ownerClass); enabled=$($v.ownerEnabled); registryOwner=$($v.expectedOwnerGuid); attested=$($v.attestedUtc); readable=$($v.managedByReadable); registryComplete=$($v.registryComplete)";detailPt="codigo=$code; SID=$($v.sid); indicadorPrivilegio=$sensitive; managedBy=$($v.managedBy); consulta=$($v.lookup); GUIDResponsavel=$($v.ownerGuid); classe=$($v.ownerClass); ativo=$($v.ownerEnabled); cadastro=$($v.expectedOwnerGuid); atestado=$($v.attestedUtc); leitura=$($v.managedByReadable); cadastroCompleto=$($v.registryComplete)";recommendationEn=$en;recommendationPt=$pt;code=$code;groupGuid=$v.guid;groupSid=$v.sid;groupName=$name;category=$v.category;adminCount=$v.adminCount;privilegeEvidenceComplete=$v.privilegeEvidenceComplete;elevatedIndicator=$sensitive;managedByReadable=$v.managedByReadable;managedBy=$v.managedBy;ownerLookup=$v.lookup;ownerGuid=$v.ownerGuid;ownerClass=$v.ownerClass;ownerEnabled=$v.ownerEnabled;registryComplete=$v.registryComplete;expectedOwnerGuid=$v.expectedOwnerGuid;attestedUtc=$v.attestedUtc;proposal=$action;snapshotId=$x.id;capturedUtc=$x.capturedUtc}
+ [pscustomobject][ordered]@{
+     id=$id;
+     module='group-ownership';
+     subject=$name;
+     status=$status;
+     severity=$risk;
+     detailEn="code=$code; SID=$($v.sid); elevatedIndicator=$sensitive; managedBy=$($v.managedBy); lookup=$($v.lookup); ownerGuid=$($v.ownerGuid); class=$($v.ownerClass); enabled=$($v.ownerEnabled); registryOwner=$($v.expectedOwnerGuid); attested=$($v.attestedUtc); readable=$($v.managedByReadable); registryComplete=$($v.registryComplete)";
+     detailPt="codigo=$code; SID=$($v.sid); indicadorPrivilegio=$sensitive; managedBy=$($v.managedBy); consulta=$($v.lookup); GUIDResponsavel=$($v.ownerGuid); classe=$($v.ownerClass); ativo=$($v.ownerEnabled); cadastro=$($v.expectedOwnerGuid); atestado=$($v.attestedUtc); leitura=$($v.managedByReadable); cadastroCompleto=$($v.registryComplete)";
+     recommendationEn=$en;
+     recommendationPt=$pt;
+     code=$code;
+     groupGuid=$v.guid;
+     groupSid=$v.sid;
+     groupName=$name;
+     category=$v.category;
+     adminCount=$v.adminCount;
+     privilegeEvidenceComplete=$v.privilegeEvidenceComplete;
+     elevatedIndicator=$sensitive;
+     managedByReadable=$v.managedByReadable;
+     managedBy=$v.managedBy;
+     ownerLookup=$v.lookup;
+     ownerGuid=$v.ownerGuid;
+     ownerClass=$v.ownerClass;
+     ownerEnabled=$v.ownerEnabled;
+     registryComplete=$v.registryComplete;
+     expectedOwnerGuid=$v.expectedOwnerGuid;
+     attestedUtc=$v.attestedUtc;
+     proposal=$action;
+     snapshotId=$x.id;
+     capturedUtc=$x.capturedUtc
+ }
 }
 function Get-GOFinding {
  [CmdletBinding()]param([Parameter(Mandatory)][System.Collections.IDictionary]$Policy,[Parameter(Mandatory)][System.Collections.IDictionary]$Snapshot,[DateTimeOffset]$AsOf=[DateTimeOffset]::UtcNow)
@@ -62,7 +131,13 @@ function Get-GOFinding {
    elseif($g.lookup -eq 'NotFound'){$status='Fail';$code='OWNER_NOT_FOUND';$action='ReconcileOwner';$en='Validate stale reference and nominate replacement through change control.';$pt='Validar referência desatualizada e indicar substituto por mudança aprovada.'}
    elseif($g.lookup -ne 'Found'){$code='OWNER_LOOKUP_UNVERIFIED'}
    elseif($g.ownerGuid -eq $g.guid){$status='Fail';$code='SELF_REFERENCE';$action='ReconcileOwner';$en='Resolve inconsistent identity evidence.';$pt='Corrigir evidência inconsistente de identidade.'}
-   elseif($g.ownerClass -ne 'user'){$status='Fail';$code='OWNER_TYPE_REVIEW';$action='ReviewOwnerType';$en='Policy requires an accountable individual; verify approved group or nonhuman ownership model.';$pt='Política exige pessoa responsável; validar modelo aprovado de grupo ou identidade não humana.'}
+   elseif($g.ownerClass -ne 'user'){
+       $status='Fail';
+       $code='OWNER_TYPE_REVIEW';
+       $action='ReviewOwnerType';
+       $en='Policy requires an accountable individual; verify approved group or nonhuman ownership model.';
+       $pt='Política exige pessoa responsável; validar modelo aprovado de grupo ou identidade não humana.'
+   }
    elseif($null -eq $g.ownerEnabled){$code='OWNER_STATE_UNVERIFIED'}
    elseif(-not $g.ownerEnabled){$status='Fail';$code='OWNER_DISABLED';$action='ReassignViaApproval';$en='Confirm transition and appoint active owner through approval.';$pt='Confirmar transição e designar responsável ativo mediante aprovação.'}
    elseif(-not $g.registryComplete){$code='REGISTRY_UNVERIFIED'}
@@ -99,7 +174,20 @@ function Get-GOLabSnapshot {
  $seen=@{};$sids=@{};$cache=@{}
  $groups=@(foreach($o in $objects){
   $guid=([string](Get-GOValue $o 'ObjectGUID')).ToLowerInvariant();$sid=[string](Get-GOValue $o 'SID');$dn=[string](Get-GOValue $o 'DistinguishedName');$name=[string](Get-GOValue $o 'Name');$category=[string](Get-GOValue $o 'GroupCategory')
-  if(-not(Test-GOGuid $guid) -or $seen.ContainsKey($guid) -or -not(Test-GOSid $sid $Policy.domainSid) -or $sids.ContainsKey($sid) -or -not(Test-GOLabDN $dn $suffix) -or -not $dn.EndsWith(','+$SearchBase,[StringComparison]::OrdinalIgnoreCase) -or -not(Test-GOText $name 256) -or $category -notin @('Security','Distribution')){throw 'Invalid scoped group.'};$seen[$guid]=1;$sids[$sid]=1
+  if(-not(Test-GOGuid $guid) -or
+      $seen.ContainsKey($guid) -or
+      -not(Test-GOSid $sid $Policy.domainSid) -or
+      $sids.ContainsKey($sid) -or
+      -not(Test-GOLabDN $dn $suffix) -or
+      -not $dn.EndsWith(','+$SearchBase,
+      [StringComparison]::OrdinalIgnoreCase) -or
+      -not(Test-GOText $name 256) -or
+      $category -notin @('Security',
+      'Distribution')){
+      throw 'Invalid scoped group.'
+  };
+  $seen[$guid]=1;
+  $sids[$sid]=1
   $admin=Get-GOValue $o 'adminCount';if(-not(Test-GOInt $admin 0 1000000)){$admin=$null}
   $mb=Get-GOValue $o 'managedBy';$lookup='NotAttempted';$ownerGuid=$null;$class=$null;$enabled=$null
   if($null -ne $mb){

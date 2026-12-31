@@ -44,8 +44,8 @@
   "files": [
     {
       "path": ".github/workflows/validate.yml",
-      "sha": "04b73f33aeaed8b2eda3a6329441e1080af51a8a",
-      "size": 2370,
+      "sha": "a8acff72884c6b255412a7a945fc723b96ab0f40",
+      "size": 2883,
       "mode": "100644"
     },
     {
@@ -1658,140 +1658,140 @@
     },
     {
       "path": "ad-identity-governance/src/ADIGT.AccessReview.psm1",
-      "sha": "7d6d52cb203377031a3df73b7440e87f56a9b10f",
-      "size": 17757,
+      "sha": "e6da798ae4938e1dde04cc8cc003e068288716cb",
+      "size": 18112,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.AdminSDHolder.psm1",
-      "sha": "059ee1f933eb2bceb59b1b5ff1ee3571957c194c",
-      "size": 17195,
+      "sha": "761ec2cc420ba451f9d2232632f3537d9f3ea31a",
+      "size": 18089,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.ComplianceMapping.psm1",
-      "sha": "79cf36bf30ea581b653f0127af240278ec232dba",
-      "size": 18412,
+      "sha": "1bcf55f3d310e31607dd2be2a13cb0ee5718f516",
+      "size": 20897,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.ComputerCompliance.psm1",
-      "sha": "c1856c4bc97b1a3afcef317af6a4cd9f0cea5a26",
-      "size": 16326,
+      "sha": "0df7613d954642074e67bdeb5d5965293f0bea4f",
+      "size": 17148,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.CrossDepartment.psm1",
-      "sha": "598730069be5e3d077cf11b02eb768ed3ac3381d",
-      "size": 16229,
+      "sha": "be7c36b4e3c275b486108ef44a259b399454e353",
+      "size": 16737,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.DCHealth.psm1",
-      "sha": "35f4bf60ff5933c175147c07ea7306ea731c63f5",
-      "size": 40675,
+      "sha": "7ddeac3f5a6ed67e7063550fe4d1bf3d1edd953f",
+      "size": 43267,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.Delegation.psm1",
-      "sha": "9a12d5128e4ad5588d242c51f6e9778dfb3df190",
-      "size": 14731,
+      "sha": "20122cb73d0d7a35f415ca05c5def4233f7d1894",
+      "size": 15858,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.DisabledAccess.psm1",
-      "sha": "fb6c1c3e4906bd5daa5f59d4614f1e15c96f29f8",
-      "size": 18092,
+      "sha": "a4f18b5c60ed59abfe7887b6120aee59363b2cf7",
+      "size": 18710,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.EmptyGroups.psm1",
-      "sha": "233baea7dc73fff2e1f11280acbc42e6d9fe6577",
-      "size": 14991,
+      "sha": "11fcd2247145c48b4fa4ccecff127b2c80a11915",
+      "size": 15537,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.EvidenceExport.psm1",
-      "sha": "3e0ce3f98b3457a692ca166fc519c58051812f76",
-      "size": 13175,
+      "sha": "fb1d8bfbdcfdf1cc25e49c07b1141d387154dacb",
+      "size": 13353,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.ExecutiveReport.psm1",
-      "sha": "68bc66bc93316e60ac85cd0aa92a650e0e695c79",
-      "size": 19472,
+      "sha": "dac5a776f753d5a5113aa43c3fa420fde4043558",
+      "size": 20920,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.Foundation.psm1",
-      "sha": "228df589faa56fe92b28709cb7a588fa7e22e180",
-      "size": 25629,
+      "sha": "7728e157fc1d2641898638ac6193ce18db23ac6c",
+      "size": 27074,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.GPOAudit.psm1",
-      "sha": "e9035163f3b07b10c4a1e16a6460df2b4c862f62",
-      "size": 29328,
+      "sha": "8a40c482c8b0e3682b58e5b546421991c4f75576",
+      "size": 30318,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.GovernanceDashboard.psm1",
-      "sha": "7f79ee1b1bba80cc1f84773f67b4d5777a233663",
-      "size": 20339,
+      "sha": "03cb93ed99df26254dbb27a63ab6c340f03bbc14",
+      "size": 22021,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.GroupOwnership.psm1",
-      "sha": "8013385556a275d59fa2fc51d939cda846d49496",
-      "size": 15741,
+      "sha": "a72422161e0b34bb423b0456538222de0513ab37",
+      "size": 16257,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.Inactive.psm1",
-      "sha": "592d500fc3173e083afcee0bad3e5571ed7549e4",
-      "size": 12320,
+      "sha": "3047b869a057d4d18b917646dc1dc577791ec1eb",
+      "size": 12707,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.Lifecycle.psm1",
-      "sha": "afe149d3b03ede675fbf85ce8836cc561a98844e",
-      "size": 17674,
+      "sha": "fbe0f710b6bcc152e9f48ae30d7b4451bb3865f0",
+      "size": 17994,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.NTFS.psm1",
-      "sha": "0040c61f5ae3f20797accdd835b2c119862cc1e6",
-      "size": 20789,
+      "sha": "fe081b0a76126ca61185d4d05cbe63e5d4ab62ec",
+      "size": 22500,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.Nested.psm1",
-      "sha": "023824092736ff75642721f21ad4c7cabc9fdafb",
-      "size": 12578,
+      "sha": "f6166533c52fc9c5caa14c37f77abf5d853feb55",
+      "size": 12838,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.OUCompliance.psm1",
-      "sha": "670bb1301ba88e1be3aaa86656bc5a55a14d0eed",
-      "size": 17092,
+      "sha": "00a16114d7179c2c4c774e60d83febb564c29d39",
+      "size": 17461,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.Orchestrator.psm1",
-      "sha": "a43c881f2bd35f79e451923ab36b74dee2d00cde",
-      "size": 20385,
+      "sha": "03fe45f5070e7e0e6b235b6171c73ae1b9d7075f",
+      "size": 20498,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.Orphan.psm1",
-      "sha": "95c31651035ac1effac6e3720a7bf67a166d7643",
-      "size": 15432,
+      "sha": "8d0e70738b356f676328e9200b51f9cf0fb31437",
+      "size": 16493,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.PasswordCompliance.psm1",
-      "sha": "b18954950feb7f47adeefe1d7751330f7bfe9c8c",
-      "size": 23253,
+      "sha": "bebf1389c544bf39144cd8499ca0d3672f88a2da",
+      "size": 23747,
       "mode": "100644"
     },
     {
@@ -1802,38 +1802,38 @@
     },
     {
       "path": "ad-identity-governance/src/ADIGT.RemediationPlan.psm1",
-      "sha": "ddc10ba7513e67273f4f0f3e4afd8604e3067f3b",
-      "size": 19437,
+      "sha": "2d7a3d852921a2946c26ca3be4595570a3057548",
+      "size": 20430,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.RiskScore.psm1",
-      "sha": "ca847b81238f18a9c961398b7817f9a29c5f89ac",
-      "size": 21367,
+      "sha": "467ddc00a5112435b62de8ec45089b01293a1e0f",
+      "size": 22425,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.ServiceAccounts.psm1",
-      "sha": "ad99c30de179a72ac2fe8be30fc9e29e6fc86809",
-      "size": 15584,
+      "sha": "2814745479190eac25d2af5e09ea605a1e33d0d1",
+      "size": 16054,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.SharePermissions.psm1",
-      "sha": "7ea0bde217103e321a9598bd69e3ac24a27a0973",
-      "size": 18279,
+      "sha": "1b0f5fc58dd32aad6ae4b52064e970b444586070",
+      "size": 18981,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.SnapshotComparison.psm1",
-      "sha": "e85fd63634420b6f3bce0c43dceb10bb064f67ae",
-      "size": 16279,
+      "sha": "cb95e1b7a83870c5f8b1d02cc16437c8f6fe1f92",
+      "size": 17515,
       "mode": "100644"
     },
     {
       "path": "ad-identity-governance/src/ADIGT.SoD.psm1",
-      "sha": "081fa510962d5738b996757915c767857a39249b",
-      "size": 14424,
+      "sha": "d0427d8fa1c59d24a84f3e0b5b09a10f8455232c",
+      "size": 14884,
       "mode": "100644"
     },
     {
@@ -2170,6 +2170,12 @@
       "path": "docs/public-release/README.pt-BR.md",
       "sha": "4fa4e50a4f672056b847e92c5db994d4c5c14ffc",
       "size": 2018,
+      "mode": "100644"
+    },
+    {
+      "path": "docs/public-release/Test-PowerShellFormatting.ps1",
+      "sha": "795eb4449f736b37efcd11df71c8bc830e54ebd6",
+      "size": 3044,
       "mode": "100644"
     },
     {
