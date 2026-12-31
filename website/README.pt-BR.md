@@ -17,3 +17,7 @@ Inglês é o padrão. PT-BR alterna para português brasileiro; EN retorna ao in
 * `python website/tests/browser_check.py /path/to/chromium`: validação de navegador, quando Playwright/Chromium disponíveis. Revisão visual desktop/celular e assistiva continua necessária.
 
 Casos fictícios não comprovam implantação real, certificação ou conformidade jurídica. Nenhum deploy ou analytics incluído. Noindex não é controle de acesso.
+
+## GitHub Pages
+
+[Portfólio hospedado](https://gedrotti.github.io/cybersecurity-governance-portfolio-public/) renderiza diretamente os seis relatórios HTML bilíngues selecionados. A prévia para download acima permanece inalterada. Gere a publicação com `python website/build_pages.py /caminho/para/saida-vazia` e valide com `python website/tests/check_pages.py`. Publique somente os arquivos gerados na raiz da branch dedicada `gh-pages`, após revisão. Scripts executáveis separados, fixtures, logs brutos e arquivos do repositório privado não são publicados. A orientação noindex original é preservada; noindex não é controle de acesso.

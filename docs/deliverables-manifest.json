@@ -44,8 +44,8 @@
   "files": [
     {
       "path": ".github/workflows/validate.yml",
-      "sha": "8716ef80e0e98514c5bf5f38b696c012d1f01da2",
-      "size": 2258,
+      "sha": "04b73f33aeaed8b2eda3a6329441e1080af51a8a",
+      "size": 2370,
       "mode": "100644"
     },
     {
@@ -74,14 +74,14 @@
     },
     {
       "path": "README.md",
-      "sha": "3fb0a048e2ce7f736d58288dd445f9c11121d38b",
-      "size": 6904,
+      "sha": "4a10292d0ea7774426011580b01ff2eafb646898",
+      "size": 7017,
       "mode": "100644"
     },
     {
       "path": "README.pt-BR.md",
-      "sha": "6ca9cefc5dc4d43fb859710e46921a09c1a736cb",
-      "size": 7583,
+      "sha": "c89bbade1c728ccaaeaa66876bd42dd7ccf1345b",
+      "size": 7699,
       "mode": "100644"
     },
     {
@@ -2852,14 +2852,20 @@
     },
     {
       "path": "website/README.md",
-      "sha": "2e6d622ce04a4ecafa58c337ba2df77090ca6a58",
-      "size": 1794,
+      "sha": "9873e829757b6d951cf05cfce80ffbc04dc5d371",
+      "size": 2495,
       "mode": "100644"
     },
     {
       "path": "website/README.pt-BR.md",
-      "sha": "000786cb0ecdac14da78dbb26e0ebed109f4bd0e",
-      "size": 1891,
+      "sha": "3492e6ec6b71b92ed7d7327f15958f0b1213285a",
+      "size": 2547,
+      "mode": "100644"
+    },
+    {
+      "path": "website/build_pages.py",
+      "sha": "c30f91941014839f03c2eae7e0a13b20cd0fca5c",
+      "size": 3426,
       "mode": "100644"
     },
     {
@@ -2881,9 +2887,21 @@
       "mode": "100644"
     },
     {
+      "path": "website/tests/browser_pages.py",
+      "sha": "da4dd2a0962902761173229c14318d143202776d",
+      "size": 1870,
+      "mode": "100644"
+    },
+    {
       "path": "website/tests/check.js",
       "sha": "6d5c96a4c0c91c8e485d99009035b49bb3ed787d",
       "size": 4758,
+      "mode": "100644"
+    },
+    {
+      "path": "website/tests/check_pages.py",
+      "sha": "3cca47501ab768196fa2c2c47129537d84bc668e",
+      "size": 3110,
       "mode": "100644"
     },
     {

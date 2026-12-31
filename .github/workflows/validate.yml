@@ -52,8 +52,10 @@ jobs:
           python -B docs/case-studies/check_visuals.py
           python -B docs/international-review/check_review.py
           python -B docs/public-release/check_public.py
+          python -B website/tests/check_pages.py
       - name: Run real Chromium browser checks
         run: |
           set -euo pipefail
           chromium="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
           python -B website/tests/browser_check.py "$chromium"
+          python -B website/tests/browser_pages.py "$chromium"
