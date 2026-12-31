@@ -8,7 +8,7 @@ I work in information security governance, with experience in identity and acces
 
 **Scope:** fictional organizations and records. The results below are synthetic only; they are not employer environments, real incidents, certification or legal compliance.
 
-[Bilingual website (HTML)](website/index.html) | [Full deliverables inventory](docs/deliverables-inventory.md) | [Case studies and charts](docs/case-studies/README.md) | [Interview briefing](presentation/README.md)
+[GitHub Pages (live portfolio)](https://gedrotti.github.io/cybersecurity-governance-portfolio-public/) | [Bilingual website (offline HTML)](website/index.html) | [Full deliverables inventory](docs/deliverables-inventory.md) | [Case studies and charts](docs/case-studies/README.md) | [Interview briefing](presentation/README.md)
 
 ## Explore by area of interest
 

@@ -17,3 +17,7 @@ English is the default. Select PT-BR for Brazilian Portuguese or EN to return to
 * `python website/tests/browser_check.py /path/to/chromium`: browser checks when Playwright/Chromium are available. Desktop/mobile visual and assistive-technology review remain necessary.
 
 Fictional case studies do not demonstrate actual deployments, certification or legal compliance. No deployment or analytics are included. Noindex is not access control.
+
+## GitHub Pages
+
+[Hosted portfolio](https://gedrotti.github.io/cybersecurity-governance-portfolio-public/) renders the six selected bilingual HTML reports directly. The downloadable preview above remains unchanged. Build an allowlisted static payload with `python website/build_pages.py /path/to/empty-output` and validate with `python website/tests/check_pages.py`. Publish the generated files (not the repository source tree) to the dedicated `gh-pages` branch, root source. Changes require review and a fresh build. No standalone executable scripts, fixtures, raw logs or private repository files are deployed. The hosted page retains the original noindex guidance; noindex is not access control.

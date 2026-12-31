@@ -8,7 +8,7 @@ Atuo em governança de segurança da informação, com experiência em gestão d
 
 **Escopo:** organizações e registros fictícios. Os resultados abaixo são exclusivamente sintéticos; não representam ambientes de empregadores, incidentes reais, certificação ou conformidade jurídica.
 
-[Site bilíngue (HTML)](website/index.html) | [Inventário completo](docs/deliverables-inventory.pt-BR.md) | [Estudos de caso e gráficos](docs/case-studies/README.pt-BR.md) | [Roteiro de entrevista](presentation/README.pt-BR.md)
+[GitHub Pages (portfólio online)](https://gedrotti.github.io/cybersecurity-governance-portfolio-public/) | [Site bilíngue (HTML offline)](website/index.html) | [Inventário completo](docs/deliverables-inventory.pt-BR.md) | [Estudos de caso e gráficos](docs/case-studies/README.pt-BR.md) | [Roteiro de entrevista](presentation/README.pt-BR.md)
 
 ## Explore por área de interesse
 
