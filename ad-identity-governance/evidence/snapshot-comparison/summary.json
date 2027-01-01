@@ -1,6 +1,4 @@
 {
-  "phase": "11.6.6",
-  "base": "e2d6ec64fff7d60024a44fc26ba755914e95d3f9",
   "powershell": "7.6.11",
   "pester": "5.7.1",
   "parsed": 84,
@@ -14,7 +12,6 @@
   "suites": 28,
   "browserScenariosPassed": 12,
   "verifiedFileHashes": 209,
-  "ownerAcceptance": "Pending",
   "realADAccess": false,
   "identical": {
     "rows": 1158,

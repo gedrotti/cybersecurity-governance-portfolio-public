@@ -1,5 +1,4 @@
-Phase 11.6.4 | 2026-12-31 | Executable evidence
-Owner accepted Phase 11.6.3, base 5252aad2b0b513e84e36b0c6b277cb19d23f7ea1.
+Synthetic validation — 2026-12-31 | Executable evidence
 PowerShell 7.6.11 and Pester 5.7.1 / Debian 13. IPv4/IPv6 socket creation blocked and tested.
 Parser 78 files, zero errors. Final full regression 1907 passed / 0 failed / 0 skipped / 0 inconclusive / 0 not run (26 suites, includes 19 executive tests).
 Final full and partial CLI exit 0. Independent reference reconciles raw fixture counts, hashes, CSV, frameworks, targets, audit markers and HTML.
@@ -7,4 +6,4 @@ Full 21/21 sources, 1158 observations, 302 Fail, 295 Unknown, 493 Pass, 68 NotAp
 Partial 1/21 sources, 164 observations, 32 Fail, 47 Unknown, 81 Pass, 4 NotApplicable, 99 proposed tasks including 20 source collection proposals.
 Chrome for Testing 159: 4 reports x 2 viewport sizes rendered locally; headers, scroll and bounds verified. No claim of cross-browser compatibility.
 178 source/test/document hashes checked unchanged through final regression (before packaging generated evidence).
-No live AD, network requests during PowerShell tests, remediation, tickets, merge, deployment or later phase. Owner acceptance of Phase 11.6.4 pending.
+No live AD, network requests during PowerShell tests, remediation, tickets.

@@ -117,7 +117,7 @@ function Get-ADRemediationProposal {
             detailEn='Expected source not supplied.';detailPt='Fonte esperada não fornecida.'
             recommendationEn='Request an authorized, complete synthetic evidence export.';recommendationPt='Solicitar exportação fictícia, completa e autorizada.'
             actionEn='Obtain the source plus completion marker; no inferred risk or automatic action.';actionPt='Obter a fonte e o marcador de conclusão; sem risco inferido ou ação automática.'
-            verificationEn='Validate source and marker with the accepted reader; regenerate the proposal.';verificationPt='Validar fonte e marcador com o leitor homologado; gerar novamente a proposta.'
+            verificationEn='Validate source and marker with the accepted reader; regenerate the proposal.';verificationPt='Validar fonte e marcador com o leitor validado; gerar novamente a proposta.'
         })
     }
     $rows=@($tasks|Sort-Object suggestedDueDate,@{Expression={if($_.kind -eq 'CollectSource'){1}else{0}}},@{Expression='sourcePriority';Descending=$true},module,findingId,taskId -Culture en-US)

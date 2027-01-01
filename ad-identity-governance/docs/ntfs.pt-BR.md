@@ -1,4 +1,4 @@
-# 11.4.6 — Auditoria de permissões NTFS
+# Auditoria de permissões NTFS
 
 Versão 0.17.0. Validação fictícia e simulada.
 

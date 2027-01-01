@@ -1,4 +1,4 @@
-# 11.4.2 — Auditoria de segregação de funções (SoD)
+# Auditoria de segregação de funções (SoD)
 
 Status: testes fictícios e simulados aprovados. Versão 0.13.0.
 

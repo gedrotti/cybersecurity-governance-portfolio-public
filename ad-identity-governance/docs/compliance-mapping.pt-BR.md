@@ -2,7 +2,7 @@
 
 [English](compliance-mapping.md)
 
-O módulo offline AD-IGT encaminha observações fictícias dos 21 módulos de auditoria homologados a controles candidatos de três frameworks. Reutiliza o leitor de riscos validado para validar evidências originais, marcadores de conclusão e hashes; não aceita resumo de riscos não verificado como entrada. Sem AD, consultas de rede, alterações, remediação ou orquestração.
+O módulo offline AD-IGT encaminha observações fictícias dos 21 módulos de auditoria validados a controles candidatos de três frameworks. Reutiliza o leitor de riscos validado para validar evidências originais, marcadores de conclusão e hashes; não aceita resumo de riscos não verificado como entrada. Sem AD, consultas de rede, alterações, remediação ou orquestração.
 
 ## Reproduzir
 

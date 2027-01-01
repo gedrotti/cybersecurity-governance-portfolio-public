@@ -64,7 +64,7 @@ function Assert-RiskPolicy {
         if(($w -isnot [long] -and $w -isnot [int]) -or $w -lt 1 -or $w -ge $previous){throw 'Severity weights must be strictly descending integers in 1..100.'}
         $previous=$w
     }
-    # Scope is fixed for this phase; policy paths are descriptive, never executed or followed.
+    # Synthetic audit scope is fixed; policy paths are descriptive, never executed or followed.
     Assert-RiskKeys $p.expectedModules @($script:demoPaths.Keys)
     foreach($m in $script:demoPaths.Keys){
         if($p.expectedModules[$m] -cne "evidence/$($script:demoPaths[$m])/demo/evidence.json"){throw 'Unexpected demonstration path.'}

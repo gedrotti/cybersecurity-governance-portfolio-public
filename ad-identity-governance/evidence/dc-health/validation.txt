@@ -1,4 +1,4 @@
-Phase 11.5.4 | 2026-12-30
+Synthetic validation — 2026-12-30
 PowerShell 7.6.0 parser: 66 files, zero errors. Pester 5.7.1: 1721 passed, zero failed; 131 new, 1590 regressions.
 Fixture: four expected DCs, four observed (one absent, one unexpected), two resolvers and 34 DNS queries. 164 unique evaluations: 81 Pass, 32 Fail (31 High, 1 Medium), 47 Unknown, 4 NotApplicable; 70.62% decision coverage.
 JSON and CSV unique IDs matched. Both common HTML reports and grouped health dashboards generated. Each dashboard has 164 rows, eight collapsible groups, five KPI cards, correct language and zero script tags. Escaping tested. Browser visual render unavailable (local Chromium missing and download denied); structural validation only.

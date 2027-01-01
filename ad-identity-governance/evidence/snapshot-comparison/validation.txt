@@ -1,9 +1,8 @@
-Phase 11.6.6 | 2026-12-31 | Executable evidence
-Phase 11.6.5 owner accepted; base e2d6ec64fff7d60024a44fc26ba755914e95d3f9.
+Synthetic validation — 2026-12-31 | Executable evidence
 PowerShell 7.6.11, Pester 5.7.1; IPv4/IPv6 sockets blocked and tested.
 84 parser files, zero errors; 20 targeted tests passed; 1946/1946 regression in 28 suites, zero failed/skipped/inconclusive/not run.
-209 pre-existing and new working files checked unchanged during tests. Prior executable code/evidence unchanged; five previous documentation files reflect owner acceptance and roadmap.
+209 pre-existing and new working files checked unchanged during tests. Prior executable code/evidence unchanged.
 Five successful CLI scenarios, independently reconciled from raw sources, SHA-256 fingerprints, CSV and HTML. Identical 1158/1158 matched. Changed full set 1156 matched, 3 unmatched. DC only 162 matched, 3 unmatched. Partial 162 matched, 997 unmatched including 994 from absent modules. Disjoint 0 matched, 194 unmatched, delta null. Full changed: 1 new fail, 1 observed fail to pass, 1 unknown to fail, 1 NA to fail, 1 fail to unknown, 1 fail to NA, 1 other status change, 1 severity change and 1 identity conflict.
 Chromium 159.0.8154.112, 12 combinations of three scenarios, EN/PT-BR and desktop/mobile; offline, JS disabled, bounds, header and scroll checks passed.
 Initial test expectation did not decode escaped HTML characters; independent XPath selector corrected. Final targeted/regression and independent checks passed.
-No live AD, execution, remediation confirmation or compliance conclusion. Caller dates are not verified collection times; exact keys may be positional and cannot prove continuity. SHA-256 is a fingerprint, not source authenticity or anonymization. Owner acceptance pending; no merge or publication.
+No live AD, execution, remediation confirmation or compliance conclusion. Caller dates are not verified collection times; exact keys may be positional and cannot prove continuity. SHA-256 is a fingerprint, not source authenticity or anonymization.

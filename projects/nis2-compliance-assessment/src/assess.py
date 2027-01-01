@@ -40,10 +40,13 @@ def assessment(data=DATA,portfolio=BASE.parent):
     if scope["synthetic"] is not True or scope["national_law_verified"] is not False:raise ValueError("Scope must remain fictional and unverified nationally")
     with (data/"assessment.csv").open(newline="",encoding="utf-8") as f:rows=list(csv.DictReader(f))
     if len(rows)!=len(REFS) or set(r["reference"] for r in rows)!=set(REFS) or len({r["id"] for r in rows})!=len(rows):raise ValueError("Missing or duplicate mapping")
-    paths={"Phase04":"iso27001-gap-assessment","Phase05":"cybersecurity-risk-dashboard","Phase06":"third-party-risk-assessment"}
+    paths={name:name for name in ("iso27001-gap-assessment","cybersecurity-risk-dashboard","third-party-risk-assessment")}
+    legacy_sources={("Phase"+str(i).zfill(2)):name for i,name in enumerate(paths,4)}
+    for row in rows:
+        row["source"]=legacy_sources.get(row["source"],row["source"])
     previous={k:json.loads((portfolio/v/"reports/sample/summary.json").read_text()) for k,v in paths.items()}
     if any(x["synthetic"] is not True for x in previous.values()):raise ValueError("Prior evidence not synthetic")
-    if (previous["Phase05"]["total"],previous["Phase06"]["suppliers"],previous["Phase06"]["open_actions"])!=(17,6,15):raise ValueError("Prior snapshot changed: reassess mapping")
+    if (previous["cybersecurity-risk-dashboard"]["total"],previous["third-party-risk-assessment"]["suppliers"],previous["third-party-risk-assessment"]["open_actions"])!=(17,6,15):raise ValueError("Prior snapshot changed: reassess mapping")
     actions=[]
     for r in rows:
         state=r["status"]

@@ -24,7 +24,7 @@ Avaliações ISO 27001, riscos e terceiros fornecem referências fictícias, nã
 
 ## Reprodução
 
-Python 3.10+; fases anteriores presentes; saída nova:
+Python 3.10+; projetos de referência presentes; saída nova:
 
 ```sh
 python3 src/assess.py --out work-results

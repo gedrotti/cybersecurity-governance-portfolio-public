@@ -16,7 +16,7 @@ Ten original questions cover governance, IAM, incidents, continuity, vulnerabili
 
 Evaluate unrounded values for decisions. Unknown and failed gates are separate from scored gaps; all non-Pass responses generate an action with owner and evidence closure criterion. Proposed review intervals: Critical every 90 days, High every 180 days, Standard every 365 days, plus event-driven reassessment after material service, incident, subcontractor or data changes. No scheduling is configured.
 
-## Source and next phases
+## Source and related projects
 
 Parent R-G15 is an unvalidated supply-chain hypothesis from Cybersecurity Risk Dashboard. No update to its status is made. The NIS2 and DORA projects can reuse supplier evidence, but must separately determine legal scope and applicability.
 

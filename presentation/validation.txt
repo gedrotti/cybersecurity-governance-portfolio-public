@@ -1,4 +1,4 @@
-Phase 10 regression, source f8b38fef6520b1eaaec2a39aedb5902e17fb2630, 2026-12-29
+Presentation regression, 2026-12-29
 iam-governance-framework: 8 tests passed (rerun)
 access-review-automation: 16 tests passed (rerun)
 iso27001-gap-assessment: 14 tests passed (rerun)

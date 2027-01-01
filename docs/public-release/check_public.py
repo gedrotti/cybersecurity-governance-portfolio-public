@@ -33,3 +33,21 @@ print('PASS no internal runner path prefixes in versioned logs')
 assert not (ROOT/'supplement/phase-11-capstone-plan.md').exists()
 print('PASS historical planning document excluded')
 print('Static release checks only; native browser, PowerShell and anonymous GitHub access require separate evidence.')
+# Administrative milestones are not part of the public evidence contract.
+internal=re.compile(
+    r'\b(?:phase|fase)\s*[-_.]?\s*\d+\b'
+    r'|(?<![\d.])11\.\d+\.\d+(?![\d.])'
+    r'|\bowner\s*accept(?:ance|ed)\b'
+    r'|\b(?:pending owner review|historical_external_release_approved|approval gate)\b'
+    r'|^\s*"(?:phase|ownerAcceptance)"\s*:',
+    re.I|re.M)
+for path in sorted(actual):
+    p=ROOT/path
+    if p.resolve()==Path(__file__).resolve():
+        continue  # The guard itself contains the prohibited patterns.
+    try:
+        data=p.read_text(encoding='utf-8')
+    except UnicodeDecodeError:
+        continue  # Images/binary assets have no text records.
+    assert not internal.search(path) and not internal.search(data),path
+print('PASS no internal milestone or administrative acceptance markers in public text payloads')

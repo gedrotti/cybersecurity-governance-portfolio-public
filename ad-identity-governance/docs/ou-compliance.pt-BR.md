@@ -1,4 +1,4 @@
-# 11.4.5 — Auditoria de classificação em OUs
+# Auditoria de classificação em OUs
 
 Versão 0.16.0. Validação fictícia e simulada.
 

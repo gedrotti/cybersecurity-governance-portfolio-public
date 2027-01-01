@@ -1,4 +1,4 @@
-"""Offline access certification workflow for synthetic Phase 02 inputs."""
+"""Offline access certification workflow for synthetic IAM governance inputs."""
 import argparse
 import csv
 import hashlib
@@ -40,7 +40,7 @@ def unique(items, field):
 
 def load_validator(framework):
     script = framework / "src" / "validate_framework.py"
-    spec = importlib.util.spec_from_file_location("phase02_validator", script)
+    spec = importlib.util.spec_from_file_location("iam_governance_validator", script)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod

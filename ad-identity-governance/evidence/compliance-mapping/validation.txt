@@ -1,5 +1,4 @@
-Phase 11.6.2 — native synthetic-only validation, 2026-12-30
-Parent: b00dec9a6644525f88a0fdb39a89f54c5bc8f912 (owner accepted)
+Native synthetic-only validation, 2026-12-30
 PowerShell 7.6.0, Pester 5.7.1, Linux.
 Dedicated suite: 64 passed, 0 failed.
 Combined suite: 1860 passed, 0 failed, 0 skipped (1796 earlier tests + 64 new).
@@ -13,4 +12,4 @@ Partial CLI: DC health only, 164 observations, 492 associations, 1/21 sources pr
 Independent Python reconciliation: 42 original evidence/marker hashes and mapping policy hash; all 1158 observations and 3474 distinct associations, status/severity consistency, control totals, CSV counts and completion marker matched.
 HTML structural validation: pt-BR and en, 5 metric cards, 4 sections including 3 frameworks and rules, 10/5/9/21 table rows, links, no script tags. Browser rendering unavailable (local Chromium executable absent); visual inspection not claimed.
 References: ISO/IEC 27001:2022 official edition, public Euronext Clearing SoA for identifiers only, NIST CSWP 29 Appendix A, CIS Navigator v8.1; project-specific contextual mapping, not certified equivalence.
-No real AD, production scope, Windows, merge, publication or recurring automation. Approval pending.
+No real AD, production scope, Windows, or recurring automation.

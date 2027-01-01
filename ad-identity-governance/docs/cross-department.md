@@ -1,4 +1,4 @@
-# 11.4.1 — Cross-department membership audit
+# Cross-department membership audit
 
 Status: tested with synthetic data and mocked read-only collector. Version 0.12.0.
 

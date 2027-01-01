@@ -1,4 +1,4 @@
-# 11.4.4 — Group ownership audit
+# Group ownership audit
 
 Version 0.15.0. Synthetic and mocked validation.
 

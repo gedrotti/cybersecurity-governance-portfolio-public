@@ -1,4 +1,4 @@
-# 11.4.3 — Auditoria de grupos vazios
+# Auditoria de grupos vazios
 
 Versão 0.14.0. Testes fictícios e simulados aprovados.
 

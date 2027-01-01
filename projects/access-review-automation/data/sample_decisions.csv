@@ -1,15 +1,15 @@
 snapshot_id,assignment_id,reviewer_id,decision,decision_date,manager_confirmed,rationale
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A001,R-DIR,RETAIN,2026-12-30,yes,Manager confirmed workforce sign-in
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A002,R-FIN,INVESTIGATE,2026-12-30,no,Investigate residual invoice preparation after conflict removal
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A003,R-FIN,REVOKE,2026-12-30,no,Separate invoice approval from preparation
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A004,R-FIN,INVESTIGATE,2026-12-30,no,Obtain business need decision for overdue review
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A005,R-PROC,INVESTIGATE,2026-12-30,no,Re-evaluate supplier maintenance after payment role removal
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A006,R-FIN,REVOKE,2026-12-30,no,Remove cross-department payment release and SoD conflict
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A007,R-DIR,REVOKE,2026-12-30,no,Expired directory privilege
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A008,R-ITSM,RETAIN,2026-12-30,yes,Manager confirmed service desk contract duties
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A009,R-ITSM,REVOKE,2026-12-30,no,Contractor not eligible for administration
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A010,R-DIR,REVOKE,2026-12-30,no,Terminated workforce identity
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A011,R-ITSM,RETAIN,2026-12-30,yes,Manager and application owner confirmed configuration duties
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A012,R-PROC,RETAIN,2026-12-30,yes,Manager confirmed supplier read access
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A013,R-FIN,RETAIN,2026-12-30,yes,Manager confirmed finance reporting
-cfe1c453abe8f1d2bba8b66b348129bc0c12ddfb8c6bcfcd96159fc4857f2df1,A015,R-DIR,INVESTIGATE,2026-12-30,no,Reconcile missing authoritative identity and contain unauthorized access if confirmed
+9fce010dfec210e843472ba9ef0433dfb844364706c442a0ad021b03e7ab8096,A001,R-DIR,RETAIN,2026-12-30,yes,Manager confirmed workforce sign-in
+9fce010dfec210e843472ba9ef0433dfb844364706c442a0ad021b03e7ab8096,A002,R-FIN,INVESTIGATE,2026-12-30,no,Investigate residual invoice preparation after conflict removal
+9fce010dfec210e843472ba9ef0433dfb844364706c442a0ad021b03e7ab8096,A003,R-FIN,REVOKE,2026-12-30,no,Separate invoice approval from preparation
+9fce010dfec210e843472ba9ef0433dfb844364706c442a0ad021b03e7ab8096,A004,R-FIN,INVESTIGATE,2026-12-30,no,Obtain business need decision for overdue review
+9fce010dfec210e843472ba9ef0433dfb844364706c442a0ad021b03e7ab8096,A005,R-PROC,INVESTIGATE,2026-12-30,no,Re-evaluate supplier maintenance after payment role removal
+9fce010dfec210e843472ba9ef0433dfb844364706c442a0ad021b03e7ab8096,A006,R-FIN,REVOKE,2026-12-30,no,Remove cross-department payment release and SoD conflict
+9fce010dfec210e843472ba9ef0433dfb844364706c442a0ad021b03e7ab8096,A007,R-DIR,REVOKE,2026-12-30,no,Expired directory privilege
+9fce010dfec210e843472ba9ef0433dfb844364706c442a0ad021b03e7ab8096,A008,R-ITSM,RETAIN,2026-12-30,yes,Manager confirmed service desk contract duties
+9fce010dfec210e843472ba9ef0433dfb844364706c442a0ad021b03e7ab8096,A009,R-ITSM,REVOKE,2026-12-30,no,Contractor not eligible for administration
+9fce010dfec210e843472ba9ef0433dfb844364706c442a0ad021b03e7ab8096,A010,R-DIR,REVOKE,2026-12-30,no,Terminated workforce identity
+9fce010dfec210e843472ba9ef0433dfb844364706c442a0ad021b03e7ab8096,A011,R-ITSM,RETAIN,2026-12-30,yes,Manager and application owner confirmed configuration duties
+9fce010dfec210e843472ba9ef0433dfb844364706c442a0ad021b03e7ab8096,A012,R-PROC,RETAIN,2026-12-30,yes,Manager confirmed supplier read access
+9fce010dfec210e843472ba9ef0433dfb844364706c442a0ad021b03e7ab8096,A013,R-FIN,RETAIN,2026-12-30,yes,Manager confirmed finance reporting
+9fce010dfec210e843472ba9ef0433dfb844364706c442a0ad021b03e7ab8096,A015,R-DIR,INVESTIGATE,2026-12-30,no,Reconcile missing authoritative identity and contain unauthorized access if confirmed
