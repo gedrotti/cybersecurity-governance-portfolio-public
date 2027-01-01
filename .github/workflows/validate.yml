@@ -1,7 +1,7 @@
 name: Validate synthetic portfolio
 on:
   push:
-    branches: [main, refactor/powershell-readability, presentation/recruiter-entry, docs/public-evidence-hygiene, presentation/toolkit-guide]
+    branches: [main, refactor/powershell-readability, presentation/recruiter-entry, docs/public-evidence-hygiene, presentation/toolkit-guide, presentation/clean-captions]
   workflow_dispatch:
 permissions:
   contents: read
