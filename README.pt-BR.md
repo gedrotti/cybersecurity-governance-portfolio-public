@@ -62,7 +62,7 @@ Toolkit PowerShell para auditoria e governança de identidades, controles de ace
 
 ## Como reproduzir e verificar
 
-Consulte as instruções de execução e os testes nos READMEs de cada projeto. A [regressão no GitHub Actions](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53051875501) da integração da formatação PowerShell aprovou 1.988 testes Pester nativos, 90 análises sintáticas dos arquivos-fonte e os jobs de testes portáveis e Chromium. A regressão PowerShell foi executada em Linux com rede isolada; nenhum AD real foi acessado.
+Consulte as instruções de execução e os testes nos READMEs de cada projeto. A [regressão no GitHub Actions](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53140993195) da integração da sanitização das evidências públicas (commit `8756f0d`) aprovou 1.988 testes Pester nativos, 90 análises sintáticas dos arquivos-fonte e os jobs de testes portáveis e Chromium. A regressão PowerShell foi executada em Linux com rede isolada; nenhum AD real foi acessado.
 
 [Índice de evidências](career/README.pt-BR.md) · [Manifesto de integridade](docs/deliverables-manifest.json) · [Documentação técnica](docs/README.pt-BR.md) · [Roadmap](ROADMAP.pt-BR.md) · [Contribuição](CONTRIBUTING.pt-BR.md)
 

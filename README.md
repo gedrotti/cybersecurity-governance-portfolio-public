@@ -62,7 +62,7 @@ PowerShell toolkit for identity and access governance, audit evidence, risk rank
 
 ## Reproduce and verify
 
-Each project README contains execution and test instructions. [GitHub Actions regression](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53051875501) for the integrated PowerShell formatting change passed 1,988 native Pester tests, 90 source-file parser checks and the portable and Chromium jobs. The PowerShell regression ran in a network-isolated Linux runner; no real AD was accessed.
+Each project README contains execution and test instructions. [GitHub Actions regression](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53140993195) for the integrated public evidence sanitization (commit `8756f0d`) passed 1,988 native Pester tests, 90 source-file parser checks and the portable and Chromium jobs. The PowerShell regression ran in a network-isolated Linux runner; no real AD was accessed.
 
 [Evidence index](career/README.md) · [Integrity manifest](docs/deliverables-manifest.json) · [Technical documentation](docs/README.md) · [Roadmap](ROADMAP.md) · [Contribution guide](CONTRIBUTING.md)
 
