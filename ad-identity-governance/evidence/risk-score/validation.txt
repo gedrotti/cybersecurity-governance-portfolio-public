@@ -1,5 +1,4 @@
-Phase 11.6.1 — synthetic-only validation, 2026-12-30
-Parent: 633cb02422057a2e440cff777d10ce10110d047a (owner accepted)
+Synthetic-only validation, 2026-12-30
 PowerShell 7.6.0; Pester 5.7.1; Linux.
 Previous suite separately executed: 1721 passed, 0 failed.
 New dedicated suite: 75 passed, 0 failed.
@@ -10,7 +9,6 @@ Confirmed severity: 51 Critical, 176 High, 73 Medium, 2 Low.
 Confirmed points 880; decision coverage 72.94%; observed exposure range 20.18..47.25%. Prior draft weighted reference: 40.67..72.23%, independently confirmed (applicable weight 2164, unknown weight 683).
 Independent Python reconciliation of 42 SHA-256 hashes (21 evidence files and 21 completion markers), status counts, points, range, CSV counts and both HTML documents passed.
 HTML structural checks: 5 metric cards, 3 expandable sections, 21/302/295 data rows, correct language and labels, links, no script tags. Browser rendering unavailable (Chromium binary missing).
-No live AD/Windows, production authorization, merge, publication, or recurring automation. No real identities.
+No live AD/Windows, production authorization, or recurring automation. No real identities.
 The exposure range is a check-level prioritization index for supplied evidence, not risk probability, unique incidents, residual risk, or compliance.
-Previous draft 95cc234c3e421348f5f005de8b062219bc98eb4c preserved in Git history; native-tested implementation supersedes it; previous weighted reference retained. All 21 input completion markers validated.
-Approval pending.
+Native-tested implementation supersedes the earlier draft; previous weighted reference retained. All 21 input completion markers validated.

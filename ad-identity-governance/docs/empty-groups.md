@@ -1,4 +1,4 @@
-# 11.4.3 — Empty group audit
+# Empty group audit
 
 Version 0.14.0. Synthetic and mocked tests passed.
 

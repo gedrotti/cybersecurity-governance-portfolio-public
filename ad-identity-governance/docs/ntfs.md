@@ -1,4 +1,4 @@
-# 11.4.6 — NTFS permissions audit
+# NTFS permissions audit
 
 Version 0.17.0. Synthetic and mocked validation.
 

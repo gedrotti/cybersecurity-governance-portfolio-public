@@ -1,4 +1,4 @@
-# 11.4.4 — Auditoria de responsáveis por grupos
+# Auditoria de responsáveis por grupos
 
 Versão 0.15.0. Validação fictícia e simulada.
 

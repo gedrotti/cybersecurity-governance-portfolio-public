@@ -1,4 +1,4 @@
-# 11.4.1 — Auditoria de associações entre departamentos
+# Auditoria de associações entre departamentos
 
 Status: testado com dados fictícios e coletor somente leitura simulado. Versão 0.12.0.
 

@@ -23,7 +23,7 @@ if($r.FailedCount -or $r.TotalCount -eq 0 -or $r.SkippedCount -or $r.Inconclusiv
 
 ## Laboratório e limitações
 
-Exige autorização separada, Windows RSAT, identidade de leitura com privilégio mínimo, política privada AuthorizedLab, FQDN de um DC e DN explícito de OU. Enumera usuários e grupos no escopo e consulta SIDs exatos do catálogo no domínio autorizado. Não infere DNs não resolvidos; cobertura real sempre incompleta. Não coleta ACL real, tokens, tickets, sessões, SIDHistory, relações de confiança ou permissões efetivas. Não divulgar dados reais. Não revoga permissões; validar com responsável, dependências e aprovação antes de qualquer tratamento. Não há homologação de produção.
+Exige autorização separada, Windows RSAT, identidade de leitura com privilégio mínimo, política privada AuthorizedLab, FQDN de um DC e DN explícito de OU. Enumera usuários e grupos no escopo e consulta SIDs exatos do catálogo no domínio autorizado. Não infere DNs não resolvidos; cobertura real sempre incompleta. Não coleta ACL real, tokens, tickets, sessões, SIDHistory, relações de confiança ou permissões efetivas. Não divulgar dados reais. Não revoga permissões; validar com responsável, dependências e aprovação antes de qualquer tratamento. Não há validação de produção.
 
 Microsoft: [memberOf](https://learn.microsoft.com/en-us/windows/win32/adschema/a-memberof), [primaryGroupID](https://learn.microsoft.com/en-us/windows/win32/adschema/a-primarygroupid), [Get-ADPrincipalGroupMembership](https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adprincipalgroupmembership).
 

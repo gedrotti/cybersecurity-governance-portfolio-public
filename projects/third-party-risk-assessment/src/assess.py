@@ -51,7 +51,7 @@ def assess(data=DATA, risk=RISK):
     responses=unique(read(data/"responses.csv"),lambda r:(r["supplier_id"],r["question_id"]))
     risks=unique(read(risk),lambda r:r["id"])
     if "R-G15" not in risks or risks["R-G15"]["validation"] != "Unvalidated hypothesis":
-        raise ValueError("Expected Phase 05 risk hypothesis unavailable")
+        raise ValueError("Expected risk dashboard hypothesis unavailable")
     for q in questions.values():
         if int(q["weight"]) not in (1,2,3) or not q["treatment"].strip():
             raise ValueError("Invalid question")

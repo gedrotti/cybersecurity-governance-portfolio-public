@@ -1,4 +1,4 @@
-# 11.4.2 — Segregation of duties (SoD) audit
+# Segregation of duties (SoD) audit
 
 Status: synthetic and mocked tests passed. Version 0.13.0.
 

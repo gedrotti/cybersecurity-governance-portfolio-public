@@ -1,6 +1,4 @@
 {
-  "phase": "11.6.5",
-  "base": "a8064082aaaa01146791efaa62c6d87831b0d939",
   "powershell": "7.6.11",
   "pester": "5.7.1",
   "parsed": 81,
@@ -14,7 +12,6 @@
   "suites": 27,
   "browserScenariosPassed": 8,
   "verifiedFileHashes": 193,
-  "ownerAcceptance": "Pending",
   "realADAccess": false,
   "full": {
     "expectedModules": 21,

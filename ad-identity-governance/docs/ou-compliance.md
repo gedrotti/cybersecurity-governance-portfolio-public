@@ -1,4 +1,4 @@
-# 11.4.5 — OU placement compliance audit
+# OU placement compliance audit
 
 Version 0.16.0. Synthetic and mocked validation.
 

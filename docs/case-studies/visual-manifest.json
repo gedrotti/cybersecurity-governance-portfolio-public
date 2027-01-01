@@ -200,7 +200,7 @@
     {
       "id": "ad-toolkit",
       "source": "ad-identity-governance/evidence/orchestrator/summary.json",
-      "source_sha256": "48e4a3bcec1c527c2d34adfe55268698ca912b7d24e79467cb1d65600371771b",
+      "source_sha256": "9fb9bed2e3e09b55b2c47e880b300bf2860630d96e873811278f70d272a78762",
       "chart": "visuals/ad-toolkit.svg",
       "chart_sha256": "3203e1f258438f41e6138c15643559a348ea10bef02db6d021cb5db4d953c921",
       "total": 1158,

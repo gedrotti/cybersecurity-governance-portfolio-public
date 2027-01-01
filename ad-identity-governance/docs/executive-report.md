@@ -4,7 +4,7 @@
 
 ## Scope and decision support
 
-Build a point-in-time, aggregate report for leadership from the accepted risk scoring (11.6.1), contextual control mapping (11.6.2) and proposed treatment (11.6.3) modules. The CLI re-reads original synthetic evidence and completion markers through those modules. It compares source and marker hashes, module statistics and mapping revision/hash between assessments; inconsistent snapshots are rejected. No mutable prior output is accepted. No directory connection, remediation, ticket, actual approval, trend claim, compliance rating or external transmission.
+Build a point-in-time, aggregate report for leadership from the risk scoring, contextual control mapping and proposed treatment modules. The CLI re-reads original synthetic evidence and completion markers through those modules. It compares source and marker hashes, module statistics and mapping revision/hash between assessments; inconsistent snapshots are rejected. No mutable prior output is accepted. No directory connection, remediation, ticket, actual approval, trend claim, compliance rating or external transmission.
 
 * **Source coverage:** available expected modules / 21. Missing source statistics are null, never zero.
 * **Decision coverage:** (Pass + Fail) / (Pass + Fail + Unknown). NotApplicable excluded.

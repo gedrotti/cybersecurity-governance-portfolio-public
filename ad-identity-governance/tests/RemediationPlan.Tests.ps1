@@ -21,7 +21,7 @@ BeforeAll {
         $path
     }
 }
-Describe 'Phase 11.6.3 verified fixture inputs and reconciliation' {
+Describe 'Remediation plan verified fixture inputs and reconciliation' {
     It 'has 21 input modules and 1158 observations' {
         $plan.summary.presentModules | Should -Be 21
         $plan.summary.totalObservations | Should -Be 1158

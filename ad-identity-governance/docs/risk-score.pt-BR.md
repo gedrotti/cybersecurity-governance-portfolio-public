@@ -2,7 +2,7 @@
 
 [English](risk-score.md)
 
-O módulo offline consolida as 21 fontes de auditoria AD-IGT homologadas individualmente e separa duas filas: desvios confirmados de controles e lacunas de evidência. Não coleta no AD, não altera permissões e não executa remediação.
+O módulo offline consolida as 21 fontes de auditoria AD-IGT validadas individualmente e separa duas filas: desvios confirmados de controles e lacunas de evidência. Não coleta no AD, não altera permissões e não executa remediação.
 
 ## Reproduzir
 
@@ -38,6 +38,6 @@ Aceita schemaVersion 1, modo Fixture, corp.example.com e um módulo conhecido po
 
 Saídas: risk.json (achados normalizados, filas, resumo de fontes e módulos), confirmed-risks.csv, evidence-gaps.csv, modules.csv, risk.en.html, risk.pt-BR.html e audit.jsonl. HTML autônomo, offline, com troca de idioma por link e seções expansíveis; proteção de fórmulas CSV e codificação HTML. JSON mantém texto original. Verifique o marcador de conclusão; falhas de escrita podem deixar saída parcial. Não sobrescreve resultados existentes.
 
-## Validação e aceite
+## Validação
 
 [Evidência de validação](../evidence/risk-score/validation.txt), [resumo](../evidence/risk-score/summary.json), [CI de referência](https://github.com/gedrotti/cybersecurity-governance-portfolio-public/actions/runs/53039201275). O exemplo integral pode ser reproduzido pelo comando acima; pacote bilíngue entregue separadamente. Sem AD real, Windows ou tarefa recorrente. Resultados anteriores de referência não constituem execução nativa.

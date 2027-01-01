@@ -1,6 +1,6 @@
 {
   "snapshot_date": "2026-12-29",
-  "usage": "independent synthetic portfolio evidence reference; publication status tracked separately",
+  "usage": "independent synthetic portfolio evidence reference",
   "python_unit_tests_rerun": 118,
   "projects": [
     {
@@ -25,8 +25,7 @@
           "High": 5,
           "Medium": 1
         }
-      },
-      "historical_external_release_approved": false
+      }
     },
     {
       "project_id": "access-review-automation",
@@ -62,8 +61,7 @@
         },
         "review_cycle_complete": false,
         "synthetic": true
-      },
-      "historical_external_release_approved": false
+      }
     },
     {
       "project_id": "iso27001-gap-assessment",
@@ -102,8 +100,7 @@
         "risk_seed_count": 17,
         "synthetic": true,
         "certification_claim": false
-      },
-      "historical_external_release_approved": false
+      }
     },
     {
       "project_id": "cybersecurity-risk-dashboard",
@@ -130,8 +127,7 @@
         "residual_assessed": 0,
         "synthetic": true,
         "approved_risks": 0
-      },
-      "historical_external_release_approved": false
+      }
     },
     {
       "project_id": "third-party-risk-assessment",
@@ -160,8 +156,7 @@
         "approved_suppliers": 0,
         "source_risk": "R-G15",
         "synthetic": true
-      },
-      "historical_external_release_approved": false
+      }
     },
     {
       "project_id": "nis2-compliance-assessment",
@@ -195,8 +190,7 @@
         "legal_compliance_claim": false,
         "notifications_sent": 0,
         "synthetic": true
-      },
-      "historical_external_release_approved": false
+      }
     },
     {
       "project_id": "dora-compliance-framework",
@@ -235,8 +229,7 @@
         "official_register_validated": false,
         "legal_compliance_claim": false,
         "synthetic": true
-      },
-      "historical_external_release_approved": false
+      }
     }
   ],
   "limitations": [

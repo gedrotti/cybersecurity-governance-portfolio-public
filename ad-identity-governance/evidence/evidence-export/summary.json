@@ -1,6 +1,4 @@
 {
-  "phase": "11.6.7",
-  "base": "be30d568a8558ca8831ad9185aed571a44c1b200",
   "powershell": "7.6.11",
   "pester": "5.7.1",
   "parsed": 87,
@@ -14,7 +12,6 @@
   "suites": 29,
   "verifiedFileHashes": 219,
   "negativeCliRejected": 4,
-  "ownerAcceptance": "Pending",
   "realADAccess": false,
   "full": {
     "event": "audit_evidence_export_complete",

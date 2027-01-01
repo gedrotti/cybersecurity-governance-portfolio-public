@@ -1,4 +1,4 @@
-Phase 11.4.7 executed validation (2026-12-30)
+Synthetic validation (2026-12-30)
 PowerShell 7.6.0; Pester 5.7.1; Linux
 108 new tests + 1171 previous regression tests = 1279 passed; zero fail/skip/not run.
 54 PowerShell files parsed; zero parser errors.
@@ -6,4 +6,3 @@ Synthetic demo: 12 specified share targets, 30 ACE rows, 29 same-SID comparison 
 95 rows: 40 Pass, 17 Fail (15 High, 2 Medium), 32 Unknown, 6 NotApplicable; coverage 64.04%, not compliance.
 CSV and JSON counts and unique IDs verified; EN/PT recommendations nonempty; both HTML files generated and tested; JSONL log generated.
 Local collector mocked only; no Windows, SMB, NTFS, AD or production access, no mutation; explicit separate lab authorization required. No automatic treatment or effective-access calculation.
-Owner accepted phase 11.4.6; phase 11.4.7 acceptance pending.
