@@ -1,0 +1,89 @@
+name: Anonymous public Pages smoke test
+on:
+  push:
+    branches: [test/anonymous-pages-smoke]
+permissions:
+  contents: read
+jobs:
+  public-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated browser
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Visit published Pages anonymously on desktop and mobile
+        shell: bash
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          base = "https://gedrotti.github.io/cybersecurity-governance-portfolio-public/"
+          paths = [
+              "ad-identity-governance/evidence/executive-report/demo/executive.en.html",
+              "ad-identity-governance/evidence/executive-report/demo/executive.pt-BR.html",
+              "ad-identity-governance/evidence/governance-dashboard/demo/dashboard.en.html",
+              "ad-identity-governance/evidence/governance-dashboard/demo/dashboard.pt-BR.html",
+              "projects/cybersecurity-risk-dashboard/reports/sample/dashboard.html",
+              "projects/cybersecurity-risk-dashboard/reports/sample/dashboard.pt-BR.html",
+          ]
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch(headless=True)
+              devices = [
+                  ("desktop", {"viewport":{"width":1440,"height":900}}),
+                  ("mobile-emulation", {**pw.devices["Pixel 7"], "viewport":{"width":390,"height":844}}),
+              ]
+              for label, opts in devices:
+                  context = browser.new_context(**opts)
+                  assert context.cookies() == []
+                  page = context.new_page()
+                  errors = []
+                  page.on("pageerror", lambda err: errors.append(str(err)))
+                  response = page.goto(base, wait_until="load")
+                  assert response.status == 200 and page.url == base
+                  assert page.locator(".highlight:visible").count() == 3
+                  assert page.locator(".project:visible").count() == 7
+                  assert page.locator(".hero-preview img").evaluate("(i)=>i.complete && i.naturalWidth>0")
+                  assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+                  page.locator("#lang").click()
+                  assert page.locator("html").get_attribute("lang") == "pt-BR"
+                  page.locator('[data-filter="identity"]').click()
+                  assert page.locator(".project:visible").count() == 2
+                  page.locator('[data-filter="all"]').click()
+                  assert page.locator(".project:visible").count() == 7
+                  print(f"PASS {label}: anonymous homepage HTTP 200, language, filters, layout, image")
+                  for path in paths:
+                      response = page.goto(base, wait_until="domcontentloaded")
+                      assert response.status == 200
+                      link = page.locator(f'a[href="{path}"]')
+                      assert link.count() == 1 and link.is_visible(), path
+                      with page.expect_navigation(wait_until="load") as nav:
+                          link.click()
+                      response = nav.value
+                      assert response.status == 200 and page.url == base+path, (label,path)
+                      assert page.locator("h1").is_visible() and len(page.locator("body").inner_text())>100
+                      assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), (label,path,"horizontal page overflow")
+                      if "governance-dashboard" in path:
+                          page.locator('label[for="filter-missing"]').click()
+                          assert page.locator("#filter-missing").is_checked()
+                          page.locator('label[for="filter-all"]').click()
+                          assert page.locator("#filter-all").is_checked()
+                      if "/cybersecurity-risk-dashboard/" in path:
+                          priority = page.locator("#priority")
+                          options = priority.locator('option')
+                          assert options.count() >= 2
+                          all_rows = page.locator("#rows tr:visible").count()
+                          priority.select_option(index=1)
+                          filtered = page.locator("#rows tr:visible").count()
+                          assert 0 < filtered < all_rows
+                          page.locator("#reset").click()
+                          assert page.locator("#rows tr:visible").count() == all_rows
+                      print(f"PASS {label}: HTTP 200 {page.locator('h1').inner_text()}")
+                  assert not errors, (label,errors)
+                  context.close()
+              browser.close()
+          print("PASS 12 anonymous live report navigations; 2 independent browser contexts; no live AD.")
+          PY
