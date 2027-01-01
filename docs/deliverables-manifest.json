@@ -44,8 +44,8 @@
   "files": [
     {
       "path": ".github/workflows/validate.yml",
-      "sha": "298eedc3dad75a3eb454ed735bb320a456979f1e",
-      "size": 2943,
+      "sha": "6a779c86f43cd3daff3fb870ee03f4aac914086e",
+      "size": 2971,
       "mode": "100644"
     },
     {
@@ -2186,8 +2186,8 @@
     },
     {
       "path": "docs/public-release/check_public.py",
-      "sha": "ac2945e78f183cca3b62e634923b1154b528e3d2",
-      "size": 3159,
+      "sha": "156fd6ff23a4854e3465ff4537c2b1438d5f915c",
+      "size": 3160,
       "mode": "100644"
     },
     {
@@ -2869,6 +2869,18 @@
       "mode": "100644"
     },
     {
+      "path": "website/assets/executive.jpg",
+      "sha": "8f23ae940e256a45ab54f525163ae18dbb7ebbce",
+      "size": 50213,
+      "mode": "100644"
+    },
+    {
+      "path": "website/assets/governance.jpg",
+      "sha": "44595fb1cf0b4d45dfd2381c727ca17da71a3b6b",
+      "size": 61006,
+      "mode": "100644"
+    },
+    {
       "path": "website/build_pages.py",
       "sha": "c30f91941014839f03c2eae7e0a13b20cd0fca5c",
       "size": 3426,
@@ -2876,8 +2888,8 @@
     },
     {
       "path": "website/index.html",
-      "sha": "fa7ee529e94c54f7e499007a9da700f50c3cd20c",
-      "size": 39958,
+      "sha": "4baf032d3e2d78cfa1126c6ccbced650a7af4176",
+      "size": 219490,
       "mode": "100644"
     },
     {
@@ -2888,32 +2900,32 @@
     },
     {
       "path": "website/tests/browser_check.py",
-      "sha": "1bf17494f832a2bcfb817fb1094af09841615b30",
-      "size": 4266,
+      "sha": "c0a0aafcf059547813cdb3f24597bf4f35df2ea7",
+      "size": 4966,
       "mode": "100644"
     },
     {
       "path": "website/tests/browser_pages.py",
-      "sha": "2df1f8d0d28e2617b67322d623f4d7acc66d5ec6",
-      "size": 2105,
+      "sha": "eb8c47e62d7b5a1e15cc6367f2597b3bff52c56b",
+      "size": 2400,
       "mode": "100644"
     },
     {
       "path": "website/tests/check.js",
-      "sha": "e1c213d25a2d46e2bbcaa3fdedab55f2bfee6101",
-      "size": 5431,
+      "sha": "db24d4f14e3156de75b735bdb4c365be04fad8f4",
+      "size": 5606,
       "mode": "100644"
     },
     {
       "path": "website/tests/check_pages.py",
-      "sha": "ea540b619c179458828648788cdc2e1b22d0182c",
-      "size": 3511,
+      "sha": "0a489b34b2176f20d19682d8e1603b2f06098697",
+      "size": 3706,
       "mode": "100644"
     },
     {
       "path": "website/tests/showcase_check.py",
-      "sha": "7ff59acc05870eb018d0135a72328d5abe3a617b",
-      "size": 9399,
+      "sha": "b7cd49d061ec49fa8bbfb31a67b9599a7861be4a",
+      "size": 10281,
       "mode": "100644"
     },
     {

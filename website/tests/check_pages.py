@@ -10,20 +10,22 @@ from build_pages import build, ROOT, REPORTS, SUPPORT, PAYLOAD, PUBLIC
 
 PREVIEW="data:image/svg+xml;base64,"+base64.b64encode((ROOT/"docs/case-studies/visuals/risk-dashboard.svg").read_bytes()).decode()
 
+VISUALS={PREVIEW,*["data:image/jpeg;base64,"+base64.b64encode((ROOT/"website/assets"/n).read_bytes()).decode() for n in ("executive.jpg","governance.jpg")]}
+
 class Parser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = []
         self.external_resources = []
         self.ids = set()
-        self.preview_count = 0
+        self.previews = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if a.get("id"): self.ids.add(a["id"])
         if tag == "a":
             self.links.extend(a[k] for k in ("href", "data-pt-href") if k in a)
-        if tag == "img" and a.get("src") == PREVIEW and "srcset" not in a:
-            self.preview_count += 1
+        if tag == "img" and a.get("src") in VISUALS and "srcset" not in a:
+            self.previews.append(a["src"])
             return
         if tag in ("form", "iframe", "object", "embed") or any(k in a for k in ("src", "srcset", "action")):
             self.external_resources.append((tag, a))
@@ -57,7 +59,7 @@ with TemporaryDirectory() as d, TemporaryDirectory() as d2:
             elif u.fragment:
                 assert u.fragment in parser.ids, link
         if path == "index.html":
-            check(parser.preview_count == 1, "Exactly one verified embedded dashboard image")
+            check(len(parser.previews) == 3 and set(parser.previews)==VISUALS, "Exactly three verified embedded visual assets")
             check(set(REPORTS).issubset(parser.links), "Six direct bilingual report links")
     check(True, f"All {all_links} relative artifact links resolve; no external resource embeds")
     html = (output / "index.html").read_text()

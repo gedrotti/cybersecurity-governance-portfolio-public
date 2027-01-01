@@ -12,7 +12,7 @@ class Links(HTMLParser):
             d=dict(attrs);self.urls.extend(d[k] for k in ('href','data-pt-href') if k in d)
 h=Links();h.feed((ROOT/'website/index.html').read_text())
 site=[u for u in h.urls if u.startswith('https://github.com/')]
-assert len(site)==46 and all(u.startswith(PUBLIC) and (ROOT/unquote(u[len(PUBLIC):])).is_file() for u in site)
+assert len(site)==138 and all(u.startswith(PUBLIC) and (ROOT/unquote(u[len(PUBLIC):])).is_file() for u in site)
 print(f'PASS {len(site)} site links target real public-edition files')
 index=json.loads((ROOT/'career/evidence-index.json').read_text())
 for p in index['projects']:

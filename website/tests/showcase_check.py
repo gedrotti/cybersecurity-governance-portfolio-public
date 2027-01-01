@@ -91,8 +91,8 @@ check('First primary CTA reaches featured deliverables directly',re.search(r'cla
 check('HTML download and access limitations stated in both languages','Download raw file' in source and 'public edition on GitHub' in source and 'edição pública no GitHub' in source)
 preview='data:image/svg+xml;base64,'+base64.b64encode((ROOT/'docs/case-studies/visuals/risk-dashboard.svg').read_bytes()).decode()
 images=re.findall(r'<img\b[^>]*>',source)
-check('Single verified dashboard image; three bilingual highlights',(len(images)==1 and f'src="{preview}"' in images[0] and source.count('class="highlight"')==3 and all(x in source for x in ('11 of 17 hypotheses','11 das 17 hipóteses','3 of 6 suppliers','3 dos 6 fornecedores'))))
-no_image=source.replace(images[0],'')
+check('Verified dashboard chart and report captures; three bilingual highlights',(len(images)==3 and f'src="{preview}"' in images[0] and all(sum(f'src="data:image/jpeg;base64,{base64.b64encode((ROOT / 'website/assets' / n).read_bytes()).decode()}"' in i for i in images)==1 for n in ('executive.jpg','governance.jpg')) and source.count('class="highlight"')==3 and all(x in source for x in ('11 of 17 hypotheses','11 das 17 hipóteses','3 of 6 suppliers','3 dos 6 fornecedores'))))
+no_image=re.sub(r'<img\b[^>]*>','',source)
 check('Noindex retained and no automatic external resources',any(d.get('name')=='robots' and d.get('content')=='noindex,nofollow,noarchive' for d in site.meta) and not re.search(r'<(?:script|img|iframe|link)\b[^>]*(?:src|href)=|<form\b|\b(?:fetch|XMLHttpRequest|sendBeacon|localStorage)\s*[.(]',no_image,re.I))
 docs=[ROOT/'README.md',ROOT/'README.pt-BR.md',ROOT/'website/README.md',ROOT/'website/README.pt-BR.md']
 count=0
@@ -115,5 +115,9 @@ for md,heading in zip(docs[:2],('## Three highlights','## Três destaques')):
     assert 'https://gedrotti.github.io/cybersecurity-governance-portfolio-public/projects/cybersecurity-risk-dashboard/reports/sample/dashboard' in content
 check('Opening decisions match risk and supplier JSON and both READMEs link the live dashboard',True)
 check('Both root READMEs expose eight project areas and direct outputs',True)
-check('Standalone presentation keeps valid prior links and new showcase footer',sum('data-pt-href' in d for _,d in site.anchors)==8 and any(d.get('href')==REPO+BRANCH+'README.md' and d.get('data-pt-href')==REPO+BRANCH+'README.pt-BR.md' for _,d in site.anchors))
+check('Standalone presentation keeps valid prior links and new showcase footer',sum('data-pt-href' in d for _,d in site.anchors)==39 and any(d.get('href')==REPO+BRANCH+'README.md' and d.get('data-pt-href')==REPO+BRANCH+'README.pt-BR.md' for _,d in site.anchors))
+toolkit=[d for section,d in site.anchors if section=='toolkit']
+scripts={p.relative_to(ROOT).as_posix() for p in (ROOT/'ad-identity-governance').glob('*.ps1')}
+check('All 30 toolkit entry points linked exactly once in catalogue',len(scripts)==30 and {href_path(d['href']) for d in toolkit if d['href'].endswith('.ps1')}==scripts and sum(d['href'].endswith('.ps1') for d in toolkit)==30)
+check('Toolkit catalogue has bilingual requirements and precedes about',source.index('id="toolkit"')<source.index('id="about"') and source.count('class="toolkit-category"')==5 and all(d.get('data-pt') for d in toolkit) and 'No live AD or production readiness has been validated' in source)
 print(f'{passed} showcase checks passed; offline static/evidence contract, not browser certification.')
